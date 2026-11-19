@@ -18,6 +18,17 @@ import {
   absoluteUrl,
 } from "./site";
 
+/**
+ * Cut text to `max` characters on a word boundary, with an ellipsis. Used only
+ * for the compact guide teasers in this file; page metadata keeps full copy.
+ */
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1).trimEnd();
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${lastSpace > 0 ? cut.slice(0, lastSpace) : cut}…`;
+}
+
 /** Quotable, verifiable statements. Each one is backed by something on the site. */
 export const LLMS_FACTS: string[] = [
   "Every JSON tool on this site runs entirely in the browser tab. There is no backend, no database and no account, so a pasted document cannot be uploaded.",
@@ -51,7 +62,12 @@ export function buildLlmsTxt(): string {
 
   lines.push("## Guides", "");
   for (const guide of GUIDES) {
-    lines.push(`- [${guide.title}](${absoluteUrl(guide.href)}): ${guide.description}`);
+    // The full meta description belongs on the page. Here it is clipped to a
+    // one-line teaser so the file stays compact as the guide set grows: every
+    // guide's URL is still present, which is what a reader needs to follow it.
+    lines.push(
+      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 110)}`,
+    );
   }
   lines.push("");
 

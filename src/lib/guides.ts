@@ -261,9 +261,30 @@ export const GUIDES: GuideDefinition[] = [
     topic: "Typing",
     relatedTool: { href: "/json-to-typescript", name: "JSON to TypeScript" },
     related: [
+      "json-schema-from-a-sample",
       "convert-json-to-go-struct",
-      "convert-json-to-csv",
       "why-json-numbers-lose-precision",
+    ],
+  },
+  {
+    slug: "json-schema-from-a-sample",
+    href: "/guides/json-schema-from-a-sample",
+    title: "JSON Schema from a sample: what it can prove",
+    shortTitle: "Generating JSON Schema",
+    description:
+      "What a JSON Schema generator infers from a sample — required keys, widened numbers, null unions — and the four constraints only you can add.",
+    summary:
+      "A generated schema reflects its sample, not your contract. See the real 2020-12 output, the six decisions a generator makes, and the four constraints it cannot infer.",
+    lede:
+      "Paste two responses and a schema generator writes a document that looks authoritative: required keys, typed fields, nested definitions. Every line is a fact about the sample you gave it, not a promise about the endpoint. Knowing which lines were observed and which were widened is what separates a schema that validates tomorrow's data from one that rejects it.",
+    publishedAt: "2026-11-19",
+    readingMinutes: 10,
+    topic: "Typing",
+    relatedTool: { href: "/json-to-schema", name: "JSON to Schema" },
+    related: [
+      "generate-typescript-types-from-json",
+      "why-json-numbers-lose-precision",
+      "convert-json-to-go-struct",
     ],
   },
   {

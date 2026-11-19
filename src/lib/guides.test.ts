@@ -108,6 +108,7 @@ describe("GUIDES registry", () => {
       "json5-trailing-commas-and-comments",
       "convert-json-to-csv",
       "generate-typescript-types-from-json",
+      "json-schema-from-a-sample",
       "convert-json-to-go-struct",
       "convert-json-to-java-pojo",
       "repair-llm-json-output",
