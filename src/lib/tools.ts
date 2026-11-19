@@ -17,6 +17,16 @@ export type ToolCategory = "JSON";
 
 export const TOOLS: ToolDefinition[] = [
   {
+    href: "/json-repair",
+    name: "JSON Repair",
+    heading: "JSON Repair",
+    summary:
+      "Fix broken JSON from an assistant or a config file: fences, comments, single quotes, trailing commas, Python literals and truncated tails — with every change reported.",
+    description:
+      "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and closes truncated documents. Every change is reported.",
+    category: "JSON",
+  },
+  {
     href: "/json-formatter",
     name: "JSON Formatter",
     heading: "JSON Formatter & Validator",
@@ -144,6 +154,16 @@ export const TOOLS: ToolDefinition[] = [
       "Generate C# classes from JSON with nullable annotations taken from every record, initialisers that avoid CS8618 and [JsonPropertyName] for each wire key.",
     description:
       "Generate C# classes from JSON with #nullable enable, long? and string? where a key is optional or null, and [JsonPropertyName] so System.Text.Json binds every key. Runs locally.",
+    category: "JSON",
+  },
+  {
+    href: "/json-to-schema",
+    name: "JSON to Schema",
+    heading: "JSON to JSON Schema Generator",
+    summary:
+      "Turn a JSON sample into a draft 2020-12 schema: required keys, nullable unions and nested $defs.",
+    description:
+      "Generate a JSON Schema 2020-12 from a JSON sample in your browser. Required keys, type widening, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
     category: "JSON",
   },
 ];

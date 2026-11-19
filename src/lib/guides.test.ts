@@ -110,6 +110,7 @@ describe("GUIDES registry", () => {
       "generate-typescript-types-from-json",
       "convert-json-to-go-struct",
       "convert-json-to-java-pojo",
+      "repair-llm-json-output",
       "convert-json-to-csharp-class",
     ];
 

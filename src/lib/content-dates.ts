@@ -22,6 +22,7 @@ export const CORE_PAGE_DATES = {
 } as const;
 
 export const TOOL_PAGE_DATES: Record<string, string> = {
+  "/json-repair": "2026-11-18",
   "/json-formatter": "2026-10-22",
   "/json-validator": "2026-10-29",
   "/json-minifier": "2026-10-22",
@@ -35,4 +36,5 @@ export const TOOL_PAGE_DATES: Record<string, string> = {
   "/json-to-csharp": "2026-11-13",
   "/json-to-python": "2026-11-13",
   "/json-to-yaml": "2026-11-16",
+  "/json-to-schema": "2026-11-19",
 };

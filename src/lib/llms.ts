@@ -25,6 +25,7 @@ export const LLMS_FACTS: string[] = [
   "JavaScript has exactly one numeric type (IEEE-754 double), so integers above 2^53 lose their last digits the moment JSON.parse reads them. RFC 8259 itself sets no size limit on numbers.",
   `Measured on a real 221,421-byte document: minifying saves 43.7% of the raw bytes, but only 10.8% once gzip -9 is already applied and 4.9% once brotli is applied.`,
   "Parser messages are not portable. V8, JavaScriptCore and SpiderMonkey word the same failure differently, and newer V8 builds no longer append \"at position 0\" to an unexpected-token error.",
+  "JSON repair on this site only applies mechanical rewrites, records every one of them, and refuses to show a result unless a strict JSON.parse accepts it.",
 ];
 
 export function buildLlmsTxt(): string {

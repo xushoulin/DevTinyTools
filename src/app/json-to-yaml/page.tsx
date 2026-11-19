@@ -177,7 +177,7 @@ export default function JsonToYamlPage() {
               Config typing is not the only place JSON quietly reshapes values — numbers in API
               payloads have their own set of traps, covered in the guide to{" "}
               <Link
-                href="/guides/json-numbers-precision-loss"
+                href="/guides/why-json-numbers-lose-precision"
                 className="text-blue-700 underline underline-offset-2"
               >
                 precision loss in JSON numbers

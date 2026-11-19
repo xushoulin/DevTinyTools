@@ -12,7 +12,7 @@ const PATH = "/tools";
 export const metadata = pageMetadata({
   title: "JSON tools that run in your browser",
   description:
-    "Thirteen JSON tools that run in your browser: format, validate, minify, diff, convert to and from CSV or YAML, and generate typed models for five languages.",
+    "Fifteen JSON tools that run in your browser: format, validate, minify, diff, convert to and from CSV or YAML, and generate typed models or a JSON Schema.",
   path: PATH,
 });
 
@@ -47,6 +47,7 @@ const GROUPS: Array<{ id: string; title: string; blurb: string; hrefs: string[] 
       "/json-to-java",
       "/json-to-csharp",
       "/json-to-python",
+      "/json-to-schema",
     ],
   },
 ];
@@ -70,9 +71,14 @@ const DECISIONS: Array<{ want: string; href: string; label: string }> = [
     label: "JSON to YAML",
   },
   {
-    want: "Get TypeScript interfaces, Zod or JSON Schema",
+    want: "Get TypeScript interfaces or a Zod schema",
     href: "/json-to-typescript",
     label: "JSON to TypeScript",
+  },
+  {
+    want: "Describe a payload with a JSON Schema for validation",
+    href: "/json-to-schema",
+    label: "JSON to Schema",
   },
   { want: "Get a Go struct with the right tags", href: "/json-to-go", label: "JSON to Go" },
   { want: "Get Java POJOs that handle null keys", href: "/json-to-java", label: "JSON to Java" },

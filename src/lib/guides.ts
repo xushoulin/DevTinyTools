@@ -74,7 +74,7 @@ export const GUIDES: GuideDefinition[] = [
     related: [
       "json5-trailing-commas-and-comments",
       "json-unexpected-token-at-position-0",
-      "json-unexpected-end-of-json-input",
+      "repair-llm-json-output",
     ],
   },
   {
@@ -221,8 +221,8 @@ export const GUIDES: GuideDefinition[] = [
     relatedTool: { href: "/json-validator", name: "JSON Validator" },
     related: [
       "json-error-messages-explained",
-      "json-unexpected-token-at-position-0",
       "json-decode-error",
+      "repair-llm-json-output",
     ],
   },
   {
@@ -306,6 +306,27 @@ export const GUIDES: GuideDefinition[] = [
       "convert-json-to-go-struct",
       "convert-json-to-csharp-class",
       "generate-typescript-types-from-json",
+    ],
+  },
+  {
+    slug: "repair-llm-json-output",
+    href: "/guides/repair-llm-json-output",
+    title: "Why LLM JSON output breaks, and how to repair it",
+    shortTitle: "Repair LLM output",
+    description:
+      "Six real parser messages behind assistant-generated JSON, why repair order matters, and the faults a repair tool should refuse to guess at.",
+    summary:
+      "Code fences, Python booleans, single quotes and truncated tails: the six failures that make model output fail a strict parse, and the mechanical fixes for each.",
+    lede:
+      "An assistant writes JSON the way it writes prose — with a fence, a preamble and the occasional Python value. None of that is valid JSON, but all of it can be reversed without changing the data. Here is what the parser actually complains about, and the order a safe repair has to follow.",
+    publishedAt: "2026-11-18",
+    readingMinutes: 9,
+    topic: "Errors",
+    relatedTool: { href: "/json-repair", name: "JSON Repair" },
+    related: [
+      "json-error-messages-explained",
+      "json5-trailing-commas-and-comments",
+      "json-unexpected-end-of-json-input",
     ],
   },
   {
