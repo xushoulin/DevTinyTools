@@ -9,9 +9,9 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { PLANNED_TOOLS, TOOLS } from "@/lib/tools";
 
 export const metadata = pageMetadata({
-  title: `${SITE_NAME} — Free Online Developer Tools`,
+  title: `${SITE_NAME} — Free Online JSON Tools`,
   description:
-    "Free browser-based developer tools. Format, validate, minify and diff JSON with no uploads and no sign-up.",
+    "Free online JSON tools. Format, validate, minify, convert and compare JSON in your browser. No uploads, no sign-up.",
   path: "/",
 });
 
@@ -49,12 +49,12 @@ export default function HomePage() {
                 Free online developer tools
               </p>
               <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-                Developer tools that run entirely in your browser
+                Free online JSON tools that run in your browser
               </h1>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-                {SITE_NAME} is a small set of single-purpose utilities for everyday
-                development work. Formatting and validation happen locally, so the JSON
-                you paste never leaves your device.
+                {SITE_NAME} is a set of free online JSON tools. Format, validate, minify,
+                convert and compare JSON in your browser — no uploads, no sign-up,
+                no server.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">

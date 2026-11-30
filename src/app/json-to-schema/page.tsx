@@ -13,9 +13,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-schema";
 
 export const metadata = pageMetadata({
-  title: "JSON to JSON Schema Generator (draft 2020-12)",
+  title: "JSON Schema Generator from JSON Online",
   description:
-    "Generate a JSON Schema 2020-12 from a JSON sample. Required keys, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
+    "Generate a JSON Schema from a JSON sample online for free. Draft 2020-12, required keys, nullable unions and nested $defs.",
   path: PATH,
 });
 

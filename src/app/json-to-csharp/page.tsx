@@ -14,9 +14,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-csharp";
 
 export const metadata = pageMetadata({
-  title: "JSON to C# Class Generator",
+  title: "JSON to C# Class Generator Online",
   description:
-    "Generate C# classes from JSON with #nullable enable, nullable annotations from every record, CS8618-safe initialisers and [JsonPropertyName] on each key.",
+    "Generate C# classes from JSON online for free. #nullable enable, CS8618-safe initialisers and [JsonPropertyName] on every key.",
   path: PATH,
 });
 

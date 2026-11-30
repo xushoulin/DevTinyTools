@@ -14,9 +14,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-java";
 
 export const metadata = pageMetadata({
-  title: "JSON to Java POJO Generator",
+  title: "JSON to Java POJO Generator Online",
   description:
-    "Generate Java classes from JSON: primitives where a value is required, boxed types where it can be null, @JsonProperty for snake_case keys.",
+    "Generate Java POJOs from JSON online for free. Primitives for required fields, boxed types for nullable ones, @JsonProperty for snake_case.",
   path: PATH,
 });
 

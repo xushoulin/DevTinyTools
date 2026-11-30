@@ -19,9 +19,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-escape";
 
 export const metadata = pageMetadata({
-  title: "JSON Escape & Unescape Tool",
+  title: "JSON Escape & Unescape Tool Online",
   description:
-    "Escape text into a JSON string, or turn \\u00e9, \\n and \\\" back into plain text. Shows which sequences are not valid JSON. Runs entirely in your browser.",
+    "Escape text into a JSON string or unescape it online for free. See which sequences are not valid JSON. Processing runs entirely in your browser.",
   path: PATH,
 });
 

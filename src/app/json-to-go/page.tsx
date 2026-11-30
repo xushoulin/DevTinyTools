@@ -14,9 +14,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-go";
 
 export const metadata = pageMetadata({
-  title: "JSON to Go Struct Generator",
+  title: "JSON to Go Struct Generator Online",
   description:
-    "Generate Go structs from JSON with json tags, int64/float64 widths, pointers for null fields and omitempty for optional keys. Runs in your browser.",
+    "Generate Go structs from JSON online for free. json tags, int64/float64 widths, pointers for null fields and omitempty for optional keys.",
   path: PATH,
 });
 

@@ -23,7 +23,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Fix broken JSON from an assistant or a config file: fences, comments, single quotes, trailing commas, Python literals and truncated tails — with every change reported.",
     description:
-      "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
+      "Fix broken JSON online for free. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
     category: "JSON",
   },
   {
@@ -33,7 +33,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Pretty-print JSON with 2 or 4 space indentation, check the syntax and copy or download the result.",
     description:
-      "Format and validate JSON online. Pretty-print with 2 or 4 spaces, catch syntax errors with line numbers, then copy or download the result. Runs in your browser.",
+      "Format JSON online for free. Pretty-print with 2 or 4 spaces, validate syntax, and copy or download the result. Processing runs entirely in your browser.",
     category: "JSON",
   },
   {
@@ -43,7 +43,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Check whether a JSON document is valid and see exactly where the parser stopped.",
     description:
-      "Validate JSON online and get the line, column and a plain-English explanation of the error, plus a structure summary of the parsed document.",
+      "Validate JSON online for free. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
     category: "JSON",
   },
   {
@@ -53,7 +53,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Strip whitespace from JSON and see how many bytes the minified output saves.",
     description:
-      "Minify JSON by removing all unnecessary whitespace. Compare character counts and byte sizes before and after, then copy or download the compact result.",
+      "Minify JSON online for free. Remove whitespace, compare character and byte counts, then copy or download the compact result. Runs in your browser.",
     category: "JSON",
   },
   {
@@ -63,7 +63,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Compare two documents and list every added, removed and changed value with its path.",
     description:
-      "Compare two JSON documents and see every added, removed and changed value with its exact path, with optional key and array order matching. Runs in your browser.",
+      "Compare two JSON documents online for free. See every added, removed and changed value with its exact path. Key and array order matching.",
     category: "JSON",
   },
   {
@@ -73,7 +73,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Turn raw text into a JSON string value, or decode backslashes and \\u escapes back into readable text.",
     description:
-      "Escape text for a JSON string or unescape \\u00e9, \\n and \\\" back to plain text. Flags sequences that are not valid JSON. Runs in your browser.",
+      "Escape text into a JSON string or unescape it online for free. See which sequences are not valid JSON. Processing runs entirely in your browser.",
     category: "JSON",
   },
   {
@@ -83,7 +83,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Turn an array of JSON objects into a CSV file you can open in a spreadsheet.",
     description:
-      "Convert JSON to CSV online. Nested objects flatten into dotted columns, values follow RFC 4180, and the result downloads ready for Excel. Runs in your browser.",
+      "Convert JSON to CSV online for free. Nested objects become dotted columns, RFC 4180 escaping, and the file downloads ready for Excel.",
     category: "JSON",
   },
   {
@@ -93,7 +93,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate TypeScript interfaces from a JSON sample, with optional properties and unions inferred from every array element.",
     description:
-      "Generate TypeScript interfaces or a Zod schema from JSON. Every array element is sampled, so keys that only some records carry become optional.",
+      "Generate TypeScript interfaces from JSON online for free. Every array element is sampled, so keys only some records carry become optional.",
     category: "JSON",
   },
   {
@@ -103,7 +103,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate Go structs from a JSON sample, with json tags, int64 or float64 widths, pointers for null fields and omitempty for optional keys.",
     description:
-      "Generate Go structs from JSON with json tags, int64 or float64 widths, pointers for null values and omitempty for optional keys. Runs in your browser.",
+      "Generate Go structs from JSON online for free. json tags, int64/float64 widths, pointers for null fields and omitempty for optional keys.",
     category: "JSON",
   },
   {
@@ -113,7 +113,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Convert CSV to JSON with RFC 4180 parsing, delimiter detection, dotted headers unflattened into nested objects and numbers converted only when they round-trip exactly.",
     description:
-      "Convert CSV to JSON in the browser. Handles quoted commas and line breaks, detects the delimiter, unflattens dotted headers and preserves numbers exactly.",
+      "Convert CSV to JSON online for free. Handles quoted commas, detects the delimiter, unflattens dotted headers and keeps numbers exact.",
     category: "JSON",
   },
   {
@@ -123,7 +123,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate Java classes from JSON: primitives for required values, boxed types for optional and nullable ones, @JsonProperty for renamed keys and nested static classes.",
     description:
-      "Generate Java POJOs from JSON with boxed or primitive types per field, @JsonProperty for snake_case keys and nested static classes. Runs in your browser.",
+      "Generate Java POJOs from JSON online for free. Primitives for required fields, boxed types for nullable ones, @JsonProperty for snake_case.",
     category: "JSON",
   },
   {
@@ -133,7 +133,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Convert JSON to YAML or YAML to JSON in both directions, with multi-document support, error line numbers and YAML 1.2 typing rules.",
     description:
-      "Convert between JSON and YAML in your browser: both directions, multi-document support, quoted values keep their type, errors report a line number.",
+      "Convert JSON to YAML or YAML to JSON online for free. Multi-document support, error line numbers and YAML 1.2 semantics.",
     category: "JSON",
   },
   {
@@ -143,7 +143,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate Pydantic v2 models or dataclasses from JSON, with snake_case fields, Optional where a key is missing or null, and keyword keys renamed safely.",
     description:
-      "Generate Python models from JSON: Pydantic v2 or dataclasses, snake_case fields, Field(alias) for the wire keys, Optional only where a key is absent or null.",
+      "Generate Python classes from JSON online for free. Pydantic v2 or dataclasses, snake_case fields and aliases for the wire keys.",
     category: "JSON",
   },
   {
@@ -153,7 +153,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate C# classes from JSON with nullable annotations taken from every record, initialisers that avoid CS8618 and [JsonPropertyName] for each wire key.",
     description:
-      "Generate C# classes from JSON with #nullable enable, nullable annotations where a key is optional or null, and [JsonPropertyName] for every wire key.",
+      "Generate C# classes from JSON online for free. #nullable enable, CS8618-safe initialisers and [JsonPropertyName] on every key.",
     category: "JSON",
   },
   {
@@ -163,7 +163,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Turn a JSON sample into a draft 2020-12 schema: required keys, nullable unions and nested $defs.",
     description:
-      "Generate a JSON Schema 2020-12 from a JSON sample. Required keys, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
+      "Generate a JSON Schema from a JSON sample online for free. Draft 2020-12, required keys, nullable unions and nested $defs.",
     category: "JSON",
   },
 ];

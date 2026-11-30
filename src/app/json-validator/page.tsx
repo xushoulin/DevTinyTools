@@ -13,9 +13,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-validator";
 
 export const metadata = pageMetadata({
-  title: "JSON Validator",
+  title: "JSON Validator Online - Free JSON Checker",
   description:
-    "Validate JSON online and see the line, column and a plain-English explanation of the error, plus a structure summary of the parsed document.",
+    "Validate JSON online for free. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
   path: PATH,
 });
 

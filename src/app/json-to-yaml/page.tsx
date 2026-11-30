@@ -13,9 +13,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-yaml";
 
 export const metadata = pageMetadata({
-  title: "JSON to YAML Converter (and back)",
+  title: "JSON to YAML Converter Online",
   description:
-    "Convert JSON to YAML or YAML to JSON in your browser. Multiple documents, error line numbers and YAML 1.2 semantics handled. Nothing is uploaded.",
+    "Convert JSON to YAML or YAML to JSON online for free. Multi-document support, error line numbers and YAML 1.2 semantics.",
   path: PATH,
 });
 

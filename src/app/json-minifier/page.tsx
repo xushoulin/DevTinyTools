@@ -13,9 +13,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-minifier";
 
 export const metadata = pageMetadata({
-  title: "JSON Minifier",
+  title: "JSON Minifier Online - Compress JSON Free",
   description:
-    "Minify JSON by removing unnecessary whitespace. Compare character and byte counts before and after, then copy or download the compact result.",
+    "Minify JSON online for free. Remove whitespace, compare character and byte counts, then copy or download the compact result. Runs in your browser.",
   path: PATH,
 });
 

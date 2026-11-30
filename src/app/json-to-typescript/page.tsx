@@ -14,9 +14,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-typescript";
 
 export const metadata = pageMetadata({
-  title: "JSON to TypeScript, Zod & Schema Generator",
+  title: "JSON to TypeScript Generator Online",
   description:
-    "Generate TypeScript interfaces, a Zod schema or a JSON Schema from JSON. Every array element is sampled, so keys only some records carry become optional.",
+    "Generate TypeScript interfaces from JSON online for free. Every array element is sampled, so keys only some records carry become optional.",
   path: PATH,
 });
 

@@ -18,9 +18,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/csv-to-json";
 
 export const metadata = pageMetadata({
-  title: "CSV to JSON Converter",
+  title: "CSV to JSON Converter Online Free",
   description:
-    "Convert CSV to JSON in the browser. Quoted commas, delimiter detection, dotted headers unflattened, and numbers converted only when they round-trip exactly.",
+    "Convert CSV to JSON online for free. Handles quoted commas, detects the delimiter, unflattens dotted headers and keeps numbers exact.",
   path: PATH,
 });
 

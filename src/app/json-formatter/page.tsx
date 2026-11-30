@@ -14,9 +14,9 @@ import { SITE_NAME, absoluteUrl } from "@/lib/site";
 const PATH = "/json-formatter";
 
 export const metadata = pageMetadata({
-  title: "JSON Formatter & Validator",
+  title: "JSON Formatter & Validator Online Free",
   description:
-    "Format and validate JSON online. Pretty-print with 2 or 4 spaces, catch syntax errors with line numbers, then copy or download the result. Runs in your browser.",
+    "Format JSON online for free. Pretty-print with 2 or 4 spaces, validate syntax, and copy or download the result. Processing runs entirely in your browser.",
   path: PATH,
 });
 

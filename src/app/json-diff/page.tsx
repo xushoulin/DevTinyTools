@@ -17,9 +17,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-diff";
 
 export const metadata = pageMetadata({
-  title: "JSON Diff Checker",
+  title: "JSON Diff Checker - Compare JSON Online",
   description:
-    "Compare two JSON documents and see every added, removed and changed value with its exact path. Runs in your browser, with optional key and array order matching.",
+    "Compare two JSON documents online for free. See every added, removed and changed value with its exact path. Key and array order matching.",
   path: PATH,
 });
 

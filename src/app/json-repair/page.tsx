@@ -12,9 +12,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-repair";
 
 export const metadata = pageMetadata({
-  title: "JSON Repair",
+  title: "JSON Repair - Fix Broken JSON Online",
   description:
-    "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
+    "Fix broken JSON online for free. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
   path: PATH,
 });
 

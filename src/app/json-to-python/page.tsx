@@ -14,9 +14,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-python";
 
 export const metadata = pageMetadata({
-  title: "JSON to Python Class Generator (Pydantic)",
+  title: "JSON to Python Class Generator Online",
   description:
-    "Generate Python models from JSON: Pydantic v2 or dataclasses, snake_case fields, Field(alias) for the wire keys, Optional only where a key is absent or null.",
+    "Generate Python classes from JSON online for free. Pydantic v2 or dataclasses, snake_case fields and aliases for the wire keys.",
   path: PATH,
 });
 

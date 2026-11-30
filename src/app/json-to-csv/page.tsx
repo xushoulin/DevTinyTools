@@ -19,9 +19,9 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-to-csv";
 
 export const metadata = pageMetadata({
-  title: "JSON to CSV Converter",
+  title: "JSON to CSV Converter Online Free",
   description:
-    "Convert a JSON array to CSV online. Nested objects become dotted columns, every value is escaped per RFC 4180, and the file downloads ready for Excel.",
+    "Convert JSON to CSV online for free. Nested objects become dotted columns, RFC 4180 escaping, and the file downloads ready for Excel.",
   path: PATH,
 });
 
