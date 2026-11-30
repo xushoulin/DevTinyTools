@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdSlot } from "@/components/ad-slot";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { buttonClass } from "@/components/ui/button";
@@ -66,6 +67,8 @@ export function GuideShell({ guide, children }: GuideShellProps) {
         <article className="mt-9 space-y-9 text-sm leading-relaxed text-slate-600">
           {children}
         </article>
+
+        <AdSlot slot="contentMiddle" />
 
         <aside className="mt-10 rounded-lg border border-slate-200 bg-white p-5">
           <h2 className="text-sm font-semibold text-slate-900">Try it on your own data</h2>
