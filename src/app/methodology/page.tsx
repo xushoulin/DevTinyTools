@@ -14,7 +14,7 @@ import { GITHUB_REPO_URL, SITE_NAME } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "How we measure",
   description:
-    "Every number on DevTinyTools comes from running the same input through real parsers and compressors. Here are the versions, the inputs and the commands to reproduce them.",
+    "Every number on DevTinyTools comes from running real parsers and compressors. Here are the versions, inputs and commands to reproduce them.",
   path: "/methodology",
 });
 

@@ -14,7 +14,7 @@ const PATH = "/json-repair";
 export const metadata = pageMetadata({
   title: "JSON Repair",
   description:
-    "Repair broken JSON in your browser: fences, comments, trailing commas, single quotes, Python literals, curly quotes and truncated documents. Every change is reported.",
+    "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
   path: PATH,
 });
 

@@ -15,7 +15,7 @@ const PATH = "/json-to-schema";
 export const metadata = pageMetadata({
   title: "JSON to JSON Schema Generator (draft 2020-12)",
   description:
-    "Turn a JSON sample into a JSON Schema 2020-12 document in your browser. Required keys, integer vs number, nullable unions and nested $defs inferred from every element. Nothing is uploaded.",
+    "Generate a JSON Schema 2020-12 from a JSON sample. Required keys, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
   path: PATH,
 });
 
