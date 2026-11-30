@@ -1,31 +1,44 @@
 # 外链推广行动清单（按优先级）
 
-## 第 1 件：Bing Webmaster Tools（10 分钟，收益最大）
+更新：2026-11-30
 
-已验证：**Bing 目前对 shoulin.shop 收录为 0**（`site:` 查询返回无关结果）。2026-11-18 已用站内现成的验证文件作为 IndexNow key，把 sitemap 全部 32 个 URL 推送到 `api.indexnow.org`（200）、`bing.com/indexnow`（200）和 `yandex.com/indexnow`（202）。推送只是"告知有更新"，不等于收录——新站没有外链时 Bing 常常根本不来爬，所以下面的步骤仍要做。
+## 已完成
 
-1. 打开 https://www.bing.com/webmasters （国内可直接访问，无需代理）
-2. 用微软账号登录 → "Import from Google Search Console"（如果你的 GSC 已验证）或手动添加 `shoulin.shop`
-3. 验证方式选 CNAME 或 XML 文件（Spaceship DNS 加一条 CNAME 即可）
-4. 进后台 → Sitemaps → 提交 `https://www.shoulin.shop/sitemap.xml`
-5. 站内已有 IndexNow 自动推送，Bing 后台能看到推送记录
+### Bing Webmaster Tools
 
-Bing 收录会间接带动 DuckDuckGo（它用 Bing 的索引）。
+- `www.shoulin.shop` 已在 Bing Webmaster Tools 站点列表中。
+- sitemap `https://www.shoulin.shop/sitemap.xml` 已提交。
+- 2026-11-30 重新提交状态：`Processing`，已发现 34 个 URL（等待重新抓取新 sitemap）。
+- 站内 IndexNow 已重新推送 41 个 URL，返回 HTTP 200。
 
-## 第 2 件：V2EX 发帖（15 分钟）
+### dev.to 文章（已发布）
 
-用 `v2ex-post.md`，发在 /go/create 节点。发完挂 2 小时回复评论。
+- 链接：https://dev.to/xushoulin/i-built-15-json-tools-that-never-touch-a-server-these-are-the-edge-cases-that-nearly-broke-them-587l
+- 页面 HTTP 200，正文中包含 `https://www.shoulin.shop` 外链。
+- 标签：showdev、json（另几个标签未成功添加，不影响发布）。
+- 发布前修正了草稿中不准确的断言：格式化器实际经过 `JSON.parse`/`JSON.stringify`，会丢失 2^53 以上整数的精度。
 
-## 第 3 件：dev.to 文章（20 分钟）
+## 待手动处理
 
-用 `devto-article.md`。文章本身能被 Google 收录，是外链 + 长尾流量双收益。
+### V2EX 发帖
 
-## 第 4 件：Reddit（风险最高，最后做）
+- 目标节点：分享创造 `/go/create`
+- 文案：`promo/v2ex-post.md`
+- 状态：自动发帖被 Cloudflare 安全验证拦截，未完成。
+- 需要你打开 https://www.v2ex.com/new 手动通过验证并发布。
+- 发帖后 2 小时内回复评论；30 天内不要重复发帖或自顶。
 
-用 `reddit-post.md`，发 r/SideProject。账号最好有点历史发帖，全新账号发链接帖容易被自动删。
+### Reddit 发帖
 
-## GSC / AdSense 查询（我试过了，做不了）
+- 目标：r/SideProject
+- 文案：`promo/reddit-post.md`（推荐标题 2）
+- 状态：Chrome 中 Reddit 未登录，无法自动发布。
+- 需要你登录后打开 https://www.reddit.com/r/SideProject/submit/ 手动发布。
+- 发帖后前 2 小时回复所有评论；不要自己顶帖或发第二个链接。
 
-- GSC 和 AdSense 都需要访问 search.google.com / adsense.google.com——你的 Chrome 扩展浏览器没有代理，直连超时；curl 走 7897 代理也会被 Google 验证码拦截
-- **你需要在开了代理的环境下自己打开这两个后台看一眼**（1 分钟的事）
-- 顺手也可以把 AdSense 的 site 状态截图给我
+## 备注
+
+- GSC 和 AdSense 已可通过当前浏览器登录态访问，不再需要代理环境下的手动截图。
+- GSC 近 12 个月数据：2 次点击、167 次展示、CTR 1.2%、平均排名 39.9。
+- 排名查询集中在 JSON 报错类长尾词；已据此补充 `/guides/json-decode-error` 的旧版报错表。
+- 广告位已通过 Vercel 环境变量真实启用，线上已验证三个 slot 均渲染。
