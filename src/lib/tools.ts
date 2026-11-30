@@ -23,7 +23,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Fix broken JSON from an assistant or a config file: fences, comments, single quotes, trailing commas, Python literals and truncated tails — with every change reported.",
     description:
-      "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and closes truncated documents. Every change is reported.",
+      "Repair broken JSON in your browser. Removes fences, comments and trailing commas, fixes quotes and Python literals, and reports every change.",
     category: "JSON",
   },
   {
@@ -63,7 +63,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Compare two documents and list every added, removed and changed value with its path.",
     description:
-      "Compare two JSON documents and see every added, removed and changed value with its exact path. Optional key-order and array-order matching. Runs in your browser.",
+      "Compare two JSON documents and see every added, removed and changed value with its exact path, with optional key and array order matching. Runs in your browser.",
     category: "JSON",
   },
   {
@@ -83,7 +83,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Turn an array of JSON objects into a CSV file you can open in a spreadsheet.",
     description:
-      "Convert JSON to CSV online. Nested objects flatten into dotted columns, values are escaped per RFC 4180, and the result downloads ready for Excel. Runs in your browser.",
+      "Convert JSON to CSV online. Nested objects flatten into dotted columns, values follow RFC 4180, and the result downloads ready for Excel. Runs in your browser.",
     category: "JSON",
   },
   {
@@ -113,7 +113,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Convert CSV to JSON with RFC 4180 parsing, delimiter detection, dotted headers unflattened into nested objects and numbers converted only when they round-trip exactly.",
     description:
-      "Convert CSV to JSON in the browser. Handles quoted commas and line breaks, detects the delimiter, unflattens dotted headers and never rewrites a number it cannot round-trip.",
+      "Convert CSV to JSON in the browser. Handles quoted commas and line breaks, detects the delimiter, unflattens dotted headers and preserves numbers exactly.",
     category: "JSON",
   },
   {
@@ -123,7 +123,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate Java classes from JSON: primitives for required values, boxed types for optional and nullable ones, @JsonProperty for renamed keys and nested static classes.",
     description:
-      "Generate Java POJOs from JSON with primitives or boxed types chosen per field, @JsonProperty for snake_case keys and nested objects as static classes. Runs in your browser.",
+      "Generate Java POJOs from JSON with boxed or primitive types per field, @JsonProperty for snake_case keys and nested static classes. Runs in your browser.",
     category: "JSON",
   },
   {
@@ -133,7 +133,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Convert JSON to YAML or YAML to JSON in both directions, with multi-document support, error line numbers and YAML 1.2 typing rules.",
     description:
-      "Convert between JSON and YAML in your browser: both directions, multiple documents become a JSON array, quoted values keep their type, errors report a line number.",
+      "Convert between JSON and YAML in your browser: both directions, multi-document support, quoted values keep their type, errors report a line number.",
     category: "JSON",
   },
   {
@@ -153,7 +153,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Generate C# classes from JSON with nullable annotations taken from every record, initialisers that avoid CS8618 and [JsonPropertyName] for each wire key.",
     description:
-      "Generate C# classes from JSON with #nullable enable, long? and string? where a key is optional or null, and [JsonPropertyName] so System.Text.Json binds every key. Runs locally.",
+      "Generate C# classes from JSON with #nullable enable, nullable annotations where a key is optional or null, and [JsonPropertyName] for every wire key.",
     category: "JSON",
   },
   {
@@ -163,7 +163,7 @@ export const TOOLS: ToolDefinition[] = [
     summary:
       "Turn a JSON sample into a draft 2020-12 schema: required keys, nullable unions and nested $defs.",
     description:
-      "Generate a JSON Schema 2020-12 from a JSON sample in your browser. Required keys, type widening, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
+      "Generate a JSON Schema 2020-12 from a JSON sample. Required keys, nullable unions and nested $defs inferred from every array element. Nothing is uploaded.",
     category: "JSON",
   },
 ];

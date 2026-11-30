@@ -228,7 +228,7 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "convert-json-to-csv",
     href: "/guides/convert-json-to-csv",
-    title: "Converting JSON to CSV: what breaks on the way",
+    title: "Converting JSON to CSV: common breakages",
     shortTitle: "JSON to CSV",
     description:
       "CSV has no types and no nesting. The IDs Excel silently rounds, the leading zeros it eats, and the quoting rules a naive converter misses.",
@@ -237,6 +237,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "JSON and CSV look interchangeable because both are text, but they model data completely differently: one has types and nesting, the other has neither. Most conversion bugs are not converter bugs at all — they are the two formats disagreeing about what a value is.",
     publishedAt: "2026-11-12",
+    updatedAt: "2026-11-30",
     readingMinutes: 8,
     topic: "Converting",
     relatedTool: { href: "/json-to-csv", name: "JSON to CSV" },
@@ -248,7 +249,7 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "generate-typescript-types-from-json",
     href: "/guides/generate-typescript-types-from-json",
-    title: "JSON to TypeScript: your sample is not a schema",
+    title: "JSON to TypeScript: a sample is not a schema",
     shortTitle: "Typing JSON",
     description:
       "A generated interface is only as good as the sample behind it. What merging two responses changes, and the five things no generator can decide for you.",
@@ -257,6 +258,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "Generating TypeScript from JSON feels like a solved problem until the second response arrives with a field missing. The interface did not change; the data did. This guide is about the gap between a type that compiles and a type that is true, and how to tell which one you have.",
     publishedAt: "2026-11-13",
+    updatedAt: "2026-11-30",
     readingMinutes: 9,
     topic: "Typing",
     relatedTool: { href: "/json-to-typescript", name: "JSON to TypeScript" },
@@ -311,7 +313,7 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "convert-json-to-java-pojo",
     href: "/guides/convert-json-to-java-pojo",
-    title: "JSON to Java POJOs: primitive or boxed, and why it matters",
+    title: "JSON to Java POJOs: primitive or boxed",
     shortTitle: "Typing Java",
     description:
       "Primitive int hides a missing key behind 0. What Jackson does with null and absent values, why nested classes must be static, and when a record beats a POJO.",
@@ -320,6 +322,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "Java has no way to write “this key was not sent” in an int, and Jackson will not complain: it fills the primitive with 0 and moves on. That single decision, made per field and invisible in the sample, is the difference between a model that reports the document and one that invents values for it.",
     publishedAt: "2026-11-13",
+    updatedAt: "2026-11-30",
     readingMinutes: 9,
     topic: "Typing",
     relatedTool: { href: "/json-to-java", name: "JSON to Java" },
@@ -332,7 +335,7 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "repair-llm-json-output",
     href: "/guides/repair-llm-json-output",
-    title: "Why LLM JSON output breaks, and how to repair it",
+    title: "Why LLM JSON output breaks and how to fix it",
     shortTitle: "Repair LLM output",
     description:
       "Six real parser messages behind assistant-generated JSON, why repair order matters, and the faults a repair tool should refuse to guess at.",
@@ -341,6 +344,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "An assistant writes JSON the way it writes prose — with a fence, a preamble and the occasional Python value. None of that is valid JSON, but all of it can be reversed without changing the data. Here is what the parser actually complains about, and the order a safe repair has to follow.",
     publishedAt: "2026-11-18",
+    updatedAt: "2026-11-30",
     readingMinutes: 9,
     topic: "Errors",
     relatedTool: { href: "/json-repair", name: "JSON Repair" },
@@ -353,7 +357,7 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "convert-json-to-csharp-class",
     href: "/guides/convert-json-to-csharp-class",
-    title: "JSON to C#: nullable annotations, CS8618 and JsonElement",
+    title: "JSON to C#: nullable, CS8618 and JsonElement",
     shortTitle: "Typing C#",
     description:
       "Why a required property needs a default, what string? promises, and why a mixed-type field becomes a JsonElement that dies with its document.",
@@ -362,6 +366,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "A generated C# class compiles under #nullable enable and binds the sample response, which makes it look finished. What it does not tell you is that a missing key leaves an initialised default in place, that a mixed-type field is a view into a document someone else may dispose, and that required means something the compiler can enforce if you ask it to.",
     publishedAt: "2026-11-13",
+    updatedAt: "2026-11-30",
     readingMinutes: 9,
     topic: "Typing",
     relatedTool: { href: "/json-to-csharp", name: "JSON to C#" },

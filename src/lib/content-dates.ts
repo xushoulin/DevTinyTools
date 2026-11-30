@@ -22,19 +22,19 @@ export const CORE_PAGE_DATES = {
 } as const;
 
 export const TOOL_PAGE_DATES: Record<string, string> = {
-  "/json-repair": "2026-11-18",
+  "/json-repair": "2026-11-30",
   "/json-formatter": "2026-10-22",
   "/json-validator": "2026-10-29",
   "/json-minifier": "2026-10-22",
-  "/json-diff": "2026-10-29",
+  "/json-diff": "2026-11-30",
   "/json-escape": "2026-11-02",
-  "/json-to-csv": "2026-11-12",
+  "/json-to-csv": "2026-11-30",
   "/json-to-typescript": "2026-11-13",
   "/json-to-go": "2026-11-13",
-  "/csv-to-json": "2026-11-13",
-  "/json-to-java": "2026-11-13",
-  "/json-to-csharp": "2026-11-13",
+  "/csv-to-json": "2026-11-30",
+  "/json-to-java": "2026-11-30",
+  "/json-to-csharp": "2026-11-30",
   "/json-to-python": "2026-11-13",
-  "/json-to-yaml": "2026-11-16",
-  "/json-to-schema": "2026-11-19",
+  "/json-to-yaml": "2026-11-30",
+  "/json-to-schema": "2026-11-30",
 };

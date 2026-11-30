@@ -10,6 +10,7 @@ import {
   relatedGuides,
 } from "./guides";
 import { TOOLS } from "./tools";
+import { SITE_NAME } from "./site";
 
 describe("GUIDES registry", () => {
   it("has at least one guide", () => {
@@ -40,6 +41,12 @@ describe("GUIDES registry", () => {
     for (const guide of GUIDES) {
       expect(guide.description.length).toBeLessThanOrEqual(160);
       expect(guide.description.length).toBeGreaterThan(50);
+    }
+  });
+
+  it("keeps full titles inside the search snippet limit", () => {
+    for (const guide of GUIDES) {
+      expect(guide.title.length + ` | ${SITE_NAME}`.length).toBeLessThanOrEqual(60);
     }
   });
 
