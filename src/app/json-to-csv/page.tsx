@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToCsvTool } from "@/components/tools/json-to-csv-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CSV_PRO_CHAR_LIMIT,
@@ -91,6 +92,20 @@ export default function JsonToCsvPage() {
 
         <div className="mt-6">
           <JsonToCsvTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              Nested objects become dotted column names and the comma inside a quoted value
+              stays inside its cell. That is the part a text replacement gets wrong.
+            </p>
+            <WorkedExample
+              input={'[{"id":1,"user":{"name":"A, B"}},{"id":2,"user":{"name":"C"}}]'}
+              output={'id,user.name\n1,"A, B"\n2,C'}
+              takeaway="The header is derived from the first record. A later record with an extra key adds a column and leaves the earlier row empty there."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

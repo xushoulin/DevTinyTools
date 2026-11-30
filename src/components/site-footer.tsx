@@ -11,6 +11,7 @@ type FooterLink = { href: string; label: string; external?: boolean };
 
 const SITE_LINKS: FooterLink[] = [
   { href: "/guides", label: "Guides" },
+  { href: "/methodology", label: "How we measure" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },

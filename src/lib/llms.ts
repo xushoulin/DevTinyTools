@@ -66,7 +66,7 @@ export function buildLlmsTxt(): string {
     // one-line teaser so the file stays compact as the guide set grows: every
     // guide's URL is still present, which is what a reader needs to follow it.
     lines.push(
-      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 110)}`,
+      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 95)}`,
     );
   }
   lines.push("");
@@ -80,6 +80,7 @@ export function buildLlmsTxt(): string {
   lines.push("## Optional", "");
   lines.push(
     `- [About](${absoluteUrl("/about")})`,
+    `- [How we measure](${absoluteUrl("/methodology")})`,
     `- [Privacy policy](${absoluteUrl("/privacy-policy")})`,
     `- [Terms of sale](${absoluteUrl("/terms")})`,
     `- [Refund policy](${absoluteUrl("/refund")})`,

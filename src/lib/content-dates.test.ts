@@ -26,6 +26,7 @@ describe("sitemap content dates", () => {
         "/about",
         "/contact",
         "/guides",
+        "/methodology",
         "/privacy-policy",
         "/terms",
         "/refund",

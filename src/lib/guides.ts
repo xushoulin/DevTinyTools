@@ -376,6 +376,48 @@ export const GUIDES: GuideDefinition[] = [
       "convert-json-to-go-struct",
     ],
   },
+  {
+    slug: "json-escape-sequences",
+    href: "/guides/json-escape-sequences",
+    title: "JSON escape sequences: what parsers accept",
+    shortTitle: "Escape sequences",
+    description:
+      "Seven escape sequences run through Node, Python and Ruby. Three accept a short hex escape and only one rejects a braced emoji. Here are the exact results.",
+    summary:
+      "The same backslash sequence is accepted by one parser, rejected by another and silently changed by a third. A measured table of what actually happens when JSON meets an escape it does not define.",
+    lede:
+      "Escape sequences look like a corner of JSON nobody argues about until a payload crosses languages. A string that parses in Ruby can fail in Node; a lone surrogate survives one parser and stops another. These are the results of running the same seven inputs through three real implementations, not a reading of the specification.",
+    publishedAt: "2026-11-30",
+    readingMinutes: 9,
+    topic: "Syntax",
+    relatedTool: { href: "/json-escape", name: "JSON Escape" },
+    related: [
+      "bytes-encoding-json",
+      "json-error-messages-explained",
+      "json5-trailing-commas-and-comments",
+    ],
+  },
+  {
+    slug: "bytes-encoding-json",
+    href: "/guides/bytes-encoding-json",
+    title: "BOM and UTF-16: when valid JSON fails",
+    shortTitle: "Bytes vs text",
+    description:
+      "A UTF-8 BOM, a UTF-16 payload and a Latin-1 byte: the same document parses or crashes depending on whether you hand Python bytes or text.",
+    summary:
+      "A BOM is invisible in an editor and decisive in a parser. Handed bytes it is detected and removed; handed a decoded string it is a character where a value should be. Here is what four real inputs do.",
+    lede:
+      "The phrase “invalid JSON” hides two different failures: the bytes never decoded, or the decoded text never parsed. Python separates them into two exceptions, but only if you feed it the right type. This guide walks through four inputs measured on CPython 3.13 and shows which layer rejects each one.",
+    publishedAt: "2026-11-30",
+    readingMinutes: 8,
+    topic: "Errors",
+    relatedTool: { href: "/json-validator", name: "JSON Validator" },
+    related: [
+      "json-escape-sequences",
+      "json-decode-error",
+      "json-unexpected-token-at-position-0",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): GuideDefinition | undefined {

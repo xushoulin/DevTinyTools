@@ -79,6 +79,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: absoluteUrl("/methodology"),
+      lastModified: new Date(CORE_PAGE_DATES["/methodology"]),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
   return [...tools, ...guidesIndex, ...guides, ...core];

@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonDiffTool } from "@/components/tools/json-diff-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { MAX_DIFF_ENTRIES } from "@/lib/json-diff";
 import { formatCount } from "@/lib/json-utils";
@@ -67,6 +68,20 @@ export default function JsonDiffPage() {
 
         <div className="mt-6">
           <JsonDiffTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              A structural diff reports the path to each change, so a value buried three
+              objects deep is still identifiable in a ticket.
+            </p>
+            <WorkedExample
+              input={'Left:  {"user":{"name":"Ada","active":true}}\nRight: {"user":{"name":"Ada","active":false}}'}
+              output={'changed  $.user.active\n  true → false'}
+              takeaway="Key order is ignored by default, so reformatting the document does not produce a wall of false changes."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

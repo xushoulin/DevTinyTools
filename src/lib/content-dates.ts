@@ -19,6 +19,7 @@ export const CORE_PAGE_DATES = {
   "/terms": "2026-11-21",
   "/refund": "2026-11-21",
   "/guides": "2026-10-29",
+  "/methodology": "2026-11-30",
 } as const;
 
 export const TOOL_PAGE_DATES: Record<string, string> = {

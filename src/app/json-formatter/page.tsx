@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonFormatterTool } from "@/components/tools/json-formatter-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { ROUND_TRIP } from "@/lib/json-references";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
@@ -106,6 +107,21 @@ export default function JsonFormatterPage() {
 
         <div className="mt-6">
           <JsonFormatterTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              A minified API response arrives as one line. Formatting changes only the
+              whitespace, so the values you compare afterwards are still the ones the service
+              sent.
+            </p>
+            <WorkedExample
+              input={'{"id":42,"tags":["a","b"],"ok":true}'}
+              output={'{\n  "id": 42,\n  "tags": ["a", "b"],\n  "ok": true\n}'}
+              takeaway="One member per line makes a version-control diff show the changed value instead of a whole rewritten line."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />
