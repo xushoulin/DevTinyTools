@@ -3,8 +3,8 @@ import { AD_SLOTS, ADSENSE_CLIENT, isSlotActive, type AdSlotKey } from "@/lib/ad
 /**
  * Reserved advertising region.
  *
- * Renders nothing at all unless a slot is explicitly configured in
- * `src/lib/ads.ts`, so an unconfigured site never shows an empty box. The
+ * Renders nothing at all unless the slot has a configured ad unit id (see
+ * `src/lib/ads.ts`), so an unconfigured site never shows an empty box. The
  * component is intentionally excluded from the tool panes: it sits below the
  * tool, between content sections, or above the footer.
  */
@@ -28,6 +28,11 @@ export function AdSlot({ slot, className = "" }: { slot: AdSlotKey; className?: 
         data-ad-slot={definition.slotId}
         data-ad-format="auto"
         data-full-width-responsive="true"
+      />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: "(adsbygoogle=window.adsbygoogle||[]).push({});",
+        }}
       />
     </aside>
   );

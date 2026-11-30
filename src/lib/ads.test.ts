@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  AD_SLOTS,
   ADSENSE_CLIENT,
   ADSENSE_PUBLISHER_ID,
   ADSENSE_SCRIPT_ENABLED,
+  ADSERVING_ENABLED,
   adsTxtBody,
+  isSlotActive,
+  normalizeSlotId,
+  type AdSlotKey,
 } from "./ads";
 
 describe("ads.txt", () => {
@@ -26,5 +31,23 @@ describe("ads.txt", () => {
     const body = adsTxtBody() ?? "";
     expect(body.split("\n").filter(Boolean)).toHaveLength(1);
     expect(body.endsWith("\n")).toBe(true);
+  });
+});
+
+describe("ad slots", () => {
+  it("accepts only plain numeric slot ids", () => {
+    expect(normalizeSlotId("1234567890")).toBe("1234567890");
+    expect(normalizeSlotId(" 1234567890 ")).toBe("1234567890");
+    expect(normalizeSlotId("ca-pub-1234567890")).toBe("");
+    expect(normalizeSlotId("1234abc")).toBe("");
+    expect(normalizeSlotId(undefined)).toBe("");
+  });
+
+  it("activates a slot only when it has an id and ads can be served", () => {
+    for (const key of Object.keys(AD_SLOTS) as AdSlotKey[]) {
+      expect(isSlotActive(key)).toBe(
+        ADSERVING_ENABLED && AD_SLOTS[key].slotId !== "",
+      );
+    }
   });
 });

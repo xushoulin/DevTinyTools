@@ -81,6 +81,8 @@ export function buildLlmsTxt(): string {
   lines.push(
     `- [About](${absoluteUrl("/about")})`,
     `- [Privacy policy](${absoluteUrl("/privacy-policy")})`,
+    `- [Terms of sale](${absoluteUrl("/terms")})`,
+    `- [Refund policy](${absoluteUrl("/refund")})`,
     `- [Contact](${absoluteUrl("/contact")})`,
     `- [Source code](${GITHUB_REPO_URL}) (MIT)`,
     "",

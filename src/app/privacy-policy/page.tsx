@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ADSENSE_SCRIPT_ENABLED } from "@/lib/ads";
+import { ADSENSE_SCRIPT_ENABLED, ADSERVING_ENABLED } from "@/lib/ads";
 import { ANALYTICS_ENABLED, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { pageMetadata } from "@/lib/metadata";
 import { PRIVACY_LAST_UPDATED, SITE_NAME } from "@/lib/site";
@@ -12,15 +12,24 @@ import { PRIVACY_LAST_UPDATED, SITE_NAME } from "@/lib/site";
  * the HTML — and cannot describe live tracking before it exists.
  */
 const ADSENSE_ACTIVE = ADSENSE_SCRIPT_ENABLED;
+const ADSERVING_ACTIVE = ADSERVING_ENABLED;
 const ANALYTICS_ACTIVE = ANALYTICS_ENABLED;
+
+const adsPolicyParagraph = ADSERVING_ACTIVE
+  ? "This site displays advertisements through Google AdSense. Google and its partners may use cookies or similar technologies to serve and measure them, and may process data as described in"
+  : "This site loads the Google AdSense loader script so that Google can verify ownership of the domain and review the site for advertising. No ad unit is displayed yet: the reserved positions render nothing until an ad unit id is configured. When ads are enabled, Google and its partners may use cookies or similar technologies to serve and measure them, and may process data as described in";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description: ANALYTICS_ACTIVE
-    ? "How DevTinyTools handles data: JSON is processed locally in your browser, and the only third-party scripts are Google AdSense and Google Analytics."
-    : ADSENSE_ACTIVE
-      ? "How DevTinyTools handles data: JSON is processed locally in your browser, and the only third-party script on the site is the Google AdSense loader."
-      : "How DevTinyTools handles data: JSON is processed locally in your browser, and the site does not use analytics, advertising cookies or accounts.",
+    ? ADSERVING_ACTIVE
+      ? "How DevTinyTools handles data: JSON is processed locally in your browser. Google AdSense ads and Google Analytics are active and both may set cookies."
+      : "How DevTinyTools handles data: JSON is processed locally in your browser, and the only third-party scripts are Google AdSense and Google Analytics."
+    : ADSERVING_ACTIVE
+      ? "How DevTinyTools handles data: JSON is processed locally in your browser, and Google AdSense ads are displayed and may set cookies."
+      : ADSENSE_ACTIVE
+        ? "How DevTinyTools handles data: JSON is processed locally in your browser, and the only third-party script on the site is the Google AdSense loader."
+        : "How DevTinyTools handles data: JSON is processed locally in your browser, and the site does not use analytics, advertising cookies or accounts.",
   path: "/privacy-policy",
 });
 
@@ -61,7 +70,9 @@ export default function PrivacyPolicyPage() {
             This site sets no cookies of its own. The only local value it stores is
             an activated Pro licence key, if you buy one.
             {ANALYTICS_ACTIVE && ADSENSE_ACTIVE
-              ? " Google AdSense and Google Analytics are both loaded, and each may set its own cookies — see section 5."
+              ? ADSERVING_ACTIVE
+                ? " Google AdSense ads and Google Analytics are both active, and each may set its own cookies — see section 5."
+                : " Google AdSense and Google Analytics are both loaded, and each may set its own cookies — see section 5."
               : ANALYTICS_ACTIVE
                 ? " Google Analytics is loaded and may set its own cookies — see section 5."
                 : ADSENSE_ACTIVE
@@ -70,9 +81,9 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             {ANALYTICS_ACTIVE
-              ? "Google Analytics 4 records aggregate page views and referrers so the tools can be improved. It never receives anything you paste into a tool, and no ad unit is displayed yet."
+              ? `Google Analytics 4 records aggregate page views and referrers so the tools can be improved. It never receives anything you paste into a tool. ${ADSERVING_ACTIVE ? "Ads are displayed through Google AdSense." : "No ad unit is displayed yet."}`
               : ADSENSE_ACTIVE
-                ? "No analytics service is installed. The only third-party script is the Google AdSense loader; no ad unit is displayed yet."
+                ? `No analytics service is installed. The only third-party script is Google AdSense; ${ADSERVING_ACTIVE ? "ads are displayed." : "no ad unit is displayed yet."}`
                 : "No analytics and no advertising code are currently active. If that changes, this policy will be updated before the change goes live."}
           </li>
         </ul>
@@ -173,8 +184,9 @@ export default function PrivacyPolicyPage() {
           </p>
           {ADSENSE_ACTIVE ? (
             <p className="mt-2">
-              One third-party script is loaded for advertising: the Google AdSense loader.
-              Through it, Google may set or read cookies in your browser and receive technical
+              {ADSERVING_ACTIVE
+                ? "Google AdSense is loaded and displays ads on this site. Through it, Google may set or read cookies in your browser and receive technical"
+                : "One third-party script is loaded for advertising: the Google AdSense loader. Through it, Google may set or read cookies in your browser and receive technical"}
               data such as your IP address and user agent, which it uses for ad delivery,
               frequency capping, fraud prevention and measurement. Those cookies belong to
               Google, not to this site, and are covered by Google&apos;s own policies. No
@@ -272,16 +284,7 @@ export default function PrivacyPolicyPage() {
           {ADSENSE_ACTIVE ? (
             <>
               <p className="mt-2">
-                This site loads the Google AdSense loader script so that Google can verify
-                ownership of the domain and review the site for advertising. The script is
-                the only third-party code on the page.
-              </p>
-              <p className="mt-2">
-                No ad unit is displayed yet: the reserved positions in the layout render
-                nothing until an ad unit id is configured, and an empty placeholder box is
-                never shown. When ads are enabled, Google and its partners may use cookies or
-                similar technologies to serve and measure them, and may process data as
-                described in{" "}
+                {adsPolicyParagraph}{" "}
                 <a
                   href="https://policies.google.com/technologies/ads"
                   rel="noopener noreferrer"
@@ -358,10 +361,12 @@ export default function PrivacyPolicyPage() {
         <section id="choices">
           <h2 className="text-lg font-semibold text-slate-900">10. Your choices</h2>
           <p className="mt-2">
-            Because the tools do not collect personal data, there is nothing stored here to
-            access, correct or delete. You can use the site without providing any information
-            at all. Standard browser controls — blocking scripts, clearing site data, using a
-            private window — apply as they would on any other site.
+            Because the tools do not collect personal data, there is no profile to access
+            or delete. The one local value this site&apos;s own code stores is an activated Pro
+            licence key (section 3); you can remove it with the deactivate control in the
+            licence dialog or by clearing site data. You can use the tools without providing
+            any information at all. Standard browser controls — blocking scripts, clearing
+            site data, using a private window — apply as they would on any other site.
           </p>
         </section>
 

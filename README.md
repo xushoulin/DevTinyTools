@@ -27,6 +27,8 @@ Current tools:
 | `/about`          | About the site              |
 | `/contact`        | Contact information         |
 | `/privacy-policy` | Privacy policy              |
+| `/terms`          | Terms of sale               |
+| `/refund`         | Refund policy               |
 
 ## Stack
 
@@ -55,15 +57,18 @@ npm run check      # lint + typecheck + test + build
 
 ## Environment variables
 
-All three variables are optional. A Vercel deployment needs no configuration at all.
+All six variables are optional. A Vercel deployment needs no configuration at all.
 
 | Variable                       | Purpose                                                                 |
 | ------------------------------ | ----------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`         | Overrides the canonical origin used by metadata, `robots.txt` and `sitemap.xml`. |
 | `NEXT_PUBLIC_CONTACT_EMAIL`    | When set, `/contact` shows a `mailto:` link. When empty, nothing is shown. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID`| GA4 web-stream id (`G-XXXXXXXXXX`). When empty, no analytics is emitted at all. |
+| `NEXT_PUBLIC_AD_SLOT_TOOL_BELOW` | Numeric AdSense ad unit id below a tool. |
+| `NEXT_PUBLIC_AD_SLOT_CONTENT_MIDDLE` | Numeric AdSense ad unit id between content sections. |
+| `NEXT_PUBLIC_AD_SLOT_BEFORE_FOOTER` | Numeric AdSense ad unit id above the footer. |
 
-All three are inlined at build time, so changing any of them requires a new deployment.
+All six are inlined at build time, so changing any of them requires a new deployment.
 
 The canonical origin is resolved in this order:
 
@@ -249,12 +254,22 @@ google.com, pub-XXXX, DIRECT, f08c47fec0942fa0
 That is what AdSense needs in order to verify the domain and review it. The
 loader alone displays no ad.
 
-`ADS_ENABLED` is still `false` and every slot id is empty, so the three reserved
-positions in `src/components/ad-slot.tsx` return `null` — no empty box ever
-renders. Enabling a slot requires `ADS_ENABLED = true` **and** an ad unit id.
+The three reserved positions in `src/components/ad-slot.tsx` render nothing
+until an ad unit id is configured. Ids are read at build time from
+`NEXT_PUBLIC_AD_SLOT_TOOL_BELOW`, `NEXT_PUBLIC_AD_SLOT_CONTENT_MIDDLE` and
+`NEXT_PUBLIC_AD_SLOT_BEFORE_FOOTER` (see `.env.example`). `ADS_ENABLED` is
+derived from those values: any valid numeric id activates that position, emits
+the `adsbygoogle.push({})` call, and makes `ADSERVING_ENABLED` true. Change an id
+in Vercel and redeploy — no code edit is needed.
+
+While every slot id is empty the site stays in loader-only mode. That is fine
+while an application is pending, but for a re-review you should configure at
+least one slot so the crawler sees a real ad unit. No empty placeholder box is
+ever rendered.
 
 Both `/ads.txt` and the advertising section of the privacy policy are generated
-from the same constant, so they cannot drift apart. Setting
+from the same constants, so the policy switches from "no ad unit is displayed
+yet" to describing live ads when a slot is activated. Setting
 `ADSENSE_PUBLISHER_ID = ""` removes the script, makes `/ads.txt` answer 404, and
 reverts the policy to its "no advertising code" wording.
 
