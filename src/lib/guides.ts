@@ -174,6 +174,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "Python reports this error for an empty body, for a web page, and for a document that is correct except for one comma — and the sentence is identical all three times. What separates them is the first byte, not the wording.",
     publishedAt: "2026-11-03",
+    updatedAt: "2026-11-30",
     readingMinutes: 9,
     topic: "Errors",
     relatedTool: { href: "/json-validator", name: "JSON Validator" },

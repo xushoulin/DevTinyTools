@@ -161,6 +161,87 @@ print(repr(body[:40]))   # b'' or b'<!DOCTYPE html>' or b"'{..."
       </ContentSection>
 
       <ContentSection
+        id="legacy-messages"
+        title="Older messages still showing up in search"
+      >
+        <p>
+          Search results still send people to this page with messages that current CPython
+          no longer prints. They come from Python 2, older <InlineCode>simplejson</InlineCode>{" "}
+          releases and libraries that wrap the decoder. The cause is the same as the modern
+          position-zero error: the parser never found a value at the start of the document.
+        </p>
+        <div className="mt-1 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <table className="w-full min-w-[620px] border-collapse text-left text-[13px]">
+            <caption className="sr-only">
+              Legacy JSON decode messages and what they mean in current Python
+            </caption>
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                <th scope="col" className="px-3 py-2 font-semibold">Message you searched for</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Current equivalent</th>
+                <th scope="col" className="px-3 py-2 font-semibold">What to check first</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 align-top">
+              <tr>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-800">
+                  No JSON object could be decoded
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-600">
+                  Expecting value: line 1 column 1 (char 0)
+                </td>
+                <td className="px-3 py-2.5 text-slate-600">
+                  Print <InlineCode>repr(body[:40])</InlineCode>. Empty body, HTML and a
+                  quoted string all arrive here.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-800">
+                  Extra data
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-600">
+                  Extra data: line 1 column 8 (char 7)
+                </td>
+                <td className="px-3 py-2.5 text-slate-600">
+                  One document was expected, but two were concatenated or a suffix was
+                  appended after the closing brace.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-800">
+                  the document is empty (offset: 0)
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-600">
+                  Expecting value: line 1 column 1 (char 0)
+                </td>
+                <td className="px-3 py-2.5 text-slate-600">
+                  The response body had zero length. Check the status code and the proxy
+                  before looking at the JSON.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-800">
+                  Parse error / JSON parse error
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[12px] text-slate-600">
+                  Varies by engine and position
+                </td>
+                <td className="px-3 py-2.5 text-slate-600">
+                  This is a category, not a message. Paste the exact sentence and the first
+                  forty bytes into the validator to get a position.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          If the message you have is not in either table, it is still worth checking the
+          first byte before the syntax. A decoder that reports position zero has not read
+          far enough to know which document you meant.
+        </p>
+      </ContentSection>
+
+      <ContentSection
         id="the-message-that-changed"
         title="The one message that changed between releases"
       >
