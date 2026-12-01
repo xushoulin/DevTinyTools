@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonRepairTool } from "@/components/tools/json-repair-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 
@@ -125,6 +126,17 @@ export default function JsonRepairPage() {
 
         <div className="mt-6">
           <JsonRepairTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>Repair only applies mechanical rewrites. Every change is reported, so you can see what the tool decided.</p>
+            <WorkedExample
+              input={"\`\`\`json\n{\n  name: \"Ada\",\n  active: True,\n}\n\`\`\`"}
+              output={"{\n  \"name\": \"Ada\",\n  \"active\": true\n}\n\nChanges:\n- removed markdown fence\n- quoted bare key: name\n- quoted bare key: active\n- True -> true\n- removed trailing comma"}
+              takeaway={"A strict JSON.parse must accept the result before the repaired document is shown."}
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToTypeScriptTool } from "@/components/tools/json-to-typescript-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { PRO_PRICE_LIFETIME, TYPE_PRO_CHAR_LIMIT, getProCheckoutUrl } from "@/lib/pro";
 import { absoluteUrl } from "@/lib/site";
@@ -125,6 +126,17 @@ export default function JsonToTypeScriptPage() {
 
         <div className="mt-6">
           <JsonToTypeScriptTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>Every array element is sampled, not just the first record.</p>
+            <WorkedExample
+              input={"[{\"id\":1,\"name\":\"Ada\"},{\"id\":2,\"email\":\"ada@example.com\"}]"}
+              output={"export interface RootObject {\n  id: number;\n  name?: string;\n  email?: string;\n}"}
+              takeaway={"A key that appears in only some records becomes optional. A generated type reflects the sample, not a contract you never supplied."}
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

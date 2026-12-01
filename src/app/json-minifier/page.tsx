@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonMinifierTool } from "@/components/tools/json-minifier-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { SIZE_MEASUREMENTS } from "@/lib/json-references";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
@@ -78,6 +79,17 @@ export default function JsonMinifierPage() {
 
         <div className="mt-6">
           <JsonMinifierTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>Minification changes whitespace, not values. The byte counter shows what that is worth on your document.</p>
+            <WorkedExample
+              input={"{\n  \"id\": 42,\n  \"tags\": [\"a\", \"b\"],\n  \"ok\": true\n}"}
+              output={"{\"id\":42,\"tags\":[\"a\",\"b\"],\"ok\":true}"}
+              takeaway={"The output is semantically identical. For an HTTP response that is already gzip or brotli compressed, the wire saving may be small."}
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

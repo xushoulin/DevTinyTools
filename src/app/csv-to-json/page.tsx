@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { CsvToJsonTool } from "@/components/tools/csv-to-json-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CSV_PRO_CHAR_LIMIT,
@@ -89,6 +90,17 @@ export default function CsvToJsonPage() {
 
         <div className="mt-6">
           <CsvToJsonTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>Quoted commas stay inside one cell, and dotted headers become nested objects.</p>
+            <WorkedExample
+              input={"id,user.name,user.role\n1,\"A, B\",admin\n2,C,viewer"}
+              output={"[\n  {\"id\":1,\"user\":{\"name\":\"A, B\",\"role\":\"admin\"}},\n  {\"id\":2,\"user\":{\"name\":\"C\",\"role\":\"viewer\"}}\n]"}
+              takeaway={"Numbers are converted only when they round-trip exactly, so IDs and leading zeroes are not silently rewritten."}
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />
