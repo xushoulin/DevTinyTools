@@ -42,3 +42,66 @@
 - GSC 近 12 个月数据：2 次点击、167 次展示、CTR 1.2%、平均排名 39.9。
 - 排名查询集中在 JSON 报错类长尾词；已据此补充 `/guides/json-decode-error` 的旧版报错表。
 - 广告位已通过 Vercel 环境变量真实启用，线上已验证三个 slot 均渲染。
+
+---
+
+## 2026-12-01 复查结果
+
+### Google Search Console
+
+- 效果数据仍为：2 次点击、167 次展示、CTR 1.2%、平均排名 39.9。
+- 索引状态：17 个网页已编入索引，18 个未编入索引。
+- sitemap 已于 2026-12-01 重新提交：状态成功，已发现 41 个网页。
+- 已通过 URL Inspection 请求索引：
+  - `/`
+  - `/tools`
+  - `/json-formatter`
+  - `/json-to-csv`
+  - `/csv-to-json`
+- 当日 URL Inspection 配额已用完，不再重复提交。
+
+### 明天优先请求索引的未收录页面
+
+按优先级（工具页优先于指南页，法律页最后）：
+
+1. `/json-diff`
+2. `/json-to-csharp`
+3. `/json-to-go`
+4. `/json-to-java`
+5. `/json-to-python`
+6. `/json-to-typescript`
+7. `/json-to-yaml`
+8. `/guides/convert-json-to-csharp-class`
+9. `/guides/convert-json-to-csv`
+10. `/guides/convert-json-to-go-struct`
+
+配额仍有余量的话继续：
+
+11. `/guides/convert-json-to-java-pojo`
+12. `/guides/generate-typescript-types-from-json`
+13. `/terms`
+14. `/refund`
+
+### Bing Webmaster Tools
+
+- sitemap 状态：Success。
+- 最近提交和抓取日期：2026-11-30。
+- 已发现 URL：41。
+- 搜索表现：0 次点击、6 次展示。
+- 主要建议：高质量外链不足。
+
+### 外链收录
+
+Google `site:` 查询暂未发现：
+
+- 两篇 dev.to 文章
+- GitHub 仓库 `xushoulin/DevTinyTools`
+
+结论：外链已发布但尚未进入 Google 索引；不是链接失效。下一步是等抓取，而不是继续堆页面。
+
+### 当前结论
+
+- 不再改代码，等索引和抓取周期。
+- 明天继续请求剩余页面编入索引。
+- 1–2 周后复查 GSC、Bing 和 `site:` 外链收录。
+- AdSense 暂不重新申请审核，等展示和点击有增长后再申请。
