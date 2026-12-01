@@ -105,3 +105,19 @@ Google `site:` 查询暂未发现：
 - 明天继续请求剩余页面编入索引。
 - 1–2 周后复查 GSC、Bing 和 `site:` 外链收录。
 - AdSense 暂不重新申请审核，等展示和点击有增长后再申请。
+
+### 2026-12-01 追加索引请求
+
+本轮配额恢复后又成功请求了：
+
+- `/json-diff`
+- `/json-to-csharp`
+- `/json-to-go`
+
+随后再次触发配额上限，剩余页面只能等下一个配额周期继续。
+
+补充发现：GSC 已显示 `/json-diff` 的一个引荐来源为 dev.to 文章：
+
+`https://dev.to/xushoulin/devto-post-1-precision-2j1j`
+
+这说明至少有一篇 dev.to 内容已经被 Google 识别为引荐来源，但 `site:` 查询仍未显示该文章本身已收录。
