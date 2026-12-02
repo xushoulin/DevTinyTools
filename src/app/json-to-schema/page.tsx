@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToSchemaTool } from "@/components/tools/json-to-schema-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 
@@ -78,6 +79,24 @@ export default function JsonToSchemaPage() {
 
         <div className="mt-6">
           <JsonToSchemaTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              Sampling an array of objects widens{" "}
+              <code className="font-mono text-[12px]">10</code> +{" "}
+              <code className="font-mono text-[12px]">19.5</code> to{" "}
+              <code className="font-mono text-[12px]">number</code> and collapses a string
+              plus <code className="font-mono text-[12px]">null</code> into a compact type
+              array.
+            </p>
+            <WorkedExample
+              input={'[\n  {"id":1,"total":10,"note":"rush"},\n  {"id":2,"total":19.5,"note":null}\n]'}
+              output={'{\n  "$schema": "https://json-schema.org/draft/2020-12/schema",\n  "title": "Order",\n  "type": "array",\n  "items": {\n    "$ref": "#/$defs/OrderItem"\n  },\n  "$defs": {\n    "OrderItem": {\n      "type": "object",\n      "properties": {\n        "id": { "type": "integer" },\n        "total": { "type": "number" },\n        "note": { "type": ["string", "null"] }\n      },\n      "required": ["id", "total", "note"],\n      "additionalProperties": false\n    }\n  }\n}'}
+              takeaway="Every object key present in all sampled records lands in required; drop a key from one record and it becomes optional."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

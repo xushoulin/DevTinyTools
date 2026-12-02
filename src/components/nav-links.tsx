@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
+  { href: "/tools", label: "All Tools" },
   { href: "/json-formatter", label: "Formatter" },
   { href: "/json-validator", label: "Validator" },
-  { href: "/json-minifier", label: "Minifier" },
+  { href: "/json-repair", label: "Repair" },
   { href: "/json-diff", label: "Diff" },
   { href: "/json-to-csv", label: "CSV" },
   { href: "/json-to-typescript", label: "TypeScript" },
@@ -119,6 +120,20 @@ export function MobileNav() {
             })}
           </ul>
           <div className="mt-1 border-t border-slate-100 pt-1">
+            <Link
+              href="/about"
+              onClick={close}
+              className="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              onClick={close}
+              className="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            >
+              Contact
+            </Link>
             <Link
               href="/privacy-policy"
               onClick={close}

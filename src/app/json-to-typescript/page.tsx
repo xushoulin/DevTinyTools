@@ -117,7 +117,7 @@ export default function JsonToTypeScriptPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON to TypeScript" },
           ]}
           title="JSON to TypeScript, Zod & Schema Generator"

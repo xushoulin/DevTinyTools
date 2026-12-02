@@ -77,8 +77,17 @@ export default function AboutPage() {
                 If a task can be done in the browser, it is done in the browser.
               </>,
               <>
-                <strong className="font-medium text-slate-900">No accounts.</strong> Nothing
-                here needs a profile, an email address or a billing relationship.
+                <strong className="font-medium text-slate-900">No accounts.</strong> Using the
+                free tools needs no profile, no email address and no subscription. An optional
+                one-time Pro licence key (handled by Lemon Squeezy — see{" "}
+                <Link href="/terms" className="text-blue-700 underline underline-offset-2">
+                  terms of sale
+                </Link>{" "}
+                and{" "}
+                <Link href="/refund" className="text-blue-700 underline underline-offset-2">
+                  refund policy
+                </Link>
+                ) raises document limits locally without creating an account.
               </>,
               <>
                 <strong className="font-medium text-slate-900">Honest limits.</strong> Error
@@ -87,8 +96,8 @@ export default function AboutPage() {
               </>,
               <>
                 <strong className="font-medium text-slate-900">No dark patterns.</strong> No
-                fake counters, no invented testimonials, no paywalls, and no ads placed where
-                they interfere with copying or formatting.
+                fake counters, no invented testimonials, no account gates on core tools, and no
+                ads placed where they interfere with copying or formatting.
               </>,
               <>
                 <strong className="font-medium text-slate-900">Small surface area.</strong>{" "}
@@ -113,12 +122,45 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className="pt-1">
-            {PLANNED_TOOLS.length === 1 ? "One more is planned" : `${PLANNED_TOOLS.length} more are planned`}
-            {": "}
-            {PLANNED_TOOLS.map((tool) => tool.name).join(" and ")}. They are listed on the
-            homepage without links, because publishing empty placeholder pages would not
-            help anyone.
+          {PLANNED_TOOLS.length > 0 ? (
+            <p className="pt-1">
+              {PLANNED_TOOLS.length === 1
+                ? "One more is planned"
+                : `${PLANNED_TOOLS.length} more are planned`}
+              {": "}
+              {PLANNED_TOOLS.map((tool) => tool.name).join(" and ")}. They are listed on the
+              homepage without links, because publishing empty placeholder pages would not
+              help anyone.
+            </p>
+          ) : null}
+        </ContentSection>
+
+        <ContentSection id="maintainer" title="Who maintains this site">
+          <p>
+            {SITE_NAME} (published at{" "}
+            <span className="font-mono text-[13px] text-slate-800">www.shoulin.shop</span>)
+            is built and maintained independently by software engineer Xu Shoulin (
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 underline underline-offset-2"
+            >
+              xushoulin on GitHub
+            </a>
+            ).
+          </p>
+          <p>
+            Every guide and reference table is produced from reproducible scripts in the
+            public repository rather than copied from vendor documentation — see{" "}
+            <Link href="/methodology" className="text-blue-700 underline underline-offset-2">
+              how we measure
+            </Link>{" "}
+            for the exact engine versions and commands, or reach out via the{" "}
+            <Link href="/contact" className="text-blue-700 underline underline-offset-2">
+              contact page
+            </Link>
+            .
           </p>
         </ContentSection>
 

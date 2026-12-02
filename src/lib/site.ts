@@ -181,7 +181,7 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${suffix === "/" ? "" : suffix}` || SITE_URL;
 }
 
-export const PRIVACY_LAST_UPDATED = "November 30, 2026";
+export const PRIVACY_LAST_UPDATED = "December 2, 2026";
 
 /**
  * Public source repository.

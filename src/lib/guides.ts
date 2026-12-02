@@ -421,8 +421,28 @@ export const GUIDES: GuideDefinition[] = [
   },
 ];
 
+const TOOL_GUIDE_FALLBACKS: Record<string, string[]> = {
+  "/csv-to-json": ["convert-json-to-csv", "why-json-numbers-lose-precision"],
+  "/json-to-python": ["json-decode-error", "bytes-encoding-json"],
+  "/json-to-yaml": [
+    "json5-trailing-commas-and-comments",
+    "why-json-numbers-lose-precision",
+  ],
+};
+
 export function getGuide(slug: string): GuideDefinition | undefined {
   return GUIDES.find((guide) => guide.slug === slug);
+}
+
+/** Guides tied to a tool page, with explicit fallbacks for tools without a dedicated guide yet. */
+export function guidesForTool(toolHref: string): GuideDefinition[] {
+  const direct = GUIDES.filter((guide) => guide.relatedTool.href === toolHref);
+  if (direct.length > 0) return direct;
+
+  const fallbackSlugs = TOOL_GUIDE_FALLBACKS[toolHref] ?? [];
+  return fallbackSlugs
+    .map((slug) => getGuide(slug))
+    .filter((item): item is GuideDefinition => item !== undefined);
 }
 
 /** Guides other than the current one, for the "more guides" list. */

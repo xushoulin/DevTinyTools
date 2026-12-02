@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
-import { activateLicense, useProUnlocked } from "@/lib/license";
+import { activateLicense, forgetStoredLicense, useProUnlocked } from "@/lib/license";
 
 /**
  * Inline dialog for activating a Pro license key. Kept deliberately small:
@@ -43,9 +43,19 @@ export function LicenseDialog() {
 
   if (unlocked) {
     return (
-      <p className="mt-3 text-xs text-emerald-700">
-        ✓ Pro is active on this browser.
-      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+        <span className="text-emerald-700">✓ Pro is active on this browser.</span>
+        <button
+          type="button"
+          onClick={() => {
+            forgetStoredLicense();
+            window.location.reload();
+          }}
+          className="text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-slate-700"
+        >
+          Deactivate on this browser
+        </button>
+      </div>
     );
   }
 

@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToJavaTool } from "@/components/tools/json-to-java-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { JAVA_PRO_CHAR_LIMIT, PRO_PRICE_LIFETIME, getProCheckoutUrl } from "@/lib/pro";
 import { absoluteUrl } from "@/lib/site";
@@ -76,7 +77,7 @@ export default function JsonToJavaPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON to Java" },
           ]}
           title="JSON to Java POJO Generator"
@@ -85,6 +86,23 @@ export default function JsonToJavaPage() {
 
         <div className="mt-6">
           <JsonToJavaTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              Required whole numbers stay primitive{" "}
+              <code className="font-mono text-[12px]">long</code>, nullable or optional
+              fields stay reference types so Jackson can bind{" "}
+              <code className="font-mono text-[12px]">null</code>, and snake_case keys keep
+              their wire spelling via <code className="font-mono text-[12px]">@JsonProperty</code>.
+            </p>
+            <WorkedExample
+              input={'[\n  {"order_id":1,"coupon":null},\n  {"order_id":2,"coupon":"SAVE10"}\n]'}
+              output={'// The JSON root is an array. This file models one element; hold them in List<Order>.\n\nimport java.util.List;\nimport com.fasterxml.jackson.annotation.JsonProperty;\n\npublic class Order {\n  @JsonProperty("order_id")\n  private long orderId;\n  private String coupon;\n}'}
+              takeaway="Turning on getters and setters adds standard bean accessors for every field in the generated file."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

@@ -24,10 +24,16 @@ export const metadata = pageMetadata({
 const GROUPS: Array<{ id: string; title: string; blurb: string; hrefs: string[] }> = [
   {
     id: "inspect",
-    title: "Read, check and shrink",
+    title: "Read, check, repair and shrink",
     blurb:
-      "What you reach for when a payload arrives unreadable, rejected, or too large to ship.",
-    hrefs: ["/json-formatter", "/json-validator", "/json-minifier", "/json-escape"],
+      "What you reach for when a payload arrives unreadable, broken, rejected, or too large to ship.",
+    hrefs: [
+      "/json-repair",
+      "/json-formatter",
+      "/json-validator",
+      "/json-minifier",
+      "/json-escape",
+    ],
   },
   {
     id: "compare",
@@ -54,6 +60,11 @@ const GROUPS: Array<{ id: string; title: string; blurb: string; hrefs: string[] 
 
 /** The question a visitor actually arrives with, mapped to the page that answers it. */
 const DECISIONS: Array<{ want: string; href: string; label: string }> = [
+  {
+    want: "Fix broken JSON from an LLM or config file",
+    href: "/json-repair",
+    label: "JSON Repair",
+  },
   { want: "Make a minified response readable", href: "/json-formatter", label: "Formatter" },
   { want: "Find out why a document is rejected", href: "/json-validator", label: "Validator" },
   { want: "Shrink a payload before shipping it", href: "/json-minifier", label: "Minifier" },

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToYamlTool } from "@/components/tools/json-to-yaml-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 
@@ -78,6 +79,20 @@ export default function JsonToYamlPage() {
 
         <div className="mt-6">
           <JsonToYamlTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              YAML 1.2 keeps strings that look like numbers or booleans quoted so a
+              round-trip back to JSON does not silently change their types.
+            </p>
+            <WorkedExample
+              input={'{"service":"api","version":"1.20","enabled":"true","port":8080}'}
+              output={'service: api\nversion: "1.20"\nenabled: "true"\nport: 8080'}
+              takeaway="Use Swap after converting to verify the YAML → JSON round-trip preserves every value and type."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

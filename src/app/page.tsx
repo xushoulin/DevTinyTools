@@ -5,7 +5,7 @@ import { ToolCard } from "@/components/tool-card";
 import { buttonClass } from "@/components/ui/button";
 import { GUIDES } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { GITHUB_REPO_URL, SITE_NAME, SITE_URL, getContactEmail } from "@/lib/site";
 import { PLANNED_TOOLS, TOOLS } from "@/lib/tools";
 
 export const metadata = pageMetadata({
@@ -39,6 +39,8 @@ const FORMATTER_FEATURES = [
 ];
 
 export default function HomePage() {
+  const contactEmail = getContactEmail();
+
   return (
     <>
       <section className="border-b border-slate-200 bg-white">
@@ -309,11 +311,13 @@ export default function HomePage() {
               "@id": `${SITE_URL}/#organization`,
               name: SITE_NAME,
               url: SITE_URL,
+              sameAs: [GITHUB_REPO_URL],
+              ...(contactEmail ? { email: contactEmail } : {}),
               logo: {
                 "@type": "ImageObject",
-                url: `${SITE_URL}/og-image.png`,
-                width: 1200,
-                height: 630,
+                url: `${SITE_URL}/logo-512.png`,
+                width: 512,
+                height: 512,
               },
               description:
                 "An independent project publishing small, browser-based developer tools.",

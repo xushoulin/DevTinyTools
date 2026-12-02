@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToPythonTool } from "@/components/tools/json-to-python-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { PRO_PRICE_LIFETIME, PYTHON_PRO_CHAR_LIMIT, getProCheckoutUrl } from "@/lib/pro";
 import { absoluteUrl } from "@/lib/site";
@@ -78,7 +79,7 @@ export default function JsonToPythonPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON to Python" },
           ]}
           title="JSON to Python Class Generator"
@@ -87,6 +88,22 @@ export default function JsonToPythonPage() {
 
         <div className="mt-6">
           <JsonToPythonTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              CamelCase keys and Python keywords like{" "}
+              <code className="font-mono text-[12px]">class</code> are mapped to PEP 8 field
+              names with <code className="font-mono text-[12px]">Field(alias=...)</code> so
+              Pydantic v2 still validates the wire payload.
+            </p>
+            <WorkedExample
+              input={'[\n  {"orderId":1,"class":"express","note":null},\n  {"orderId":2,"class":"standard","note":"rush"}\n]'}
+              output={'# The JSON root is an array. This file models one element; hold the document in list[Order].\n\nfrom pydantic import BaseModel, ConfigDict, Field\nfrom typing import Optional\n\n\nclass Order(BaseModel):\n    model_config = ConfigDict(populate_by_name=True)\n\n    order_id: int = Field(alias="orderId")\n    class_: str = Field(alias="class")\n    note: Optional[str]'}
+              takeaway="Switch to the dataclass tab when you want zero third-party dependencies with optional fields ordered after required ones."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

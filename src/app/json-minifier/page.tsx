@@ -70,7 +70,7 @@ export default function JsonMinifierPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Minifier" },
           ]}
           title="JSON Minifier"

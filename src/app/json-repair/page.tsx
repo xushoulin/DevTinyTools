@@ -117,7 +117,7 @@ export default function JsonRepairPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Repair" },
           ]}
           title="JSON Repair"

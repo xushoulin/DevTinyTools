@@ -10,6 +10,7 @@ import { JsonToCsvTool } from "@/components/tools/json-to-csv-tool";
 import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import {
+  CSV_FREE_CHAR_LIMIT,
   CSV_PRO_CHAR_LIMIT,
   PRO_PRICE_LIFETIME,
   getProCheckoutUrl,
@@ -59,7 +60,7 @@ const FAQ = [
   {
     question: "Is there a size limit?",
     answer:
-      `Free conversion covers up to ${new Intl.NumberFormat("en-US").format(CSV_PRO_CHAR_LIMIT)} characters per document, processed locally in the tab. Larger documents are limited by your browser's memory rather than a server quota, because there is no server involved. A Pro tier with batch conversion is planned.`,
+      `Free conversion covers up to ${new Intl.NumberFormat("en-US").format(CSV_FREE_CHAR_LIMIT)} characters per document (roughly 1 MB of JSON), processed locally in the tab. The optional Pro lifetime licence raises the cap to ${new Intl.NumberFormat("en-US").format(CSV_PRO_CHAR_LIMIT)} characters (roughly 10 MB), with everything still running in your browser.`,
   },
   {
     question: "Is my JSON uploaded during conversion?",
@@ -69,10 +70,8 @@ const FAQ = [
 ];
 
 const PRO_FEATURES = [
-  "Batch conversion — drop up to 25 JSON files and download them all",
-  `${new Intl.NumberFormat("en-US").format(CSV_PRO_CHAR_LIMIT)}-character documents, roughly 10 MB`,
-  "Excel workbook (.xlsx) export with one sheet per file",
-  "Advanced flattening: array index columns, custom path separators",
+  `${new Intl.NumberFormat("en-US").format(CSV_PRO_CHAR_LIMIT)}-character documents, roughly 10 MB of JSON`,
+  "The same Pro licence unlocks higher limits across all converters and JSON Diff, plus batch ZIP export on JSON to TypeScript",
   "Priority fixes — conversion bugs move to the front of the queue",
 ];
 
@@ -83,7 +82,7 @@ export default function JsonToCsvPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON to CSV" },
           ]}
           title="JSON to CSV Converter"
@@ -220,9 +219,8 @@ export default function JsonToCsvPage() {
 
           <ContentSection id="pro" title="DevTinyTools Pro">
             <p>
-              The free converter handles the payloads most people paste by hand. Pro is
-              for the workflows that outgrow it — exporting a folder of API dumps, or a
-              document too large for a comfortable tab session:
+              The free converter handles the payloads most people paste by hand. Pro
+              raises the document cap and unlocks every other tool on the site:
             </p>
             <ProseList items={PRO_FEATURES} />
             <p>

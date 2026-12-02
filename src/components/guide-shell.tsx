@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { buttonClass } from "@/components/ui/button";
 import { formatGuideDate, otherGuides, relatedGuides, type GuideDefinition } from "@/lib/guides";
-import { SITE_NAME, absoluteUrl } from "@/lib/site";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 interface GuideShellProps {
   guide: GuideDefinition;
@@ -147,14 +147,30 @@ export function GuideShell({ guide, children }: GuideShellProps) {
           "@type": "Article",
           headline: guide.title,
           description: guide.description,
+          image: [absoluteUrl("/og-image.png")],
           datePublished: guide.publishedAt,
           dateModified: modified,
           inLanguage: "en",
           about: guide.topic,
           url: absoluteUrl(guide.href),
           mainEntityOfPage: absoluteUrl(guide.href),
-          author: { "@type": "Organization", name: SITE_NAME },
-          publisher: { "@type": "Organization", name: SITE_NAME },
+          author: {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: SITE_NAME,
+            url: absoluteUrl("/about"),
+          },
+          publisher: {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: SITE_NAME,
+            logo: {
+              "@type": "ImageObject",
+              url: absoluteUrl("/logo-512.png"),
+              width: 512,
+              height: 512,
+            },
+          },
           isPartOf: {
             "@type": "CollectionPage",
             name: `${SITE_NAME} guides`,

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonEscapeTool } from "@/components/tools/json-escape-tool";
+import { WorkedExample } from "@/components/worked-example";
 import {
   ENCODING_CASES,
   ENCODING_SIZE,
@@ -75,7 +76,7 @@ export default function JsonEscapePage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Escape" },
           ]}
           title="JSON Escape & Unescape"
@@ -84,6 +85,21 @@ export default function JsonEscapePage() {
 
         <div className="mt-6">
           <JsonEscapeTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              Raw newlines, double quotes and backslashes cannot sit unescaped inside a
+              JSON string. Escaping wraps the text in quotes and encodes each control
+              character so any strict parser reads the original text back unchanged.
+            </p>
+            <WorkedExample
+              input={'Line 1: "ok"\nPath: C:\\tmp'}
+              output={'"Line 1: \\"ok\\"\\nPath: C:\\\\tmp"'}
+              takeaway="The output matches JSON.stringify by default; enable non-ASCII or forward-slash escaping only when a downstream system requires it."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

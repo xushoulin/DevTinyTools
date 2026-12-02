@@ -69,7 +69,7 @@ export default function JsonValidatorPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Validator" },
           ]}
           title="JSON Validator"

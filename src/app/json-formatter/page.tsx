@@ -98,7 +98,7 @@ export default function JsonFormatterPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Formatter" },
           ]}
           title="JSON Formatter & Validator"

@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToGoTool } from "@/components/tools/json-to-go-tool";
+import { WorkedExample } from "@/components/worked-example";
 import { pageMetadata } from "@/lib/metadata";
 import { PRO_PRICE_LIFETIME, GO_PRO_CHAR_LIMIT, getProCheckoutUrl } from "@/lib/pro";
 import { absoluteUrl } from "@/lib/site";
@@ -89,7 +90,7 @@ export default function JsonToGoPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON to Go" },
           ]}
           title="JSON to Go Struct Generator"
@@ -98,6 +99,21 @@ export default function JsonToGoPage() {
 
         <div className="mt-6">
           <JsonToGoTool />
+        </div>
+
+        <div className="mt-10">
+          <ContentSection id="worked-example" title="A worked example">
+            <p>
+              Sampling every element in an array keeps nullability and optionality separate:
+              a key that held null becomes a pointer, while a key missing from one record
+              gets <code className="font-mono text-[12px]">,omitempty</code>.
+            </p>
+            <WorkedExample
+              input={'[\n  {"id":1,"note":null},\n  {"id":2,"note":"rush","tag":"vip"}\n]'}
+              output={'type OrderItem struct {\n\tID   int64   `json:"id"`\n\tNote *string `json:"note"`\n\tTag  string  `json:"tag,omitempty"`\n}\n\ntype Order []OrderItem'}
+              takeaway="Whole numbers emit int64 instead of float64 so 64-bit identifiers do not lose precision on unmarshal."
+            />
+          </ContentSection>
         </div>
 
         <AdSlot slot="toolBelow" />

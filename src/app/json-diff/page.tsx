@@ -59,7 +59,7 @@ export default function JsonDiffPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "JSON Diff Checker" },
           ]}
           title="JSON Diff Checker"

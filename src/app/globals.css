@@ -79,6 +79,15 @@ body {
   background-color: transparent;
 }
 
+/* Collapse unfilled AdSense slots so empty boxes never sit on the page. */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+aside:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

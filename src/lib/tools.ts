@@ -181,6 +181,112 @@ export const TOOL_CATEGORIES: Array<{
   },
 ];
 
+export const RELATED_TOOL_HREFS: Record<string, string[]> = {
+  "/json-repair": [
+    "/json-validator",
+    "/json-formatter",
+    "/json-escape",
+    "/json-to-schema",
+  ],
+  "/json-formatter": [
+    "/json-validator",
+    "/json-minifier",
+    "/json-repair",
+    "/json-diff",
+  ],
+  "/json-validator": [
+    "/json-repair",
+    "/json-formatter",
+    "/json-to-schema",
+    "/json-escape",
+  ],
+  "/json-minifier": [
+    "/json-formatter",
+    "/json-validator",
+    "/json-diff",
+    "/json-escape",
+  ],
+  "/json-diff": [
+    "/json-formatter",
+    "/json-validator",
+    "/json-minifier",
+    "/json-to-yaml",
+  ],
+  "/json-escape": [
+    "/json-validator",
+    "/json-repair",
+    "/json-formatter",
+    "/json-minifier",
+  ],
+  "/json-to-csv": [
+    "/csv-to-json",
+    "/json-formatter",
+    "/json-to-yaml",
+    "/json-to-typescript",
+  ],
+  "/csv-to-json": [
+    "/json-to-csv",
+    "/json-validator",
+    "/json-formatter",
+    "/json-to-schema",
+  ],
+  "/json-to-yaml": [
+    "/json-formatter",
+    "/json-validator",
+    "/json-to-csv",
+    "/json-to-schema",
+  ],
+  "/json-to-typescript": [
+    "/json-to-schema",
+    "/json-to-go",
+    "/json-to-python",
+    "/json-to-java",
+  ],
+  "/json-to-go": [
+    "/json-to-typescript",
+    "/json-to-java",
+    "/json-to-csharp",
+    "/json-to-schema",
+  ],
+  "/json-to-java": [
+    "/json-to-csharp",
+    "/json-to-go",
+    "/json-to-typescript",
+    "/json-to-python",
+  ],
+  "/json-to-csharp": [
+    "/json-to-java",
+    "/json-to-go",
+    "/json-to-typescript",
+    "/json-to-python",
+  ],
+  "/json-to-python": [
+    "/json-to-typescript",
+    "/json-to-schema",
+    "/json-to-go",
+    "/json-to-java",
+  ],
+  "/json-to-schema": [
+    "/json-validator",
+    "/json-to-typescript",
+    "/json-to-python",
+    "/json-to-go",
+  ],
+};
+
 export function getToolByHref(href: string): ToolDefinition | undefined {
   return TOOLS.find((tool) => tool.href === href);
+}
+
+/** Return up to four contextually related tools for a given tool route. */
+export function getRelatedTools(currentHref: string): ToolDefinition[] {
+  const mapped = RELATED_TOOL_HREFS[currentHref];
+  if (mapped) {
+    const resolved = mapped
+      .map((href) => getToolByHref(href))
+      .filter((tool): tool is ToolDefinition => tool !== undefined && tool.href !== currentHref);
+    if (resolved.length > 0) return resolved;
+  }
+
+  return TOOLS.filter((tool) => tool.href !== currentHref).slice(0, 4);
 }

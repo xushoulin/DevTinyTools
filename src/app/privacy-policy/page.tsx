@@ -185,8 +185,8 @@ export default function PrivacyPolicyPage() {
           {ADSENSE_ACTIVE ? (
             <p className="mt-2">
               {ADSERVING_ACTIVE
-                ? "Google AdSense is loaded and displays ads on this site. Through it, Google may set or read cookies in your browser and receive technical"
-                : "One third-party script is loaded for advertising: the Google AdSense loader. Through it, Google may set or read cookies in your browser and receive technical"}
+                ? "Google AdSense is loaded and displays ads on this site. Through it, Google may set or read cookies in your browser and receive technical "
+                : "One third-party script is loaded for advertising: the Google AdSense loader. Through it, Google may set or read cookies in your browser and receive technical "}
               data such as your IP address and user agent, which it uses for ad delivery,
               frequency capping, fraud prevention and measurement. Those cookies belong to
               Google, not to this site, and are covered by Google&apos;s own policies. No

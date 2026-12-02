@@ -81,7 +81,7 @@ export default function CsvToJsonPage() {
         <ToolPageHeader
           crumbs={[
             { label: "Home", href: "/" },
-            { label: "Tools", href: "/#tools" },
+            { label: "Tools", href: "/tools" },
             { label: "CSV to JSON" },
           ]}
           title="CSV to JSON Converter"
