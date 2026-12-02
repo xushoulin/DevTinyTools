@@ -128,7 +128,8 @@ export default function ContactPage() {
             <Link href="/privacy-policy" className="text-blue-700 underline underline-offset-2">
               privacy policy
             </Link>{" "}
-            covers what the site does with data, which is nothing beyond serving the page.
+            explains how the tools keep pasted JSON in your browser, along with the details
+            for Google AdSense, Google Analytics and optional Pro licences.
           </p>
         </ContentSection>
       </div>

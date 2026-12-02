@@ -15,6 +15,24 @@ export const metadata = pageMetadata({
   path: guide.href,
 });
 
+const TOC = [
+  { id: "measurement", label: "Measured sizes" },
+  { id: "why", label: "Why whitespace compresses away" },
+  { id: "bigger-lever", label: "The bigger lever" },
+  { id: "still-wins", label: "Where minifying wins" },
+  { id: "how-to-check", label: "Checking your traffic" },
+  { id: "faq", label: "FAQ" },
+];
+
+const CHART_BARS = [
+  { label: "Indented (2 spaces)", bytes: 221421, display: "221,421 B", fill: "#94a3b8" },
+  { label: "Minified", bytes: 124588, display: "124,588 B", fill: "#64748b" },
+  { label: "Indented + gzip -9", bytes: 10879, display: "10,879 B", fill: "#3b82f6" },
+  { label: "Minified + gzip -9", bytes: 9700, display: "9,700 B", fill: "#2563eb" },
+  { label: "Indented + brotli", bytes: 5038, display: "5,038 B", fill: "#10b981" },
+  { label: "Minified + brotli", bytes: 4791, display: "4,791 B", fill: "#059669" },
+];
+
 const FAQ = [
   {
     question: "So should I stop minifying entirely?",
@@ -40,7 +58,7 @@ const FAQ = [
 
 export default function Page() {
   return (
-    <GuideShell guide={guide}>
+    <GuideShell guide={guide} toc={TOC}>
       <ContentSection id="measurement" title="The measurement">
         <p>
           One real document: 400 orders, an array of objects with a consistent shape, 2-space
@@ -82,6 +100,40 @@ export default function Page() {
           minification is worth 1,179 bytes, and after brotli it is worth 247 bytes. The
           whitespace was never the expensive part.
         </p>
+
+        <figure className="rounded-lg border border-slate-200 bg-white p-4">
+          <figcaption className="text-xs font-medium text-slate-700">
+            Measured payload size across raw, minified, gzip -9 and brotli (221,421-byte JSON sample)
+          </figcaption>
+          <svg
+            viewBox="0 0 640 198"
+            role="img"
+            aria-label="Horizontal bar chart comparing raw 221,421 bytes, minified 124,588 bytes, gzip 10,879 and 9,700 bytes, and brotli 5,038 and 4,791 bytes."
+            className="mt-3 h-auto w-full"
+          >
+            {CHART_BARS.map((bar, index) => {
+              const y = index * 32 + 6;
+              const width = Math.max(8, Math.round((bar.bytes / 221421) * 330));
+              return (
+                <g key={bar.label} transform={`translate(0, ${y})`}>
+                  <text x="0" y="16" fontSize="12" fill="#334155">
+                    {bar.label}
+                  </text>
+                  <rect x="168" y="3" width={width} height="18" rx="3" fill={bar.fill} />
+                  <text
+                    x={168 + width + 8}
+                    y="16"
+                    fontSize="11"
+                    fontFamily="ui-monospace, monospace"
+                    fill="#475569"
+                  >
+                    {bar.display}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </figure>
       </ContentSection>
 
       <ContentSection id="why" title="Why the saving disappears">

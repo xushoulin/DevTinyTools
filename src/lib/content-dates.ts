@@ -14,11 +14,11 @@ export const CORE_PAGE_DATES = {
   "/": "2026-12-02",
   "/tools": "2026-12-02",
   "/about": "2026-12-02",
-  "/contact": "2026-10-21",
+  "/contact": "2026-12-02",
   "/privacy-policy": "2026-12-02",
   "/terms": "2026-11-21",
   "/refund": "2026-11-21",
-  "/guides": "2026-10-29",
+  "/guides": "2026-12-02",
   "/methodology": "2026-11-30",
 } as const;
 

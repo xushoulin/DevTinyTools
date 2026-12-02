@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ContentSection, ProseList } from "@/components/content-section";
+import { CodeBlock, ContentSection, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
 import { getGuide } from "@/lib/guides";
@@ -15,6 +15,43 @@ export const metadata = pageMetadata({
   description: guide.description,
   path: guide.href,
 });
+
+const TOC = [
+  { id: "two-models", label: "Two data models" },
+  { id: "precision", label: "64-bit IDs and leading zeros" },
+  { id: "nesting", label: "Nested objects" },
+  { id: "quoting", label: "RFC 4180 quoting" },
+  { id: "checklist", label: "Conversion checklist" },
+  { id: "faq", label: "FAQ" },
+];
+
+const BREAKAGES = [
+  {
+    json: `{"id": 9007199254740993}`,
+    naive: `9007199254740992 (or 9.01E+15 in Excel)`,
+    fix: `Send IDs as strings ("9007199254740993") and import column as Text.`,
+  },
+  {
+    json: `{"zip": "02134"}`,
+    naive: `2134 (Excel strips leading zero)`,
+    fix: `Keep quoted in CSV and use Data → From Text/CSV with Text column type.`,
+  },
+  {
+    json: `{"user": {"city": "Paris"}}`,
+    naive: `[object Object]`,
+    fix: `Flatten keys into dotted columns (user.city) across the union of all rows.`,
+  },
+  {
+    json: `{"note": "A, B"}`,
+    naive: `Splits across two cells`,
+    fix: `Wrap in quotes per RFC 4180: "A, B".`,
+  },
+  {
+    json: `{"discount": null}`,
+    naive: `Literal string "null" breaks numeric sums`,
+    fix: `Write null as an empty cell so spreadsheet formulas keep working.`,
+  },
+];
 
 const FAQ = [
   {
@@ -41,7 +78,7 @@ const FAQ = [
 
 export default function Page() {
   return (
-    <GuideShell guide={guide}>
+    <GuideShell guide={guide} toc={TOC}>
       <ContentSection id="two-models" title="Two formats, two models of the data">
         <p>
           JSON has types: a string, a number, a boolean, null, an object, an array. CSV has
@@ -55,6 +92,35 @@ export default function Page() {
           nesting (objects and arrays), quoting (strings that contain the delimiter), and
           identity (what a row even is when the records have different keys).
         </p>
+        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <table className="w-full min-w-[620px] border-collapse text-left text-[13px]">
+            <caption className="sr-only">
+              Common JSON to CSV conversion breakages and how to avoid them
+            </caption>
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  JSON value
+                </th>
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  What breaks
+                </th>
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  Safe fix
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 align-top">
+              {BREAKAGES.map((row) => (
+                <tr key={row.json}>
+                  <td className="px-3 py-2.5 font-mono text-[12px] text-slate-900">{row.json}</td>
+                  <td className="px-3 py-2.5 text-slate-600">{row.naive}</td>
+                  <td className="px-3 py-2.5 text-slate-700">{row.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </ContentSection>
 
       <ContentSection id="precision" title="The ID that arrives wrong">
@@ -131,6 +197,16 @@ export default function Page() {
           for. Filtering and pivoting want flattening; archival fidelity wants serialised
           cells; per-element analysis wants the long format.
         </p>
+        <CodeBlock>{`// JSON input
+[
+  {"id": 1, "customer": {"name": "Ada", "city": "London"}, "discount": null},
+  {"id": 2, "customer": {"name": "Grace"}}
+]
+
+// Flattened CSV output (union of keys, null as empty cell)
+id,customer.name,customer.city,discount
+1,Ada,London,
+2,Grace,,`}</CodeBlock>
       </ContentSection>
 
       <ContentSection id="quoting" title="The quoting rules a naive converter misses">

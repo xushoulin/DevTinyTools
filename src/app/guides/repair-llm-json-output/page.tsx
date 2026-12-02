@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CodeBlock, ContentSection, InlineCode, ProseList } from "@/components/content-section";
+import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,6 +13,44 @@ export const metadata = pageMetadata({
   description: guide.description,
   path: guide.href,
 });
+
+const TOC = [
+  { id: "two-grammars", label: "Two grammars" },
+  { id: "messages", label: "Six real failures" },
+  { id: "repair-order", label: "Repair order" },
+  { id: "example", label: "Worked example" },
+  { id: "boundaries", label: "What not to repair" },
+  { id: "prevention", label: "Preventing broken output" },
+  { id: "faq", label: "FAQ" },
+];
+
+const FAQ = [
+  {
+    question: "How do I strip ```json markdown fences safely?",
+    answer:
+      "Match an outer fence and ignore text outside the outermost braces or brackets rather than stripping every backtick globally, because a string field inside the JSON might itself contain code snippets.",
+  },
+  {
+    question: "Can a repair tool recover missing fields from a truncated LLM response?",
+    answer:
+      "No. Closing unmatched quotes, brackets and braces makes the partial response parseable so your code can inspect what arrived, but tokens after the cutoff were never generated.",
+  },
+  {
+    question: "Why does replacing True or single quotes with regex corrupt valid data?",
+    answer:
+      "A global regex edits inside double-quoted strings too, turning \"True story\" into \"true story\" or breaking apostrophes like \"don't\". Repair must track string state character by character.",
+  },
+  {
+    question: "Is structured output / JSON mode better than post-hoc repair?",
+    answer:
+      "Yes when your model provider supports schema-constrained decoding, because it prevents syntax faults at generation time. Repair remains useful for legacy prompts, pasted chat logs, and external transcripts.",
+  },
+  {
+    question: "Does JSON Repair send my assistant output to a server?",
+    answer:
+      "No. All extraction, mechanical rewriting and final strict JSON.parse verification run locally inside your browser tab.",
+  },
+];
 
 /** Verbatim V8 messages, captured with the local Node build on 18 November 2026. */
 const FAILURES = [
@@ -55,7 +94,7 @@ const FAILURES = [
 
 export default function RepairLlmJsonOutputPage() {
   return (
-    <GuideShell guide={guide}>
+    <GuideShell guide={guide} toc={TOC}>
       <ContentSection id="two-grammars" title="Prose habits meet a strict grammar">
         <p>
           An assistant writes JSON the way a person writes it in a chat message: a fence
@@ -234,6 +273,8 @@ export default function RepairLlmJsonOutputPage() {
           has to be checked by your own code.
         </p>
       </ContentSection>
+
+      <FaqSection items={FAQ} path={guide.href} />
     </GuideShell>
   );
 }

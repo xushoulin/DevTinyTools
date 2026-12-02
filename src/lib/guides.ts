@@ -111,13 +111,14 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "Minifying JSON looks like an obvious win: fewer bytes, faster transfer. Then you measure it behind a real HTTP stack and the saving mostly disappears. These are the measurements, and the cases where the raw-byte reduction still matters.",
     publishedAt: "2026-10-22",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-12-02",
     readingMinutes: 7,
     topic: "Payload size",
     relatedTool: { href: "/json-minifier", name: "JSON Minifier" },
     related: [
       "how-to-compare-two-json-files",
       "json-error-messages-explained",
+      "convert-json-to-yaml",
     ],
   },
   {
@@ -238,11 +239,12 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "JSON and CSV look interchangeable because both are text, but they model data completely differently: one has types and nesting, the other has neither. Most conversion bugs are not converter bugs at all — they are the two formats disagreeing about what a value is.",
     publishedAt: "2026-11-12",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-02",
     readingMinutes: 8,
     topic: "Converting",
     relatedTool: { href: "/json-to-csv", name: "JSON to CSV" },
     related: [
+      "convert-csv-to-json",
       "why-json-numbers-lose-precision",
       "generate-typescript-types-from-json",
     ],
@@ -345,7 +347,7 @@ export const GUIDES: GuideDefinition[] = [
     lede:
       "An assistant writes JSON the way it writes prose — with a fence, a preamble and the occasional Python value. None of that is valid JSON, but all of it can be reversed without changing the data. Here is what the parser actually complains about, and the order a safe repair has to follow.",
     publishedAt: "2026-11-18",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-02",
     readingMinutes: 9,
     topic: "Errors",
     relatedTool: { href: "/json-repair", name: "JSON Repair" },
@@ -419,30 +421,78 @@ export const GUIDES: GuideDefinition[] = [
       "json-unexpected-token-at-position-0",
     ],
   },
+  {
+    slug: "convert-json-to-python-model",
+    href: "/guides/convert-json-to-python-model",
+    title: "JSON to Python: Pydantic v2 vs dataclass",
+    shortTitle: "Typing Python",
+    description:
+      "Pydantic v2 BaseModel vs dataclasses for JSON: keyword aliases like class_ and from_, Optional[T] vs = None, and field ordering rules.",
+    summary:
+      "JSON keys like class and from crash Python syntax, while putting Optional[str] = None above a required field breaks @dataclass at import time. Here are the exact rules for Pydantic v2 and dataclasses.",
+    lede:
+      "A Python model generated from a single JSON response looks clean until the API sends a keyword key like class or omits a field. Between Pydantic v2 and stdlib dataclasses, four small decisions decide whether your model loads production payloads or raises on import.",
+    publishedAt: "2026-12-02",
+    readingMinutes: 9,
+    topic: "Typing",
+    relatedTool: { href: "/json-to-python", name: "JSON to Python" },
+    related: [
+      "json-decode-error",
+      "generate-typescript-types-from-json",
+      "convert-json-to-go-struct",
+    ],
+  },
+  {
+    slug: "convert-json-to-yaml",
+    href: "/guides/convert-json-to-yaml",
+    title: "JSON to YAML: typing traps in YAML 1.2",
+    shortTitle: "JSON to YAML",
+    description:
+      "Avoid the YAML 1.1 Norway problem, unquoted version numbers like 1.20, lost comments and multi-document streams when converting JSON and YAML.",
+    summary:
+      "Every JSON document is valid YAML 1.2, yet converting back and forth quietly turns NO into false, 1.20 into 1.2 and 02134 into an integer in older parsers. Here is what YAML 1.2 fixes and what still needs quotes.",
+    lede:
+      "JSON and YAML share the same underlying data model, but their readers disagree about unquoted scalars. Knowing which strings look like booleans, octal numbers or floats to a YAML parser is what keeps configuration files from changing value between environments.",
+    publishedAt: "2026-12-02",
+    readingMinutes: 8,
+    topic: "Converting",
+    relatedTool: { href: "/json-to-yaml", name: "JSON to YAML" },
+    related: [
+      "json5-trailing-commas-and-comments",
+      "why-json-numbers-lose-precision",
+      "convert-json-to-python-model",
+    ],
+  },
+  {
+    slug: "convert-csv-to-json",
+    href: "/guides/convert-csv-to-json",
+    title: "CSV to JSON: delimiters, types and quotes",
+    shortTitle: "CSV to JSON",
+    description:
+      "Convert CSV to JSON without breaking 19.50 prices, 02134 ZIP codes or European semicolon exports. Safe round-trip typing and dotted headers.",
+    summary:
+      "Turning CSV into JSON is mostly deciding which cells stay strings. Converting 19.50 to a number drops the trailing zero and converting 02134 breaks ZIP codes — unless only round-trippable numbers convert.",
+    lede:
+      "CSV stores every cell as text, while JSON distinguishes strings, numbers, booleans and null. A clean CSV-to-JSON conversion does not guess types aggressively; it converts only the values that round-trip byte for byte, and leaves ambiguous text alone.",
+    publishedAt: "2026-12-02",
+    readingMinutes: 8,
+    topic: "Converting",
+    relatedTool: { href: "/csv-to-json", name: "CSV to JSON" },
+    related: [
+      "convert-json-to-csv",
+      "why-json-numbers-lose-precision",
+      "json-error-messages-explained",
+    ],
+  },
 ];
-
-const TOOL_GUIDE_FALLBACKS: Record<string, string[]> = {
-  "/csv-to-json": ["convert-json-to-csv", "why-json-numbers-lose-precision"],
-  "/json-to-python": ["json-decode-error", "bytes-encoding-json"],
-  "/json-to-yaml": [
-    "json5-trailing-commas-and-comments",
-    "why-json-numbers-lose-precision",
-  ],
-};
 
 export function getGuide(slug: string): GuideDefinition | undefined {
   return GUIDES.find((guide) => guide.slug === slug);
 }
 
-/** Guides tied to a tool page, with explicit fallbacks for tools without a dedicated guide yet. */
+/** Guides tied to a tool page. */
 export function guidesForTool(toolHref: string): GuideDefinition[] {
-  const direct = GUIDES.filter((guide) => guide.relatedTool.href === toolHref);
-  if (direct.length > 0) return direct;
-
-  const fallbackSlugs = TOOL_GUIDE_FALLBACKS[toolHref] ?? [];
-  return fallbackSlugs
-    .map((slug) => getGuide(slug))
-    .filter((item): item is GuideDefinition => item !== undefined);
+  return GUIDES.filter((guide) => guide.relatedTool.href === toolHref);
 }
 
 /** Guides other than the current one, for the "more guides" list. */

@@ -122,6 +122,9 @@ describe("GUIDES registry", () => {
       "convert-json-to-csharp-class",
       "json-escape-sequences",
       "bytes-encoding-json",
+      "convert-json-to-python-model",
+      "convert-json-to-yaml",
+      "convert-csv-to-json",
     ];
 
     expect(GUIDES.map((guide) => guide.slug)).toEqual(expected);

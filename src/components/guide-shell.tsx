@@ -7,8 +7,14 @@ import { buttonClass } from "@/components/ui/button";
 import { formatGuideDate, otherGuides, relatedGuides, type GuideDefinition } from "@/lib/guides";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
+interface GuideTocItem {
+  id: string;
+  label: string;
+}
+
 interface GuideShellProps {
   guide: GuideDefinition;
+  toc?: GuideTocItem[];
   children: ReactNode;
 }
 
@@ -19,7 +25,7 @@ interface GuideShellProps {
  * The Article structured data lives here rather than in each page, so a guide
  * cannot ship without it.
  */
-export function GuideShell({ guide, children }: GuideShellProps) {
+export function GuideShell({ guide, toc, children }: GuideShellProps) {
   const related = relatedGuides(guide);
   // The curated links are rendered above, so repeating them in the generic list
   // would just make the page longer without adding an edge.
@@ -50,6 +56,15 @@ export function GuideShell({ guide, children }: GuideShellProps) {
 
         <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
           <time dateTime={guide.publishedAt}>{formatGuideDate(guide.publishedAt)}</time>
+          {guide.updatedAt && guide.updatedAt !== guide.publishedAt ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Updated{" "}
+                <time dateTime={guide.updatedAt}>{formatGuideDate(guide.updatedAt)}</time>
+              </span>
+            </>
+          ) : null}
           <span aria-hidden="true">·</span>
           <span>{guide.readingMinutes} min read</span>
           <span aria-hidden="true">·</span>
@@ -63,6 +78,29 @@ export function GuideShell({ guide, children }: GuideShellProps) {
             </Link>
           </span>
         </p>
+
+        {toc && toc.length > 0 ? (
+          <nav
+            aria-label="On this page"
+            className="mt-6 rounded-lg border border-slate-200 bg-white px-4 py-3"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              On this page
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-slate-900"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
 
         <article className="mt-9 space-y-9 text-sm leading-relaxed text-slate-600">
           {children}

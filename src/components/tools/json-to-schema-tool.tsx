@@ -11,7 +11,12 @@ import { SCHEMA_EXAMPLE } from "@/lib/examples";
 import { formatBytes, formatCount, parseJson, utf8ByteLength } from "@/lib/json-utils";
 import { inferType } from "@/lib/type-infer";
 import { emitJsonSchema } from "@/lib/schema-emit";
-import { TYPE_FREE_CHAR_LIMIT } from "@/lib/pro";
+import { useProUnlocked } from "@/lib/license";
+import {
+  TYPE_FREE_CHAR_LIMIT,
+  TYPE_PRO_CHAR_LIMIT,
+  getProCheckoutUrl,
+} from "@/lib/pro";
 
 interface Status {
   tone: "success" | "error" | "info";
@@ -26,7 +31,10 @@ export function JsonToSchemaTool() {
   const [rejectUnknown, setRejectUnknown] = useState(true);
   const [status, setStatus] = useState<Status | null>(null);
 
-  const overLimit = input.length > TYPE_FREE_CHAR_LIMIT;
+  const checkoutUrl = getProCheckoutUrl();
+  const proActive = useProUnlocked();
+  const limit = !checkoutUrl || proActive ? TYPE_PRO_CHAR_LIMIT : TYPE_FREE_CHAR_LIMIT;
+  const overLimit = input.length > limit;
 
   const compiled = useMemo(() => {
     if (!input.trim() || overLimit) return null;
@@ -228,8 +236,9 @@ export function JsonToSchemaTool() {
         {overLimit ? (
           <Notice tone="info" title={`This sample is ${formatCount(input.length)} characters`}>
             <p>
-              The free cap is {formatCount(TYPE_FREE_CHAR_LIMIT)} characters per document. Paste a
-              smaller sample — a schema only needs the shape, not every record.
+              {checkoutUrl && !proActive
+                ? `Free schema generation covers up to ${formatCount(TYPE_FREE_CHAR_LIMIT)} characters. DevTinyTools Pro raises the cap to ${formatCount(TYPE_PRO_CHAR_LIMIT)}, or paste a smaller representative sample.`
+                : `Schema generation covers up to ${formatCount(limit)} characters per document. Paste a smaller sample — a schema only needs the shape, not every record.`}
             </p>
           </Notice>
         ) : null}

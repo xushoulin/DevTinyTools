@@ -114,7 +114,7 @@ const FAQ = [
   {
     question: "How large a document can I paste?",
     answer:
-      "One million characters per document for free, which is roughly 1 MB of JSON — more than most API responses and comfortable for a single configuration file. Pro raises the cap to ten million characters, around 10 MB, which is the size where a browser tab starts to feel the work regardless of the limit.",
+      "Converters and code generators handle up to 1,000,000 characters (~1 MB) for free, while Formatter, Validator, Minifier and Diff handle up to 2,000,000 characters (~2 MB) for free. Pro raises the converter, generator and diff cap to 10,000,000 characters (~10 MB), which is the size where a browser tab starts to feel the work regardless of the limit.",
   },
   {
     question: "Do I need an account?",

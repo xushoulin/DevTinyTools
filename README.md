@@ -7,15 +7,26 @@ never uploaded, and there is no backend, database or account system.
 
 Current tools:
 
-| Route             | Page                        |
-| ----------------- | --------------------------- |
-| `/`               | Home + tool directory       |
-| `/json-formatter` | JSON Formatter & Validator  |
-| `/json-validator` | JSON Validator              |
-| `/json-minifier`  | JSON Minifier               |
-| `/json-diff`      | JSON Diff Checker           |
-| `/json-escape`    | JSON Escape & Unescape      |
-| `/guides`         | Guide index                 |
+| Route | Page |
+| --- | --- |
+| `/` | Home + tool directory |
+| `/tools` | All 15 JSON tools grouped by task |
+| `/json-repair` | JSON Repair |
+| `/json-formatter` | JSON Formatter & Validator |
+| `/json-validator` | JSON Validator |
+| `/json-minifier` | JSON Minifier |
+| `/json-diff` | JSON Diff Checker |
+| `/json-escape` | JSON Escape & Unescape |
+| `/json-to-csv` | JSON to CSV Converter |
+| `/csv-to-json` | CSV to JSON Converter |
+| `/json-to-yaml` | JSON to YAML Converter |
+| `/json-to-typescript` | JSON to TypeScript Generator |
+| `/json-to-go` | JSON to Go Struct Generator |
+| `/json-to-java` | JSON to Java POJO Generator |
+| `/json-to-python` | JSON to Python Class Generator |
+| `/json-to-csharp` | JSON to C# Class Generator |
+| `/json-to-schema` | JSON to JSON Schema Generator |
+| `/guides` | Guide index (grouped by topic) |
 | `/guides/json-error-messages-explained` | Parser errors, explained |
 | `/guides/why-json-numbers-lose-precision` | Number precision |
 | `/guides/json-minify-vs-gzip` | Minify vs gzip / brotli |
@@ -24,11 +35,24 @@ Current tools:
 | `/guides/json5-trailing-commas-and-comments` | JSON5 and JSONC syntax |
 | `/guides/json-unexpected-end-of-json-input` | Truncation vs a missing value |
 | `/guides/json-decode-error` | JSONDecodeError, message by message |
-| `/about`          | About the site              |
-| `/contact`        | Contact information         |
-| `/privacy-policy` | Privacy policy              |
-| `/terms`          | Terms of sale               |
-| `/refund`         | Refund policy               |
+| `/guides/convert-json-to-csv` | Converting JSON to CSV |
+| `/guides/generate-typescript-types-from-json` | JSON to TypeScript typing |
+| `/guides/json-schema-from-a-sample` | JSON Schema from a sample |
+| `/guides/convert-json-to-go-struct` | JSON to Go structs |
+| `/guides/convert-json-to-java-pojo` | JSON to Java POJOs |
+| `/guides/repair-llm-json-output` | Repair LLM JSON output |
+| `/guides/convert-json-to-csharp-class` | JSON to C# classes |
+| `/guides/json-escape-sequences` | JSON escape sequences |
+| `/guides/bytes-encoding-json` | BOM and UTF-16 encoding |
+| `/guides/convert-json-to-python-model` | JSON to Python (Pydantic v2 vs dataclass) |
+| `/guides/convert-json-to-yaml` | JSON to YAML 1.2 typing traps |
+| `/guides/convert-csv-to-json` | CSV to JSON delimiters, types and quotes |
+| `/methodology` | How we measure |
+| `/about` | About the site |
+| `/contact` | Contact information |
+| `/privacy-policy` | Privacy policy |
+| `/terms` | Terms of sale |
+| `/refund` | Refund policy |
 
 ## Stack
 
@@ -48,7 +72,7 @@ npm install        # install dependencies
 npm run dev        # dev server on http://localhost:3000
 npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
-npm run test       # Vitest (393 unit tests)
+npm run test       # Vitest (unit tests)
 npm run build      # production build
 npm run indexnow   # push sitemap URLs to IndexNow (Bing, Yandex, Seznam)
 npm run audit      # crawl the live sitemap and check every page head

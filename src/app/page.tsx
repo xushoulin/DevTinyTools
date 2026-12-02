@@ -38,8 +38,18 @@ const FORMATTER_FEATURES = [
   "Keyboard shortcut: ⌘/Ctrl + Enter",
 ];
 
+const FEATURED_GUIDE_SLUGS = new Set([
+  "json-error-messages-explained",
+  "repair-llm-json-output",
+  "why-json-numbers-lose-precision",
+  "json-minify-vs-gzip",
+  "generate-typescript-types-from-json",
+  "convert-json-to-yaml",
+]);
+
 export default function HomePage() {
   const contactEmail = getContactEmail();
+  const featuredGuides = GUIDES.filter((guide) => FEATURED_GUIDE_SLUGS.has(guide.slug));
 
   return (
     <>
@@ -114,10 +124,10 @@ export default function HomePage() {
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
                 {TOOLS.length} JSON tools covering the tasks that come up most often:
-                reading a minified payload, checking why a document is rejected, shrinking
-                it before shipping, seeing exactly what changed between two versions,
-                turning a JSON array into a spreadsheet-ready CSV, and generating models
-                in TypeScript, Go, Java, C# or Python from a sample.{" "}
+                repairing broken LLM output, formatting or validating a payload, shrinking
+                it before shipping, comparing two versions, converting between JSON, CSV
+                and YAML, and generating JSON Schema or typed models in TypeScript, Go,
+                Java, C# and Python.{" "}
                 <Link
                   href="/tools"
                   className="text-blue-700 underline underline-offset-2"
@@ -154,12 +164,12 @@ export default function HomePage() {
               </p>
             </div>
             <Link href="/guides" className="text-sm text-blue-700 underline underline-offset-2">
-              All guides
+              View all {GUIDES.length} guides
             </Link>
           </div>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GUIDES.map((guide) => (
+            {featuredGuides.map((guide) => (
               <article
                 key={guide.slug}
                 className="flex flex-col rounded-lg border border-slate-200 bg-white p-4"
