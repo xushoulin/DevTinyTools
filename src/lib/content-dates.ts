@@ -24,6 +24,7 @@ export const CORE_PAGE_DATES = {
 } as const;
 
 export const TOOL_PAGE_DATES: Record<string, string> = {
+  "/json-viewer": "2026-12-09",
   "/json-repair": "2026-12-02",
   "/json-formatter": "2026-12-02",
   "/json-validator": "2026-12-02",

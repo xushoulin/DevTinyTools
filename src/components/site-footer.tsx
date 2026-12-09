@@ -10,6 +10,7 @@ import { GITHUB_REPO_URL, SITE_NAME } from "@/lib/site";
 type FooterLink = { href: string; label: string; external?: boolean };
 
 const SITE_LINKS: FooterLink[] = [
+  { href: "/json-viewer", label: "JSON Viewer" },
   { href: "/fix-broken-json", label: "Fix broken JSON" },
   { href: "/guides", label: "Guides" },
   { href: "/methodology", label: "How we measure" },

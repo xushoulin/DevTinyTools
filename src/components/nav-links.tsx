@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "/fix-broken-json", label: "Fix JSON" },
+  { href: "/json-viewer", label: "Viewer" },
   { href: "/tools", label: "All Tools" },
   { href: "/json-formatter", label: "Formatter" },
   { href: "/json-validator", label: "Validator" },

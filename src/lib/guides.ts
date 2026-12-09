@@ -70,7 +70,7 @@ export const GUIDES: GuideDefinition[] = [
     updatedAt: "2026-10-29",
     readingMinutes: 8,
     topic: "Errors",
-    relatedTool: { href: "/json-validator", name: "JSON Validator" },
+    relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
     related: [
       "json5-trailing-commas-and-comments",
       "json-unexpected-token-at-position-0",

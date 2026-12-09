@@ -105,6 +105,7 @@ export type AnalyticsEventName =
   | "minify_success"
   | "validate_success"
   | "repair_success"
+  | "viewer_success"
   | "csv_convert_success";
 
 /**

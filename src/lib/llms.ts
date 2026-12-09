@@ -57,6 +57,7 @@ export function buildLlmsTxt(): string {
   lines.push("## Start here", "");
   lines.push(
     `- [Fix broken JSON from APIs and AI output](${absoluteUrl("/fix-broken-json")})`,
+    `- [View JSON online as a tree](${absoluteUrl("/json-viewer")})`,
     "",
   );
 

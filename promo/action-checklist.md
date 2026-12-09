@@ -193,3 +193,40 @@ Google `site:` 查询暂未发现：
   - HTTP 200，正文包含 `https://www.shoulin.shop/fix-broken-json` 外链。
 - `/fix-broken-json` 已请求索引，但 GSC 提示当天配额已用完，明天重试。
 - GA4 自定义事件代码已经上线，但 GA4 事件列表暂时还未显示这些事件；等事件数据进入后再标记为 key events。
+
+---
+
+## 2026-12-09 Google Trends 需求验证与二次调整
+
+Google Trends 显示：
+
+- `json repair` 在 2026-06 冲高到 51 后，2026-08 起回落到 0。
+- `structured output` 在 2026-06 冲高到 100 后，当前约 1–3。
+- `chatgpt json` 同样在 2026-06 达峰值后回落。
+- 过去 12 个月，常规工具词整体稳定：`json formatter` 平均 10、`json to csv` 5、`csv to json` 5、`json schema` 28。
+- 上升相关查询：
+  - `online json viewer and formatter` +1700%
+  - `json formatter & validator` +550% / +650%
+  - `json beautifier online` +250%
+  - `xml to json` +100% / +140%
+  - `xml to csv` +110% / +130%
+  - `pydantic` / `pydantic validator` 飙升
+
+因此站点主线从“修坏 JSON”调整为“在线 JSON Viewer & Formatter”：
+
+- 新增 `/json-viewer`。
+- 首页 H1、CTA、metadata 改为 viewer/formatter 主线。
+- 保留 `/fix-broken-json` 作为分支工作流。
+- 后续可考虑 XML 转换和 Pydantic 校验方向。
+
+---
+
+## 2026-12-09 dev.to 第四篇与首页文案
+
+- dev.to 第四篇已发布，对准 `online json viewer and formatter`：
+  - https://dev.to/xushoulin/stop-reading-json-as-a-wall-of-text-view-validate-and-format-it-in-one-place-2l9f
+  - 标签：webdev、javascript、json、tooling。
+  - 正文链接已核对：`https://www.shoulin.shop/json-viewer`。
+- 首页 tools 区残留的 broken-payload 主线文案已改成 viewer/formatter 主线。
+- 以上改动后 `npm run check` 全绿：lint、typecheck、438 个测试、build 均通过；build 输出包含 `/json-viewer`。
+- lint 仍有一个早于本轮改动的 `json-formatter-tool.tsx` useEffect 依赖 warning，不影响构建和测试。

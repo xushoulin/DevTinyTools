@@ -9,9 +9,9 @@ import { GITHUB_REPO_URL, SITE_NAME, SITE_URL, getContactEmail } from "@/lib/sit
 import { PLANNED_TOOLS, TOOLS } from "@/lib/tools";
 
 export const metadata = pageMetadata({
-  title: "Fix Broken JSON from APIs and AI Output",
+  title: "Online JSON Viewer & Formatter",
   description:
-    "Fix, validate and format JSON in your browser. Diagnose API and AI errors, repair broken output, convert JSON to CSV or typed models. No uploads.",
+    "View and format JSON online in your browser. Inspect a JSON tree, validate syntax, minify, convert and compare documents. No uploads or sign-up.",
   path: "/",
 });
 
@@ -58,23 +58,21 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-                Fix broken JSON first
+                Online JSON viewer and formatter
               </p>
               <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-                Fix broken JSON from APIs and AI assistants
+                View and format JSON online
               </h1>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-                Paste the error or the payload. Match the parser message to the cause, repair
-                the document mechanically, then validate and format it — entirely in your
-                browser.
+                Paste a JSON payload to inspect it as a tree, format it, validate it or convert it — all in your browser, with no upload and no sign-up.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link href="/fix-broken-json" className={buttonClass("primary")}>
-                  Fix broken JSON
+                <Link href="/json-viewer" className={buttonClass("primary")}>
+                  Open JSON Viewer
                 </Link>
-                <Link href="/json-validator" className={buttonClass("secondary")}>
-                  Validate JSON
+                <Link href="/json-formatter" className={buttonClass("secondary")}>
+                  Format JSON
                 </Link>
               </div>
 
@@ -123,9 +121,10 @@ export default function HomePage() {
                 Tools
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                Start with the broken-payload workflow, then use the individual tools for
-                repair, formatting, validation, minifying, diffing, CSV and YAML conversion,
-                and typed models in TypeScript, Go, Java, C#, Python and JSON Schema.{" "}
+                Start with the JSON viewer to inspect the tree and validate syntax, then use
+                the individual tools for formatting, repairing malformed payloads, minifying,
+                diffing, CSV and YAML conversion, and typed models in TypeScript, Go, Java,
+                C#, Python and JSON Schema.{" "}
                 <Link
                   href="/tools"
                   className="text-blue-700 underline underline-offset-2"

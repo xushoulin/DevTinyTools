@@ -27,6 +27,16 @@ export const TOOLS: ToolDefinition[] = [
     category: "JSON",
   },
   {
+    href: "/json-viewer",
+    name: "JSON Viewer",
+    heading: "JSON Viewer",
+    summary:
+      "Inspect JSON as an expandable tree of objects, arrays and values, with the parser error shown when it fails.",
+    description:
+      "View JSON online as an expandable tree. Parse nested objects and arrays in your browser, with the exact syntax error when parsing fails.",
+    category: "JSON",
+  },
+  {
     href: "/json-formatter",
     name: "JSON Formatter",
     heading: "JSON Formatter & Validator",
@@ -182,6 +192,12 @@ export const TOOL_CATEGORIES: Array<{
 ];
 
 export const RELATED_TOOL_HREFS: Record<string, string[]> = {
+  "/json-viewer": [
+    "/json-formatter",
+    "/json-validator",
+    "/json-repair",
+    "/json-minifier",
+  ],
   "/json-repair": [
     "/json-validator",
     "/json-formatter",
@@ -189,10 +205,10 @@ export const RELATED_TOOL_HREFS: Record<string, string[]> = {
     "/json-to-schema",
   ],
   "/json-formatter": [
+    "/json-viewer",
     "/json-validator",
     "/json-minifier",
     "/json-repair",
-    "/json-diff",
   ],
   "/json-validator": [
     "/json-repair",
