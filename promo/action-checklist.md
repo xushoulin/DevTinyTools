@@ -230,3 +230,15 @@ Google Trends 显示：
 - 首页 tools 区残留的 broken-payload 主线文案已改成 viewer/formatter 主线。
 - 以上改动后 `npm run check` 全绿：lint、typecheck、438 个测试、build 均通过；build 输出包含 `/json-viewer`。
 - lint 仍有一个早于本轮改动的 `json-formatter-tool.tsx` useEffect 依赖 warning，不影响构建和测试。
+
+---
+
+## 2026-12-09 部署与索引验证
+
+- GitHub API 推送完成：远端 `157a9c137f7593c64f352f777dbd31d54dcbb59b`，本地等价提交 `d09f3cb7f05f0cf381151b67ce2010b59217df81`，两边 tree 均为 `a74dd959b33faeb114805a60879407caaa3d694b`。
+- Vercel 部署状态 success。
+- 线上验收：首页和 `/json-viewer` 均返回 HTTP 200；首页包含 viewer/formatter 新文案，`/json-viewer` 包含 Viewer、View JSON、Load example。
+- `npm run audit` 检查 46 个 URL，all clean；标题长度 20–60，描述长度 106–160。
+- `npm run indexnow` 提交 46 个 URL，HTTP 200，URLs accepted。
+- GSC URL Inspection 已请求 `/json-viewer` 编入索引，弹窗显示“已请求编入索引”：网址已加入优先抓取队列；本轮配额未耗尽。
+- GA4 的 `viewer_success` 等新事件仍需进入数据后才可在后台标记为 key events；AdSense 暂不重新申请。
