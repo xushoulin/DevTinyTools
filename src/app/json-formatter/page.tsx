@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonFormatterTool } from "@/components/tools/json-formatter-tool";
 import { WorkedExample } from "@/components/worked-example";
+import { SampleLinks } from "@/components/sample-links";
 import { ROUND_TRIP } from "@/lib/json-references";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
@@ -120,6 +121,13 @@ export default function JsonFormatterPage() {
               input={'{"id":42,"tags":["a","b"],"ok":true}'}
               output={'{\n  "id": 42,\n  "tags": ["a", "b"],\n  "ok": true\n}'}
               takeaway="One member per line makes a version-control diff show the changed value instead of a whole rewritten line."
+            />
+            <SampleLinks
+              href={PATH}
+              labels={[
+                { sample: "api-response", label: "API response" },
+                { sample: "bigint", label: "Large IDs" },
+              ]}
             />
           </ContentSection>
         </div>

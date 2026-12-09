@@ -6,6 +6,7 @@ import { JsonErrorPanel } from "@/components/ui/json-error-panel";
 import { buttonClass } from "@/components/ui/button";
 import { copyText } from "@/lib/clipboard";
 import { VALIDATOR_INVALID_EXAMPLE, VALIDATOR_VALID_EXAMPLE } from "@/lib/examples";
+import { getSample } from "@/lib/samples";
 import {
   analyzeJson,
   formatCount,
@@ -47,6 +48,19 @@ export function JsonValidatorTool() {
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
+  }, []);
+
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get("sample");
+    if (!name) return;
+    const text = getSample("validator", name);
+    if (!text) return;
+    queueMicrotask(() => {
+      cancelPendingCheck();
+      setInput(text);
+      setResult(checkDocument(text));
+      setMessage("Loaded a shareable example.");
+    });
   }, []);
 
   function cancelPendingCheck() {

@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonValidatorTool } from "@/components/tools/json-validator-tool";
 import { WorkedExample } from "@/components/worked-example";
+import { SampleLinks } from "@/components/sample-links";
 import { ENGINE_MESSAGES } from "@/lib/json-references";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
@@ -87,6 +88,13 @@ export default function JsonValidatorPage() {
               input={"{\"name\":\"Ada\",\"skills\":[\"json\"],}"}
               output={"Error: Expected double-quoted property name\nPosition: 31 (line 1, column 32)\nCause: trailing comma before }"}
               takeaway={"The exact wording depends on the browser engine. This tool reports the position from the parser that ran in your browser."}
+            />
+            <SampleLinks
+              href={PATH}
+              labels={[
+                { sample: "default", label: "Valid config" },
+                { sample: "trailing-comma", label: "Trailing comma" },
+              ]}
             />
           </ContentSection>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { JsonTextArea } from "@/components/ui/json-textarea";
 import { JsonErrorPanel } from "@/components/ui/json-error-panel";
@@ -9,6 +9,7 @@ import { buttonClass } from "@/components/ui/button";
 import { copyText } from "@/lib/clipboard";
 import { downloadTextFile, timestampedFilename } from "@/lib/download";
 import { CSV_EXAMPLE } from "@/lib/examples";
+import { getSample } from "@/lib/samples";
 import { formatCount, parseJson, type JsonErrorInfo } from "@/lib/json-utils";
 import {
   CSV_DELIMITERS,
@@ -38,6 +39,23 @@ export function JsonToCsvTool() {
   const [delimiter, setDelimiter] = useState<CsvDelimiter>(",");
   const [flattenObjects, setFlattenObjects] = useState(true);
   const [includeHeader, setIncludeHeader] = useState(true);
+
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get("sample");
+    if (!name) return;
+    const text = getSample("csv", name);
+    if (!text) return;
+    queueMicrotask(() => {
+      setInput(text);
+      setResult(null);
+      setOutput("");
+      setStatus({
+        tone: "info",
+        title: "Example loaded",
+        detail: "A shareable CSV example was loaded. Press Convert to see the result.",
+      });
+    });
+  }, []);
 
   const checkoutUrl = getProCheckoutUrl();
   // Hydration-safe: the server snapshot is unlicensed; the client reads

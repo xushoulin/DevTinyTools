@@ -8,6 +8,7 @@ import { LicenseDialog } from "@/components/license-dialog";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonToCsvTool } from "@/components/tools/json-to-csv-tool";
 import { WorkedExample } from "@/components/worked-example";
+import { SampleLinks } from "@/components/sample-links";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CSV_FREE_CHAR_LIMIT,
@@ -103,6 +104,13 @@ export default function JsonToCsvPage() {
               input={'[{"id":1,"user":{"name":"A, B"}},{"id":2,"user":{"name":"C"}}]'}
               output={'id,user.name\n1,"A, B"\n2,C'}
               takeaway="The header is derived from the first record. A later record with an extra key adds a column and leaves the earlier row empty there."
+            />
+            <SampleLinks
+              href={PATH}
+              labels={[
+                { sample: "orders", label: "Nested customers" },
+                { sample: "default", label: "Default sample" },
+              ]}
             />
           </ContentSection>
         </div>

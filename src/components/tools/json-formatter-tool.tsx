@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { JsonTextArea } from "@/components/ui/json-textarea";
 import { JsonErrorPanel } from "@/components/ui/json-error-panel";
 import { Notice } from "@/components/ui/notice";
@@ -8,6 +8,7 @@ import { buttonClass } from "@/components/ui/button";
 import { copyText } from "@/lib/clipboard";
 import { downloadTextFile, timestampedFilename } from "@/lib/download";
 import { FORMATTER_EXAMPLE } from "@/lib/examples";
+import { getSample } from "@/lib/samples";
 import {
   formatCount,
   formatJson,
@@ -34,6 +35,26 @@ export function JsonFormatterTool() {
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState<JsonErrorInfo | null>(null);
   const [lastTransform, setLastTransform] = useState<Transform | null>(null);
+
+  useEffect(() => {
+    const sample = new URLSearchParams(window.location.search).get("sample");
+    if (!sample) return;
+    const text = getSample("json", sample) ?? FORMATTER_EXAMPLE;
+    const result = formatJson(text, indent);
+    queueMicrotask(() => {
+      setInput(text);
+      setError(null);
+      if (result.ok) {
+        setOutput(result.output);
+        setLastTransform("format");
+        setStatus({
+          tone: "info",
+          title: "Example loaded",
+          detail: "A shareable example was loaded and formatted.",
+        });
+      }
+    });
+  }, []);
 
   function runTransform(mode: Transform) {
     setError(null);
