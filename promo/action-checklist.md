@@ -254,3 +254,22 @@ Google Trends 显示：
 - 新增 `extensions/json-viewer`：Manifest V3 未打包扩展，popup 内本地解析 JSON、树状查看、示例加载、复制格式化结果；无权限、无主机访问、无网络请求。
 - README 更新项目结构、扩展加载步骤和 Pro/许可证环境变量；`.env.example` 补齐 Pro 变量。
 - `npm run check` 全绿：438 个测试通过，build 包含 `/json-viewer-pro`。
+
+---
+
+## 2026-12-09 Trending Now 页面补充验证
+
+- 用户提供：`https://trends.google.com/trending?geo=US&hours=168&q=frank%20miller`
+- 页面类型是 Trending Now，不是关键词探索；它反映的是过去 7 天新闻脉冲，不是稳定搜索需求。
+- `frank miller`：20万+ 搜索量，+1000%，18 小时前开始，活跃；曲线在 7 天内几乎为 0，突然冲高后回落。
+- 趋势细分包括：`frank miller batman`、`book`、`frank miller comics`、`frank miller cause of death`、`frank miller death`、`sin city`，属于人物新闻事件，不适合 JSON 工具站追逐。
+- 切到技术类别后，美国过去 7 天仅 36 条趋势；主要有 `neuralese`、`nano banana 3`、`apple 250 million siri settlement`、`playstation games`、`doordash data breach`、`exchange zero day`、`xbox cloud gaming` 等，仍以新闻、游戏、硬件、安全事件为主。
+- 在趋势内搜索 `json`：0 条结果。再次确认本周没有 JSON 相关爆发词，不应再次改动主线。
+
+### 优化规则
+
+1. Trending Now 只用于观察短期话题，不用于决定工具站产品主线。
+2. 长期主线继续用 Explore 的稳定词：`online json viewer and formatter` 一体化体验。
+3. 只有当热点能直接映射到现有工具能力时才做 utility angle，例如 JSON 配置、日志载荷、API 响应；否则不追。
+4. 对热点词不写泛新闻评论，避免低相关流量进一步损害 AdSense 审核印象。
+5. 当前更优先的动作是 Pro 落地页、Chrome 扩展和稳定长尾内容，而不是追逐 18 小时脉冲。

@@ -61,3 +61,32 @@ json schema 在 2026-05/06 冲到 100 后回落，说明也是阶段性热点。
 - 首页 metadata 改为 `Online JSON Viewer & Formatter`。
 - 导航、页脚、sitemap、llms.txt、registry 关联测试同步。
 - GA4 新增 `viewer_success` 事件。
+
+## Trending Now 页面验证：2026-12-09
+
+来源：`https://trends.google.com/trending?geo=US&hours=168&q=frank%20miller`
+
+口径修正：这个页面是 **Trending Now（时下流行）**，显示的是过去 7 天新闻驱动的热搜脉冲，不是稳定的搜索需求，也不是关键规划工具。它适合发现短期话题，不适合决定一个工具站的长期产品方向。
+
+页面实际数据：
+
+- `frank miller`：20万+ 搜索量，+1000%，18 小时前开始，状态为活跃。
+- 趋势曲线：7 天中几乎为 0，18 小时前瞬间冲高，随后回落。
+- 趋势细分：`frank miller batman`、`book`、`frank miller comics`、`frank miller cause of death`、`frank miller death`、`sin city`。
+- 由此可判断：这是由人物新闻/死亡相关报道驱动的事件型脉冲，`batman / comics / sin city` 只是身份背景查询。
+
+切到技术类别后的数据：
+
+- 美国过去 7 天技术类仅 36 条趋势。
+- 前几条：`neuralese` 2万+ +100%；`nano banana 3` 1万+ +100%；`apple 250 million siri settlement` 5,000+ +100%；`playstation games` 500+ +600%。
+- 其他较明显的条目：`doordash data breach` 2万+ +700%；`exchange zero day` 5,000+ +200%；`xbox cloud gaming` 2,000+ +700%；`app store down` 2,000+ +100%。
+- 在趋势内搜索 `json`：0 条结果。
+
+## 对站点优化的直接结论
+
+1. **不要追 `frank miller` 这类新闻热点。** 热度高但生命周期短，搜索意图与 JSON 工具无关，强行蹭热点会带来不相关流量、高跳出率，且对 AdSense 审核与站点定位都不利。
+2. **Trending Now 只能做短期观察，不能代替 Explore。** 长期关键词仍然用 `json formatter`、`json viewer`、`json validator` 等稳定词做主线；Rising 只作为补充。
+3. **技术类当前没有 JSON 爆发词。** 本周没有理由再次改变主线。继续强化 `online json viewer and formatter` 的长期需求判断保持不变。
+4. **可借的不是话题本身，而是“查询意图分层”方法。** 例如 `frank miller` 的细分显示：人物新闻会带出身份作品类查询；同理，JSON 工具应优先覆盖“问题 + 场景 + 输出格式”三层组合词，而不是只堆工具名。
+5. **短期内容可以围绕现有技术新闻做“utility angle”，但必须和工具有真实关系。** 例如 `exchange zero day` 可延伸到“排查配置/日志中的 JSON 载荷”，但不能写成泛新闻评论；否则仍属于低相关流量。
+6. **当前最值得继续做的仍是产品化，不是追热点。** 完善 `/json-viewer-pro`、Chrome 扩展和稳定长尾内容，比把资源投入 18 小时的新闻脉冲更合理。
