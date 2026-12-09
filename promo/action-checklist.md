@@ -183,3 +183,13 @@ Google `site:` 查询暂未发现：
   - `csv_convert_success`
 
 这些事件需要在 GA4 后台标记为 key events 才能出现在“关键事件”统计里。
+
+---
+
+## 2026-12-09 方向调整后的推广
+
+- dev.to 第三篇已发布，直接对准“坏 JSON”新主线：
+  - https://dev.to/xushoulin/your-json-is-not-invalid-it-is-usually-one-of-six-mechanical-problems-4fo2
+  - HTTP 200，正文包含 `https://www.shoulin.shop/fix-broken-json` 外链。
+- `/fix-broken-json` 已请求索引，但 GSC 提示当天配额已用完，明天重试。
+- GA4 自定义事件代码已经上线，但 GA4 事件列表暂时还未显示这些事件；等事件数据进入后再标记为 key events。
