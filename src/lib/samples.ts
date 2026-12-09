@@ -4,6 +4,7 @@
 import {
   CSV_EXAMPLE,
   FORMATTER_EXAMPLE,
+  REPAIR_EXAMPLE,
   VALIDATOR_INVALID_EXAMPLE,
   VALIDATOR_VALID_EXAMPLE,
 } from "./examples";
@@ -31,14 +32,24 @@ const CSV_SAMPLES: Record<string, string> = {
   [SAMPLES.orders]: `id,user.name,user.role\n1,"A, B",admin\n2,C,viewer`,
 };
 
+const REPAIR_SAMPLES: Record<string, string> = {
+  [SAMPLES.default]: REPAIR_EXAMPLE,
+  [SAMPLES.trailingComma]: `{\n  "service": "checkout",\n  "retries": 3,\n}`,
+  [SAMPLES.apiResponse]: '```json\n{"name":"Ada","active":True,}\n```',
+};
 const VALIDATOR_SAMPLES: Record<string, string> = {
   [SAMPLES.default]: VALIDATOR_VALID_EXAMPLE,
   [SAMPLES.trailingComma]: VALIDATOR_INVALID_EXAMPLE,
 };
 
 /** Returns a sample by name, or null when the name is unknown. */
-export function getSample(kind: "json" | "csv" | "validator", name: string | null): string | null {
+export function getSample(
+  kind: "json" | "csv" | "validator" | "repair",
+  name: string | null,
+): string | null {
   if (!name) return null;
-  const table = kind === "json" ? JSON_SAMPLES : kind === "csv" ? CSV_SAMPLES : VALIDATOR_SAMPLES;
-  return table[name] ?? null;
+  if (kind === "json") return JSON_SAMPLES[name] ?? null;
+  if (kind === "csv") return CSV_SAMPLES[name] ?? null;
+  if (kind === "repair") return REPAIR_SAMPLES[name] ?? null;
+  return VALIDATOR_SAMPLES[name] ?? null;
 }

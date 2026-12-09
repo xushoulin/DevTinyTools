@@ -8,6 +8,7 @@ import {
   getMeasurementId,
   gtagScriptUrl,
   normalizeMeasurementId,
+  trackEvent,
 } from "./analytics";
 
 describe("normalizeMeasurementId", () => {
@@ -173,5 +174,28 @@ describe("the analytics switch", () => {
     expect(normalizeMeasurementId(GA_MEASUREMENT_ID_FALLBACK)).toBe(
       GA_MEASUREMENT_ID_FALLBACK,
     );
+  });
+});
+
+describe("trackEvent", () => {
+  afterEach(() => {
+    delete (globalThis as { gtag?: unknown }).gtag;
+    delete (globalThis as { dataLayer?: unknown }).dataLayer;
+  });
+
+  it("uses gtag when it is available", () => {
+    const calls: unknown[][] = [];
+    (globalThis as { gtag?: (...args: unknown[]) => void }).gtag = (...args) => {
+      calls.push(args);
+    };
+    trackEvent("repair_success", { changes: 3 });
+    expect(calls).toEqual([["event", "repair_success", { changes: 3 }]]);
+  });
+
+  it("falls back to the data layer queue", () => {
+    const queue: unknown[] = [];
+    (globalThis as { dataLayer?: unknown[] }).dataLayer = queue;
+    trackEvent("format_success", { input_chars: 10 });
+    expect(queue).toEqual([["event", "format_success", { input_chars: 10 }]]);
   });
 });

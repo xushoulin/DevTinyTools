@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { buttonClass } from "@/components/ui/button";
 import { JsonTextArea } from "@/components/ui/json-textarea";
 import { Notice } from "@/components/ui/notice";
 import { copyText } from "@/lib/clipboard";
 import { downloadTextFile, timestampedFilename } from "@/lib/download";
 import { REPAIR_EXAMPLE } from "@/lib/examples";
+import { getSample } from "@/lib/samples";
 import { formatCount, utf8ByteLength } from "@/lib/json-utils";
 import {
   repairJson,
@@ -42,9 +43,23 @@ export function JsonRepairTool() {
   const [outcome, setOutcome] = useState<RepairOutcome | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
 
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get("sample");
+    if (!name) return;
+    const text = getSample("repair", name) ?? REPAIR_EXAMPLE;
+    queueMicrotask(() => {
+      setInput(text);
+      setOutcome(repairJson(text));
+    });
+  }, []);
+
   function handleRepair() {
     setStatus(null);
-    setOutcome(repairJson(input));
+    const next = repairJson(input);
+    setOutcome(next);
+    if (next.state === "repaired") {
+      trackEvent("repair_success", { changes: next.changes.length });
+    }
   }
 
   function handleExample() {

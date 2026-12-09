@@ -10,6 +10,7 @@ import { copyText } from "@/lib/clipboard";
 import { downloadTextFile, timestampedFilename } from "@/lib/download";
 import { CSV_EXAMPLE } from "@/lib/examples";
 import { getSample } from "@/lib/samples";
+import { trackEvent } from "@/lib/analytics";
 import { formatCount, parseJson, type JsonErrorInfo } from "@/lib/json-utils";
 import {
   CSV_DELIMITERS,
@@ -129,6 +130,10 @@ export function JsonToCsvTool() {
 
     setResult(converted);
     setOutput(converted.csv);
+    trackEvent("csv_convert_success", {
+      rows: converted.rows,
+      columns: converted.columns.length,
+    });
     setStatus({
       tone: "success",
       title: `${formatCount(converted.rows)} rows, ${converted.columns.length} columns`,

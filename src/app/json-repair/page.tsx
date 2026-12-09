@@ -7,6 +7,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
 import { JsonRepairTool } from "@/components/tools/json-repair-tool";
 import { WorkedExample } from "@/components/worked-example";
+import { SampleLinks } from "@/components/sample-links";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 
@@ -135,6 +136,14 @@ export default function JsonRepairPage() {
               input={"\`\`\`json\n{\n  name: \"Ada\",\n  active: True,\n}\n\`\`\`"}
               output={"{\n  \"name\": \"Ada\",\n  \"active\": true\n}\n\nChanges:\n- removed markdown fence\n- quoted bare key: name\n- quoted bare key: active\n- True -> true\n- removed trailing comma"}
               takeaway={"A strict JSON.parse must accept the result before the repaired document is shown."}
+            />
+            <SampleLinks
+              href={PATH}
+              labels={[
+                { sample: "default", label: "LLM output" },
+                { sample: "trailing-comma", label: "Trailing comma" },
+                { sample: "api-response", label: "Fenced response" },
+              ]}
             />
           </ContentSection>
         </div>

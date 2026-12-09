@@ -160,3 +160,26 @@ Google `site:` 查询暂未发现：
 - 线上审计：44 个 URL，all clean。
 - IndexNow 重新提交 44 个 URL，HTTP 200。
 - Vercel 部署成功。
+
+---
+
+## 2026-12-09 方向调整
+
+站点主线从“泛 JSON 工具集合”改成“修复 API / AI 返回的坏 JSON”：
+
+- 新增 `/fix-broken-json` 旗舰页，按错误信息给出诊断、修复、验证流程。
+- 首页 H1、CTA、description 和工具区文案改为坏 JSON 优先。
+- 导航和页脚加入 Fix JSON 入口。
+- sitemap、llms.txt、content dates 和测试同步更新。
+- JSON Repair 增加 `?sample=` 可分享示例：
+  - `/json-repair?sample=default`
+  - `/json-repair?sample=trailing-comma`
+  - `/json-repair?sample=api-response`
+- GA4 增加关键事件：
+  - `format_success`
+  - `minify_success`
+  - `validate_success`
+  - `repair_success`
+  - `csv_convert_success`
+
+这些事件需要在 GA4 后台标记为 key events 才能出现在“关键事件”统计里。

@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/ui/button";
 import { copyText } from "@/lib/clipboard";
 import { VALIDATOR_INVALID_EXAMPLE, VALIDATOR_VALID_EXAMPLE } from "@/lib/examples";
 import { getSample } from "@/lib/samples";
+import { trackEvent } from "@/lib/analytics";
 import {
   analyzeJson,
   formatCount,
@@ -103,7 +104,11 @@ export function JsonValidatorTool() {
   function handleValidate() {
     cancelPendingCheck();
     setMessage(null);
-    setResult(checkDocument(input));
+    const check = checkDocument(input);
+    setResult(check);
+    if (check.state === "valid") {
+      trackEvent("validate_success", { input_chars: input.length });
+    }
   }
 
   function handleClear() {

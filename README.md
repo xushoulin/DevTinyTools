@@ -9,7 +9,8 @@ Current tools:
 
 | Route | Page |
 | --- | --- |
-| `/` | Home + tool directory |
+| `/` | Home + entry point for broken JSON |
+| `/fix-broken-json` | Diagnose and repair broken API/AI JSON |
 | `/tools` | All 15 JSON tools grouped by task |
 | `/json-repair` | JSON Repair |
 | `/json-formatter` | JSON Formatter & Validator |

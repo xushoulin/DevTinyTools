@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: absoluteUrl("/fix-broken-json"),
+      lastModified: new Date(CORE_PAGE_DATES["/fix-broken-json"]),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: absoluteUrl("/tools"),
       lastModified: new Date(CORE_PAGE_DATES["/tools"]),
       changeFrequency: "monthly",

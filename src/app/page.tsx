@@ -9,9 +9,9 @@ import { GITHUB_REPO_URL, SITE_NAME, SITE_URL, getContactEmail } from "@/lib/sit
 import { PLANNED_TOOLS, TOOLS } from "@/lib/tools";
 
 export const metadata = pageMetadata({
-  title: `${SITE_NAME} — Free Online JSON Tools`,
+  title: "Fix Broken JSON from APIs and AI Output",
   description:
-    "Free online JSON tools. Format, validate, minify, convert and compare JSON in your browser. No uploads, no sign-up.",
+    "Fix, validate and format JSON in your browser. Diagnose API and AI errors, repair broken output, convert JSON to CSV or typed models. No uploads.",
   path: "/",
 });
 
@@ -58,20 +58,20 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-                Free online developer tools
+                Fix broken JSON first
               </p>
               <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-                Free online JSON tools that run in your browser
+                Fix broken JSON from APIs and AI assistants
               </h1>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-                {SITE_NAME} is a set of free online JSON tools. Format, validate, minify,
-                convert and compare JSON in your browser — no uploads, no sign-up,
-                no server.
+                Paste the error or the payload. Match the parser message to the cause, repair
+                the document mechanically, then validate and format it — entirely in your
+                browser.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link href="/json-formatter" className={buttonClass("primary")}>
-                  Open JSON Formatter
+                <Link href="/fix-broken-json" className={buttonClass("primary")}>
+                  Fix broken JSON
                 </Link>
                 <Link href="/json-validator" className={buttonClass("secondary")}>
                   Validate JSON
@@ -123,11 +123,9 @@ export default function HomePage() {
                 Tools
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                {TOOLS.length} JSON tools covering the tasks that come up most often:
-                repairing broken LLM output, formatting or validating a payload, shrinking
-                it before shipping, comparing two versions, converting between JSON, CSV
-                and YAML, and generating JSON Schema or typed models in TypeScript, Go,
-                Java, C# and Python.{" "}
+                Start with the broken-payload workflow, then use the individual tools for
+                repair, formatting, validation, minifying, diffing, CSV and YAML conversion,
+                and typed models in TypeScript, Go, Java, C#, Python and JSON Schema.{" "}
                 <Link
                   href="/tools"
                   className="text-blue-700 underline underline-offset-2"

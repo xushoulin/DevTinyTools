@@ -54,6 +54,12 @@ export function buildLlmsTxt(): string {
     "",
   );
 
+  lines.push("## Start here", "");
+  lines.push(
+    `- [Fix broken JSON from APIs and AI output](${absoluteUrl("/fix-broken-json")})`,
+    "",
+  );
+
   lines.push("## Tools", "");
   for (const tool of TOOLS) {
     lines.push(`- [${tool.heading}](${absoluteUrl(tool.href)}): ${clip(tool.summary, 85)}`);

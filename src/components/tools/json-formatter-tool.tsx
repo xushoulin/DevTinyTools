@@ -9,6 +9,7 @@ import { copyText } from "@/lib/clipboard";
 import { downloadTextFile, timestampedFilename } from "@/lib/download";
 import { FORMATTER_EXAMPLE } from "@/lib/examples";
 import { getSample } from "@/lib/samples";
+import { trackEvent } from "@/lib/analytics";
 import {
   formatCount,
   formatJson,
@@ -89,6 +90,10 @@ export function JsonFormatterTool() {
 
     setOutput(result.output);
     setLastTransform(mode);
+    trackEvent(mode === "format" ? "format_success" : "minify_success", {
+      input_chars: input.length,
+      output_chars: result.output.length,
+    });
     setStatus({
       tone: "success",
       title:

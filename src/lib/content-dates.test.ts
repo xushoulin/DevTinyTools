@@ -22,6 +22,7 @@ describe("sitemap content dates", () => {
     expect(Object.keys(CORE_PAGE_DATES).sort()).toEqual(
       [
         "/",
+        "/fix-broken-json",
         "/tools",
         "/about",
         "/contact",

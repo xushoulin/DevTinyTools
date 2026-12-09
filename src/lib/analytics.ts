@@ -100,6 +100,35 @@ export function gaBootstrapScript(measurementId: string): string {
   ].join("");
 }
 
+export type AnalyticsEventName =
+  | "format_success"
+  | "minify_success"
+  | "validate_success"
+  | "repair_success"
+  | "csv_convert_success";
+
+/**
+ * Sends a meaningful tool action to GA4. Consumers mark these event names as
+ * key events in the GA4 dashboard; no page view or input text is sent here.
+ */
+export function trackEvent(
+  name: AnalyticsEventName,
+  params: Record<string, string | number> = {},
+): void {
+  if (!GA_MEASUREMENT_ID) return;
+  const target = globalThis as typeof globalThis & {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  if (typeof target.gtag === "function") {
+    target.gtag("event", name, params);
+    return;
+  }
+  if (Array.isArray(target.dataLayer)) {
+    target.dataLayer.push(["event", name, params]);
+  }
+}
+
 /** URL of the gtag.js loader for a measurement id. */
 export function gtagScriptUrl(measurementId: string): string {
   return `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
