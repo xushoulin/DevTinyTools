@@ -74,6 +74,9 @@ export default function HomePage() {
                 <Link href="/json-formatter" className={buttonClass("secondary")}>
                   Format JSON
                 </Link>
+                <Link href="/json-viewer-pro" className={buttonClass("secondary")}>
+                  JSON Viewer Pro
+                </Link>
               </div>
 
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500">

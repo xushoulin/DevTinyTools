@@ -242,3 +242,15 @@ Google Trends 显示：
 - `npm run indexnow` 提交 46 个 URL，HTTP 200，URLs accepted。
 - GSC URL Inspection 已请求 `/json-viewer` 编入索引，弹窗显示“已请求编入索引”：网址已加入优先抓取队列；本轮配额未耗尽。
 - GA4 的 `viewer_success` 等新事件仍需进入数据后才可在后台标记为 key events；AdSense 暂不重新申请。
+
+---
+
+## 2026-12-09 产品化：Pro 落地页与 Chrome 扩展 MVP
+
+- 新增 `/json-viewer-pro`：明确免费 Viewer 与 Pro 的边界，复用现有 Lemon Squeezy `$29` 终身授权和 `LicenseDialog`。
+- Pro 页说明当前真实能力：把 CSV/JSON 转换、diff、schema 和 TypeScript/Go/Java/C#/Python 生成的文档上限提高到 10,000,000 字符，以及 TypeScript 工具的批量 ZIP 导出。
+- 首页、导航、页脚、Viewer 页加入 Pro 入口。
+- sitemap、content dates、测试期望列表、llms.txt 同步加入 `/json-viewer-pro`。
+- 新增 `extensions/json-viewer`：Manifest V3 未打包扩展，popup 内本地解析 JSON、树状查看、示例加载、复制格式化结果；无权限、无主机访问、无网络请求。
+- README 更新项目结构、扩展加载步骤和 Pro/许可证环境变量；`.env.example` 补齐 Pro 变量。
+- `npm run check` 全绿：438 个测试通过，build 包含 `/json-viewer-pro`。

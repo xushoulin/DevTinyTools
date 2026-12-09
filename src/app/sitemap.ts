@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: absoluteUrl("/json-viewer-pro"),
+      lastModified: new Date(CORE_PAGE_DATES["/json-viewer-pro"]),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: absoluteUrl("/tools"),
       lastModified: new Date(CORE_PAGE_DATES["/tools"]),
       changeFrequency: "monthly",

@@ -58,6 +58,7 @@ export function buildLlmsTxt(): string {
   lines.push(
     `- [Fix broken JSON from APIs and AI output](${absoluteUrl("/fix-broken-json")})`,
     `- [View JSON online as a tree](${absoluteUrl("/json-viewer")})`,
+    `- [JSON Viewer Pro and the lifetime license](${absoluteUrl("/json-viewer-pro")})`,
     "",
   );
 

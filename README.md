@@ -9,8 +9,10 @@ Current tools:
 
 | Route | Page |
 | --- | --- |
-| `/` | Home + entry point for broken JSON |
+| `/` | Home + online JSON viewer and formatter entry point |
 | `/fix-broken-json` | Diagnose and repair broken API/AI JSON |
+| `/json-viewer` | JSON Viewer (free) |
+| `/json-viewer-pro` | Pro license and larger-document limits |
 | `/tools` | All 15 JSON tools grouped by task |
 | `/json-repair` | JSON Repair |
 | `/json-formatter` | JSON Formatter & Validator |
@@ -82,7 +84,7 @@ npm run check      # lint + typecheck + test + build
 
 ## Environment variables
 
-All six variables are optional. A Vercel deployment needs no configuration at all.
+All eight variables are optional. A Vercel deployment needs no configuration at all.
 
 | Variable                       | Purpose                                                                 |
 | ------------------------------ | ----------------------------------------------------------------------- |
@@ -92,8 +94,10 @@ All six variables are optional. A Vercel deployment needs no configuration at al
 | `NEXT_PUBLIC_AD_SLOT_TOOL_BELOW` | Numeric AdSense ad unit id below a tool. |
 | `NEXT_PUBLIC_AD_SLOT_CONTENT_MIDDLE` | Numeric AdSense ad unit id between content sections. |
 | `NEXT_PUBLIC_AD_SLOT_BEFORE_FOOTER` | Numeric AdSense ad unit id above the footer. |
+| `NEXT_PUBLIC_PRO_CHECKOUT_URL`  | Overrides the default Lemon Squeezy Pro checkout URL. |
+| `NEXT_PUBLIC_LICENSE_API_BASE` | Overrides the Lemon Squeezy license validation endpoint, mainly for tests. |
 
-All six are inlined at build time, so changing any of them requires a new deployment.
+All eight are inlined at build time, so changing any of them requires a new deployment.
 
 The canonical origin is resolved in this order:
 
@@ -148,7 +152,23 @@ public/
                            IndexNow key. The file name is the key and its
                            contents must be the same key — IndexNow fetches it
                            to prove domain control. See "Discovery" below.
+extensions/
+  json-viewer/               unpacked Manifest V3 Chrome extension; local popup
+                             viewer with no permissions, host access or network
 ```
+
+## Chrome extension
+
+`extensions/json-viewer` is an unpacked Manifest V3 extension. It has no
+permissions, reads no browsing data and makes no network requests. To load it:
+
+1. Open `chrome://extensions`.
+2. Enable Developer mode.
+3. Choose **Load unpacked** and select `extensions/json-viewer`.
+
+The popup parses JSON with the browser's own `JSON.parse`, renders a collapsible
+tree from DOM nodes and can copy a formatted copy back to the clipboard. It is
+an MVP, not a published Web Store listing.
 
 ## Privacy guarantees enforced by the code
 

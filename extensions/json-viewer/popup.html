@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevTinyTools JSON Viewer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span aria-hidden="true" class="mark">{}</span>
+        <div>
+          <h1>JSON Viewer</h1>
+          <p>Local only · no uploads</p>
+        </div>
+      </div>
+      <a
+        href="https://www.shoulin.shop/json-viewer"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Full viewer
+      </a>
+    </header>
+
+    <main>
+      <label for="json-input">JSON</label>
+      <textarea
+        id="json-input"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder='Paste JSON here, then press "View JSON".'
+      ></textarea>
+
+      <div class="actions">
+        <button type="button" id="view-button" class="primary">View JSON</button>
+        <button type="button" id="example-button">Load example</button>
+        <button type="button" id="copy-button" disabled>Copy formatted</button>
+        <button type="button" id="clear-button" class="ghost">Clear</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="tree" class="tree" aria-label="JSON tree"></div>
+    </main>
+
+    <footer>
+      <span>Processed in this popup. No network requests.</span>
+      <a
+        href="https://www.shoulin.shop/json-viewer-pro"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Pro
+      </a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
