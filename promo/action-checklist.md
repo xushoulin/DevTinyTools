@@ -121,3 +121,42 @@ Google `site:` 查询暂未发现：
 `https://dev.to/xushoulin/devto-post-1-precision-2j1j`
 
 这说明至少有一篇 dev.to 内容已经被 Google 识别为引荐来源，但 `site:` 查询仍未显示该文章本身已收录。
+
+---
+
+## 2026-12-09 复查与工具更新
+
+### GSC
+
+- 已索引页面从 17 增加到 22。
+- 未索引页面从 18 降到 13，其中“已发现 - 尚未编入索引” 12 个、“已抓取 - 尚未编入索引” 1 个。
+- 本轮成功请求索引 8 个页面：
+  - `/json-to-java`
+  - `/json-to-python`
+  - `/json-to-typescript`
+  - `/json-to-yaml`
+  - `/guides/convert-json-to-csharp-class`
+  - `/guides/convert-json-to-csv`
+  - `/guides/convert-json-to-go-struct`
+  - `/guides/convert-json-to-java-pojo`
+- `/guides/generate-typescript-types-from-json` 请求按钮未成功完成，`/terms` 和 `/refund` 尚未处理。
+
+### 工具产品更新
+
+新增可分享示例链接：
+
+- `/json-formatter?sample=api-response`
+- `/json-formatter?sample=bigint`
+- `/json-validator?sample=default`
+- `/json-validator?sample=trailing-comma`
+- `/json-to-csv?sample=orders`
+- `/json-to-csv?sample=default`
+
+这些链接会在页面加载后自动填入示例，便于用户分享具体工具场景，而不是只分享首页。
+
+### 验证
+
+- `npm run check` 全绿。
+- 线上审计：44 个 URL，all clean。
+- IndexNow 重新提交 44 个 URL，HTTP 200。
+- Vercel 部署成功。
