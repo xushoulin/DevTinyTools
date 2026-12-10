@@ -90,3 +90,51 @@ json schema 在 2026-05/06 冲到 100 后回落，说明也是阶段性热点。
 4. **可借的不是话题本身，而是“查询意图分层”方法。** 例如 `frank miller` 的细分显示：人物新闻会带出身份作品类查询；同理，JSON 工具应优先覆盖“问题 + 场景 + 输出格式”三层组合词，而不是只堆工具名。
 5. **短期内容可以围绕现有技术新闻做“utility angle”，但必须和工具有真实关系。** 例如 `exchange zero day` 可延伸到“排查配置/日志中的 JSON 载荷”，但不能写成泛新闻评论；否则仍属于低相关流量。
 6. **当前最值得继续做的仍是产品化，不是追热点。** 完善 `/json-viewer-pro`、Chrome 扩展和稳定长尾内容，比把资源投入 18 小时的新闻脉冲更合理。
+
+## 2026-12-10 Trending Now 再次验证与新方向
+
+来源：`https://trends.google.com/trending?geo=US&hours=168&q=frank%20miller`
+
+当前页面数据：
+
+- `frank miller` 仍为 20万+ 搜索量、+1000%、昨天开始、活跃。
+- 曲线仍是单日尖峰后回落；细分仍是 `frank miller batman`、`frank miller comics`、`frank miller cause of death`、`frank miller death`、`sin city`。
+- 这是新闻事件脉冲，没有产品化价值。
+
+技术类别当前数据：
+
+- 共 35 条趋势。
+- AI 相关：`neuralese` 2万+ +100%；`nano banana 3` 1万+ +100%；`qwen 4` 1,000+ +50%。
+- 安全/故障相关：`doordash data breach` 2万+ +700%；`exchange zero day` 5,000+ +200%；`nemesiis` 5,000+ +100%；`app store down` 2,000+ +100%。
+- 游戏相关：`playstation wrapped`、`playstation portal model release news`、`playstation games`、`playstation plus december lineup`、`ps5 firmware update`、`xbox cloud gaming`。
+- 这些仍以新闻、游戏、硬件、安全事件为主，没有 JSON 工具主词。
+
+Explore 12 个月对比：
+
+- `json formatter` 平均值 71，`json viewer` 平均值 35，仍是稳定主需求。
+- `json log viewer`、`webhook payload inspector`、`api response viewer` 平均值均为 0，不是值得投入的方向。
+- 之前验证过的 `pydantic` / `structured output` rising 仍只能作为观察项，不能替代稳定主词。
+
+## 新方向
+
+把站点定位从“纯 JSON 工具集合”进一步收敛为：
+
+> **Local structured data toolkit for AI and API responses**
+> 面向 AI / API 返回数据的本地结构化数据处理工具。
+
+这不是追 `frank miller`，也不是追游戏新闻；它来自三个已被数据支持的事实：
+
+1. `json formatter` 和 `json viewer` 是美国 12 个月里稳定且最高的相关需求。
+2. 技术趋势里反复出现 AI 新模型和 API/服务故障，这些场景都会产生结构化数据、日志片段、API 响应。
+3. 用户最担心的是把内部数据上传到陌生网站；“本地处理、不上传”正好是差异化。
+
+## 建议的落地动作
+
+1. 首页和 `/json-viewer` 文案加入“AI / API response”场景，但主关键词仍保留 `Online JSON Viewer & Formatter`。
+2. 新增一个高意图落地页：`/api-response-inspector`，把 Viewer、Validator、Repair、Formatter 串成一条工作流。
+3. 添加 3 篇场景指南：
+   - How to inspect an API response safely
+   - How to validate JSON before sending it to an API
+   - How to debug a broken JSON response from an AI model
+4. 不做 `json log viewer` 这类平均值 0 的页面。
+5. 不追 `frank miller`、`playstation`、`qwen 4` 等新闻热点；它们只能作为观察，不能成为产品主线。

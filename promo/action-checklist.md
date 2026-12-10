@@ -273,3 +273,15 @@ Google Trends 显示：
 3. 只有当热点能直接映射到现有工具能力时才做 utility angle，例如 JSON 配置、日志载荷、API 响应；否则不追。
 4. 对热点词不写泛新闻评论，避免低相关流量进一步损害 AdSense 审核印象。
 5. 当前更优先的动作是 Pro 落地页、Chrome 扩展和稳定长尾内容，而不是追逐 18 小时脉冲。
+
+---
+
+## 2026-12-10 新方向：API / AI 响应数据工作流
+
+- 再次验证 `frank miller`：20万+，+1000%，仍是人物新闻脉冲，不适合工具站。
+- 技术类 35 条趋势集中在 AI 新模型、安全事件、服务故障、游戏，不是 JSON 工具主词。
+- Explore 12 个月：`json formatter` 平均 71，`json viewer` 平均 35；`json log viewer`、`webhook payload inspector`、`api response viewer` 均为 0。
+- 新方向定为 **Local structured data toolkit for AI and API responses**：不追新闻，而是把稳定 JSON 需求放进 AI / API 场景。
+- 建议新增 `/api-response-inspector` 落地页，把 Viewer、Validator、Repair、Formatter 串成一条工作流。
+- 建议新增 3 篇场景指南：inspect API response、validate JSON before API call、debug broken AI JSON response。
+- 暂不实施平均值 0 的 `json log viewer` 等方向。
