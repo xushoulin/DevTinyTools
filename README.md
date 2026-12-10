@@ -13,6 +13,7 @@ Current tools:
 | `/fix-broken-json` | Diagnose and repair broken API/AI JSON |
 | `/json-viewer` | JSON Viewer (free) |
 | `/json-viewer-pro` | Pro license and larger-document limits |
+| `/api-response-inspector` | Inspect an API or AI JSON response locally |
 | `/tools` | All 15 JSON tools grouped by task |
 | `/json-repair` | JSON Repair |
 | `/json-formatter` | JSON Formatter & Validator |
@@ -50,6 +51,9 @@ Current tools:
 | `/guides/convert-json-to-python-model` | JSON to Python (Pydantic v2 vs dataclass) |
 | `/guides/convert-json-to-yaml` | JSON to YAML 1.2 typing traps |
 | `/guides/convert-csv-to-json` | CSV to JSON delimiters, types and quotes |
+| `/guides/inspect-api-response-safely` | Inspect an API response safely |
+| `/guides/validate-json-before-api-call` | Pre-flight check for JSON request bodies |
+| `/guides/debug-broken-ai-json-response` | Repair model output mechanically |
 | `/methodology` | How we measure |
 | `/about` | About the site |
 | `/contact` | Contact information |

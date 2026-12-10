@@ -106,6 +106,7 @@ export type AnalyticsEventName =
   | "validate_success"
   | "repair_success"
   | "viewer_success"
+  | "api_inspect_success"
   | "csv_convert_success";
 
 /**

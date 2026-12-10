@@ -58,6 +58,7 @@ export function buildLlmsTxt(): string {
   lines.push(
     `- [Fix broken JSON from APIs and AI output](${absoluteUrl("/fix-broken-json")})`,
     `- [View JSON online as a tree](${absoluteUrl("/json-viewer")})`,
+    `- [Inspect an API or AI response locally](${absoluteUrl("/api-response-inspector")})`,
     `- [JSON Viewer Pro and the lifetime license](${absoluteUrl("/json-viewer-pro")})`,
     "",
   );
@@ -74,7 +75,7 @@ export function buildLlmsTxt(): string {
     // one-line teaser so the file stays compact as the guide set grows: every
     // guide's URL is still present, which is what a reader needs to follow it.
     lines.push(
-      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 70)}`,
+      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 55)}`,
     );
   }
   lines.push("");

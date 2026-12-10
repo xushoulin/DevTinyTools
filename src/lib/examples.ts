@@ -440,3 +440,32 @@ limits:
   memory: 512Mi
   cpu: 750m
 `;
+
+/** Realistic API response for the combined inspect → validate → repair workflow. */
+export const API_RESPONSE_EXAMPLE = `{
+  "requestId": "req_01J9Z8K3M4",
+  "status": "ok",
+  "data": {
+    "user": {
+      "id": "usr_1042",
+      "email": "ada@example.com",
+      "roles": ["admin", "billing"],
+      "active": true
+    },
+    "orders": [
+      { "id": "ord_9001", "total": 129.5, "currency": "USD" },
+      { "id": "ord_9002", "total": 42, "currency": "USD" }
+    ]
+  },
+  "warnings": null,
+  "meta": { "page": 1, "hasMore": false }
+}`;
+
+/** A model-style payload with a fence and trailing comma, for the failure path. */
+export const AI_RESPONSE_EXAMPLE = `\`\`\`json
+{
+  "title": "Quarterly report",
+  "tags": ["finance", "q4",],
+  "confidence": 0.91
+}
+\`\`\``;

@@ -40,6 +40,9 @@ const FORMATTER_FEATURES = [
 
 const FEATURED_GUIDE_SLUGS = new Set([
   "json-error-messages-explained",
+  "inspect-api-response-safely",
+  "validate-json-before-api-call",
+  "debug-broken-ai-json-response",
   "repair-llm-json-output",
   "why-json-numbers-lose-precision",
   "json-minify-vs-gzip",
@@ -76,6 +79,9 @@ export default function HomePage() {
                 </Link>
                 <Link href="/json-viewer-pro" className={buttonClass("secondary")}>
                   JSON Viewer Pro
+                </Link>
+                <Link href="/api-response-inspector" className={buttonClass("secondary")}>
+                  Inspect API Response
                 </Link>
               </div>
 

@@ -11,9 +11,10 @@
  * the page itself changes — not when the code around it does.
  */
 export const CORE_PAGE_DATES = {
-  "/": "2026-12-09",
+  "/": "2026-12-10",
   "/fix-broken-json": "2026-12-09",
   "/json-viewer-pro": "2026-12-09",
+  "/api-response-inspector": "2026-12-10",
   "/tools": "2026-12-02",
   "/about": "2026-12-02",
   "/contact": "2026-12-02",

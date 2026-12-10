@@ -125,6 +125,9 @@ describe("GUIDES registry", () => {
       "convert-json-to-python-model",
       "convert-json-to-yaml",
       "convert-csv-to-json",
+      "inspect-api-response-safely",
+      "validate-json-before-api-call",
+      "debug-broken-ai-json-response",
     ];
 
     expect(GUIDES.map((guide) => guide.slug)).toEqual(expected);

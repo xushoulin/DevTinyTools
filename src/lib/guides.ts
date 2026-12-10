@@ -484,6 +484,57 @@ export const GUIDES: GuideDefinition[] = [
       "json-error-messages-explained",
     ],
   },
+  {
+    slug: "inspect-api-response-safely",
+    href: "/guides/inspect-api-response-safely",
+    title: "How to inspect an API response safely",
+    shortTitle: "Inspect API response",
+    description:
+      "A practical checklist for API responses: confirm the content type, spot an HTML login page, parse the body locally and read the structure before you trust it.",
+    summary:
+      "Before you debug a field, check whether the body is actually JSON. This guide covers the three failures that look like API bugs but are usually content-type, auth or truncation problems.",
+    lede:
+      "An API response can fail in three very different ways: it can be valid JSON with the wrong data, a valid JSON error object, or not JSON at all. Treating all three as parsing problems wastes time. A short inspection routine separates them before you touch application code.",
+    publishedAt: "2026-12-10",
+    readingMinutes: 6,
+    topic: "Errors",
+    relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
+    related: ["validate-json-before-api-call", "debug-broken-ai-json-response", "json-error-messages-explained"],
+  },
+  {
+    slug: "validate-json-before-api-call",
+    href: "/guides/validate-json-before-api-call",
+    title: "Validate JSON before an API call",
+    shortTitle: "Validate before API call",
+    description:
+      "Validate a JSON request body locally before sending it: syntax, required fields, types, big integers and the mistakes a text editor can silently introduce.",
+    summary:
+      "Most rejected API requests are not server bugs. They are trailing commas, copied smart quotes, rounded IDs or a number where the API expected a string. This is the pre-flight check that catches them.",
+    lede:
+      "A client-side syntax check cannot prove that a payload is semantically correct, but it can prove that the server will receive a well-formed JSON document. Catching that difference before a request leaves the browser turns a confusing 400 into a one-line fix.",
+    publishedAt: "2026-12-10",
+    readingMinutes: 5,
+    topic: "Syntax",
+    relatedTool: { href: "/json-validator", name: "JSON Validator" },
+    related: ["inspect-api-response-safely", "debug-broken-ai-json-response", "json-schema-from-a-sample"],
+  },
+  {
+    slug: "debug-broken-ai-json-response",
+    href: "/guides/debug-broken-ai-json-response",
+    title: "Debug broken JSON from an AI model",
+    shortTitle: "Debug AI JSON",
+    description:
+      "Diagnose model output that is almost JSON: markdown fences, prose before the object, Python literals, comments and responses cut off before the final brace.",
+    summary:
+      "When a model returns almost-valid JSON, the safest fix is mechanical. Identify the packaging fault, apply only the rewrite it needs, then require a strict parse before using the result.",
+    lede:
+      "Model output is not a database record. It is text written for a reader, so it often arrives with a fence, a sentence of commentary or a closing brace that never appeared. The fix is not to trust a looser parser; it is to remove presentation and verify the document strictly.",
+    publishedAt: "2026-12-10",
+    readingMinutes: 7,
+    topic: "Errors",
+    relatedTool: { href: "/json-repair", name: "JSON Repair" },
+    related: ["inspect-api-response-safely", "validate-json-before-api-call", "repair-llm-json-output"],
+  },
 ];
 
 export function getGuide(slug: string): GuideDefinition | undefined {

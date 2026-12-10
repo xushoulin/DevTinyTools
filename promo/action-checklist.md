@@ -285,3 +285,21 @@ Google Trends 显示：
 - 建议新增 `/api-response-inspector` 落地页，把 Viewer、Validator、Repair、Formatter 串成一条工作流。
 - 建议新增 3 篇场景指南：inspect API response、validate JSON before API call、debug broken AI JSON response。
 - 暂不实施平均值 0 的 `json log viewer` 等方向。
+
+---
+
+## 2026-12-10 API Response Inspector 实施
+
+按 Trending/Explore 得出的新方向，落地“Local structured data toolkit for AI and API responses”：
+
+- 新增 `/api-response-inspector`：粘贴 API / AI 响应，检测 HTML 误返回，严格解析 JSON，显示错误、结构摘要、树状视图和后续工具入口。
+- 页面内置 API 成功示例与损坏 AI 示例；全部处理在浏览器完成，无上传。
+- 新增 GA4 事件 `api_inspect_success`。
+- 抽取 `JsonTree` 组件，JSON Viewer 与 Inspector 共用，减少重复渲染逻辑。
+- 首页、导航、页脚加入 Inspector 入口；sitemap、content dates、llms.txt、README 同步。
+- 新增三篇场景指南并注册到指南系统：
+  - `/guides/inspect-api-response-safely`
+  - `/guides/validate-json-before-api-call`
+  - `/guides/debug-broken-ai-json-response`
+- `npm run check` 全绿：438 个测试通过，build 输出包含 `/api-response-inspector` 与三篇新指南。
+- `llms.txt` 指南摘要裁到 55 字符，保持文件在既定 8000 字符上限内。
