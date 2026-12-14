@@ -141,6 +141,24 @@ export default function WhatIsAJsonFilePage() {
         </p>
       </ContentSection>
 
+      <ContentSection id="next-step" title="Choose the next tool">
+        <p>
+          Use the{" "}
+          <Link href="/json-viewer" className="text-blue-700 underline underline-offset-2">
+            JSON Viewer
+          </Link>{" "}
+          to explore an existing document, the{" "}
+          <Link href="/json-validator" className="text-blue-700 underline underline-offset-2">
+            JSON Validator
+          </Link>{" "}
+          to run a strict syntax check, or the{" "}
+          <Link href="/json-formatter" className="text-blue-700 underline underline-offset-2">
+            JSON Formatter & Beautifier
+          </Link>{" "}
+          to make a payload readable. All three run locally in the browser.
+        </p>
+      </ContentSection>
+
       <FaqSection items={FAQ} path={guide.href} />
     </GuideShell>
   );

@@ -326,3 +326,17 @@ Google Trends 显示：
 - IndexNow：52 个 URL 提交成功，HTTP 200。
 - 新指南 `/guides/what-is-a-json-file` 线上渲染正常，H1、目录、正文、FAQ、工具入口均可见。
 - GSC URL Inspection 已请求 `/guides/what-is-a-json-file` 编入索引，弹窗显示“已请求编入索引”；当前 GSC 显示 32 个页面已编入索引。
+
+---
+
+## 2026-12-14 外链与内链补强
+
+- dev.to 第五篇已发布：
+  - https://dev.to/xushoulin/json-file-json-lint-json-beautifier-what-do-these-terms-actually-mean-1682
+  - 标签：json、webdev、javascript、tooling。
+  - 正文外链已核对：`/guides/what-is-a-json-file`、`/json-validator`、`/json-formatter`、`/json-viewer`。
+- 内链补强：
+  - `/json-formatter` 新增“Keep learning”，链到 `what is a JSON file` 指南与 `/json-validator`。
+  - `/json-validator` 新增“New to JSON?”，链到 `what is a JSON file` 指南与 `/json-viewer`。
+  - `/guides/what-is-a-json-file` 新增“Choose the next tool”，链到 Viewer、Validator、Formatter。
+- 目的：把 GSC 仍在展示的报错长尾词逐步引向主工具页和新指南，提高核心页面被抓取和理解的机会。

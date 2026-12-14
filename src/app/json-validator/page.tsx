@@ -301,6 +301,20 @@ export default function JsonValidatorPage() {
             </p>
           </ContentSection>
 
+          <ContentSection id="learn-more" title="New to JSON?">
+            <p>
+              Read{" "}
+              <Link href="/guides/what-is-a-json-file" className="text-blue-700 underline underline-offset-2">
+                What is a JSON file?
+              </Link>{" "}
+              for a plain-language introduction to the format, or open the{" "}
+              <Link href="/json-viewer" className="text-blue-700 underline underline-offset-2">
+                JSON Viewer
+              </Link>{" "}
+              to explore the structure of a document you already have.
+            </p>
+          </ContentSection>
+
           <FaqSection items={FAQ} path={PATH} />
 
           <RelatedTools current={PATH} />

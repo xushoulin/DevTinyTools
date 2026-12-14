@@ -334,6 +334,22 @@ export default function JsonFormatterPage() {
             </p>
           </ContentSection>
 
+          <ContentSection id="learn-more" title="Keep learning">
+            <p>
+              If you are still deciding which tool you need, start with{" "}
+              <Link href="/guides/what-is-a-json-file" className="text-blue-700 underline underline-offset-2">
+                What is a JSON file?
+              </Link>
+              . It explains the five value types, why a `.json` extension is not a contract, and
+              why JSONL is a different format. For a strict syntax check without rewriting the
+              document, use the{" "}
+              <Link href="/json-validator" className="text-blue-700 underline underline-offset-2">
+                JSON Validator
+              </Link>
+              .
+            </p>
+          </ContentSection>
+
           <FaqSection items={FAQ} path={PATH} />
 
           <RelatedTools current={PATH} />
