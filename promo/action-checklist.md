@@ -315,3 +315,14 @@ Google Trends 显示：
 - `/json-viewer`：新增 4 个 FAQ，覆盖 `what is a JSON file`、JSON 与 JavaScript object、JSONL/NDJSON、beautifier 区别。
 - 新增 `/guides/what-is-a-json-file`，承接 `what is a json file` +750% 的上升查询。
 - sitemap、llms.txt、README、首页 featured guides、content dates 同步。
+
+---
+
+## 2026-12-14 上线验证
+
+- GitHub 推送完成：远端 `1dbc099b93057dca5b60d3a75c6d1bc624a2948d`，本地等价提交 `97f72a6e428f9489d996e1a8a282e11d428bb167`，远端 tree 与本地一致。
+- Vercel 部署成功。
+- 线上审计：52 个 URL，all clean。
+- IndexNow：52 个 URL 提交成功，HTTP 200。
+- 新指南 `/guides/what-is-a-json-file` 线上渲染正常，H1、目录、正文、FAQ、工具入口均可见。
+- GSC URL Inspection 已请求 `/guides/what-is-a-json-file` 编入索引，弹窗显示“已请求编入索引”；当前 GSC 显示 32 个页面已编入索引。
