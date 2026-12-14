@@ -129,6 +129,9 @@ describe("GUIDES registry", () => {
       "validate-json-before-api-call",
       "debug-broken-ai-json-response",
       "what-is-a-json-file",
+      "no-json-object-could-be-decoded",
+      "requests-exceptions-jsondecodeerror",
+      "json-parse-error",
     ];
 
     expect(GUIDES.map((guide) => guide.slug)).toEqual(expected);

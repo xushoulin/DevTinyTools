@@ -340,3 +340,27 @@ Google Trends 显示：
   - `/json-validator` 新增“New to JSON?”，链到 `what is a JSON file` 指南与 `/json-viewer`。
   - `/guides/what-is-a-json-file` 新增“Choose the next tool”，链到 Viewer、Validator、Formatter。
 - 目的：把 GSC 仍在展示的报错长尾词逐步引向主工具页和新指南，提高核心页面被抓取和理解的机会。
+
+---
+
+## 2026-12-14 错误长尾词流量入口
+
+背景：GSC 3 个月只有 2 次点击、182 次展示、CTR 1.1%、平均排名 39.6；28 天 0 点击、19 次展示。查询词仍集中在 JSON 报错长尾，而不是目标主词。
+
+本轮实施：
+
+- 新增错误中心 `/json-errors`：
+  - 按错误消息分类聚合指南；
+  - 顶部 CTA 指向 API Response Inspector、JSON Repair、JSON Validator、JSON Viewer；
+  - 加入诊断流程和 FAQ。
+- 新增 3 篇精确错误指南：
+  - `/guides/no-json-object-could-be-decoded`
+  - `/guides/requests-exceptions-jsondecodeerror`
+  - `/guides/json-parse-error`
+- 每篇指南都有：
+  - 精确错误消息对应的原因；
+  - 可复制的诊断代码或示例；
+  - 明确的工具分流；
+  - FAQ。
+- 首页、导航、页脚、README、sitemap、llms.txt、content dates 和指南 registry 同步。
+- 目标：先让已有报错展示词有更匹配的落地页，再把用户导向 Viewer / Repair / Validator，而不是继续改 CTR 文案。

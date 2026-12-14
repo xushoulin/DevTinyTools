@@ -14,6 +14,7 @@ const SITE_LINKS: FooterLink[] = [
   { href: "/json-viewer-pro", label: "JSON Viewer Pro" },
   { href: "/json-viewer", label: "JSON Viewer" },
   { href: "/fix-broken-json", label: "Fix broken JSON" },
+  { href: "/json-errors", label: "JSON error hub" },
   { href: "/guides", label: "Guides" },
   { href: "/methodology", label: "How we measure" },
   { href: "/about", label: "About" },

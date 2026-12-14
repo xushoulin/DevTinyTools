@@ -40,7 +40,9 @@ const FORMATTER_FEATURES = [
 
 const FEATURED_GUIDE_SLUGS = new Set([
   "json-error-messages-explained",
-  "what-is-a-json-file",
+  "json-parse-error",
+  "no-json-object-could-be-decoded",
+  "requests-exceptions-jsondecodeerror",
   "inspect-api-response-safely",
   "validate-json-before-api-call",
   "debug-broken-ai-json-response",
@@ -83,6 +85,9 @@ export default function HomePage() {
                 </Link>
                 <Link href="/api-response-inspector" className={buttonClass("secondary")}>
                   Inspect API Response
+                </Link>
+                <Link href="/json-errors" className={buttonClass("secondary")}>
+                  Diagnose Error
                 </Link>
               </div>
 

@@ -23,6 +23,7 @@ describe("sitemap content dates", () => {
       [
         "/",
         "/fix-broken-json",
+        "/json-errors",
         "/json-viewer-pro",
         "/api-response-inspector",
         "/tools",

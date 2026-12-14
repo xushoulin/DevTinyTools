@@ -13,6 +13,7 @@ Current tools:
 | `/fix-broken-json` | Diagnose and repair broken API/AI JSON |
 | `/json-viewer` | JSON Viewer (free) |
 | `/json-viewer-pro` | Pro license and larger-document limits |
+| `/json-errors` | JSON parse error hub |
 | `/api-response-inspector` | Inspect an API or AI JSON response locally |
 | `/tools` | All 15 JSON tools grouped by task |
 | `/json-repair` | JSON Repair |
@@ -53,6 +54,9 @@ Current tools:
 | `/guides/convert-csv-to-json` | CSV to JSON delimiters, types and quotes |
 | `/guides/inspect-api-response-safely` | Inspect an API response safely |
 | `/guides/what-is-a-json-file` | Plain-language JSON file introduction |
+| `/guides/no-json-object-could-be-decoded` | Fix “No JSON object could be decoded” |
+| `/guides/requests-exceptions-jsondecodeerror` | Fix Requests JSONDecodeError |
+| `/guides/json-parse-error` | Triage a JSON parse error by message |
 | `/guides/validate-json-before-api-call` | Pre-flight check for JSON request bodies |
 | `/guides/debug-broken-ai-json-response` | Repair model output mechanically |
 | `/methodology` | How we measure |

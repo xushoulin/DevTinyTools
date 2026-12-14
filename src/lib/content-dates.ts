@@ -13,6 +13,7 @@
 export const CORE_PAGE_DATES = {
   "/": "2026-12-14",
   "/fix-broken-json": "2026-12-09",
+  "/json-errors": "2026-12-14",
   "/json-viewer-pro": "2026-12-09",
   "/api-response-inspector": "2026-12-10",
   "/tools": "2026-12-02",

@@ -553,6 +553,57 @@ export const GUIDES: GuideDefinition[] = [
     relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
     related: ["inspect-api-response-safely", "json-error-messages-explained", "json-schema-from-a-sample"],
   },
+  {
+    slug: "no-json-object-could-be-decoded",
+    href: "/guides/no-json-object-could-be-decoded",
+    title: "No JSON Object Could Be Decoded",
+    shortTitle: "Could not decode",
+    description:
+      "Fix “No JSON object could be decoded”: empty bodies, HTML responses, copied assignments and Python version wording, with a local triage workflow.",
+    summary:
+      "An older Python-family parse error usually means the first byte was not JSON. This guide separates empty bodies, HTML pages, copied assignments and encoding problems.",
+    lede:
+      "The message sounds like a broken object, but it usually means parsing never reached an object at all. Reading the first bytes and the response status separates the four causes faster than editing braces at random.",
+    publishedAt: "2026-12-14",
+    readingMinutes: 6,
+    topic: "Errors",
+    relatedTool: { href: "/json-validator", name: "JSON Validator" },
+    related: ["json-parse-error", "json-decode-error", "json-error-messages-explained"],
+  },
+  {
+    slug: "requests-exceptions-jsondecodeerror",
+    href: "/guides/requests-exceptions-jsondecodeerror",
+    title: "requests JSONDecodeError: Causes and Fix",
+    shortTitle: "Requests JSON error",
+    description:
+      "Diagnose requests.exceptions.JSONDecodeError by checking status, redirects, Content-Type, the first body bytes and whether response.json() was called twice.",
+    summary:
+      "Requests raises this when response.json() receives a body that is not JSON. The exception points to the response layer, so inspect the body before touching the parser.",
+    lede:
+      "A 200 status code does not guarantee a JSON body. Login redirects, proxies, SPA fallbacks and consumed response bodies all produce the same exception, and each needs a different fix.",
+    publishedAt: "2026-12-14",
+    readingMinutes: 6,
+    topic: "Errors",
+    relatedTool: { href: "/json-validator", name: "JSON Validator" },
+    related: ["json-parse-error", "json-decode-error", "inspect-api-response-safely"],
+  },
+  {
+    slug: "json-parse-error",
+    href: "/guides/json-parse-error",
+    title: "JSON Parse Error: Common Causes and Fixes",
+    shortTitle: "JSON parse error",
+    description:
+      "Triage a JSON parse error by message: position 0, unexpected end, missing property name or expecting value. Includes a local fix workflow.",
+    summary:
+      "A parse error says where a parser stopped, not what the data meant. Match the message to the cause, inspect the first bytes, then repair only mechanical syntax faults.",
+    lede:
+      "Most people fix the wrong thing because the message is treated as a complete diagnosis. The text before the error and the exact wording tell you whether the body is HTML, truncated or merely missing a comma.",
+    publishedAt: "2026-12-14",
+    readingMinutes: 7,
+    topic: "Errors",
+    relatedTool: { href: "/json-repair", name: "JSON Repair" },
+    related: ["no-json-object-could-be-decoded", "requests-exceptions-jsondecodeerror", "json-error-messages-explained"],
+  },
 ];
 
 export function getGuide(slug: string): GuideDefinition | undefined {
