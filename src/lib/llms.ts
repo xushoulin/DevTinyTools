@@ -75,7 +75,7 @@ export function buildLlmsTxt(): string {
     // one-line teaser so the file stays compact as the guide set grows: every
     // guide's URL is still present, which is what a reader needs to follow it.
     lines.push(
-      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 55)}`,
+      `- [${guide.title}](${absoluteUrl(guide.href)}): ${clip(guide.description, 50)}`,
     );
   }
   lines.push("");

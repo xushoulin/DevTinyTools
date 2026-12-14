@@ -15,13 +15,18 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-validator";
 
 export const metadata = pageMetadata({
-  title: "JSON Validator Online - Free JSON Checker",
+  title: "JSON Validator & JSON Lint - Free Checker",
   description:
-    "Validate JSON online for free. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
+    "Validate JSON online with a strict JSON lint check. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
   path: PATH,
 });
 
 const FAQ = [
+  {
+    question: "What is JSON lint?",
+    answer:
+      "JSON lint is another name for a strict syntax check. On this page it means parsing your text as RFC 8259 JSON and reporting the first place the parser stops. It does not check schemas, required fields or business rules.",
+  },
   {
     question: "What does “valid JSON” mean on this page?",
     answer:
@@ -73,8 +78,8 @@ export default function JsonValidatorPage() {
             { label: "Tools", href: "/tools" },
             { label: "JSON Validator" },
           ]}
-          title="JSON Validator"
-          description="Check whether a document is syntactically valid JSON. You get the parser's message, the location it stopped at, and a summary of the structure it found — without changing a single character of your input."
+          title="JSON Validator & JSON Lint"
+          description="Check whether a document is syntactically valid JSON, see the exact point where the parser stopped, and use it as a lightweight JSON lint before sending a payload."
         />
 
         <div className="mt-6">

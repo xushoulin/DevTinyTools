@@ -303,3 +303,15 @@ Google Trends 显示：
   - `/guides/debug-broken-ai-json-response`
 - `npm run check` 全绿：438 个测试通过，build 输出包含 `/api-response-inspector` 与三篇新指南。
 - `llms.txt` 指南摘要裁到 55 字符，保持文件在既定 8000 字符上限内。
+
+---
+
+## 2026-12-14 根据 Google Trends 再次优化
+
+- 12 个月平均：`json formatter` 70、`json viewer` 34、`json validator` 19；`json beautifier online` 与 `online json viewer and formatter` 精确词平均 0。
+- 不新建零数据页面；改为强化已有三个主词页面。
+- `/json-formatter`：标题、H1、description、registry、FAQ 覆盖 `beautifier`、`JSON lint`、`free/best formatter` 语义。
+- `/json-validator`：标题、H1、description、registry、FAQ 覆盖 `JSON lint` / `jsonlint`。
+- `/json-viewer`：新增 4 个 FAQ，覆盖 `what is a JSON file`、JSON 与 JavaScript object、JSONL/NDJSON、beautifier 区别。
+- 新增 `/guides/what-is-a-json-file`，承接 `what is a json file` +750% 的上升查询。
+- sitemap、llms.txt、README、首页 featured guides、content dates 同步。

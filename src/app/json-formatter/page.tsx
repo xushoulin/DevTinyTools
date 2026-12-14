@@ -15,17 +15,22 @@ import { SITE_NAME, absoluteUrl } from "@/lib/site";
 const PATH = "/json-formatter";
 
 export const metadata = pageMetadata({
-  title: "JSON Formatter & Validator Online Free",
+  title: "JSON Formatter & Beautifier Online Free",
   description:
-    "Format JSON online for free. Pretty-print with 2 or 4 spaces, validate syntax, and copy or download the result. Processing runs entirely in your browser.",
+    "Format or beautify JSON online for free. Pretty-print with 2 or 4 spaces, run a JSON lint check, and copy or download the result. Runs entirely in your browser.",
   path: PATH,
 });
 
 const FAQ = [
   {
+    question: "What is the difference between JSON formatting, beautifying and linting?",
+    answer:
+      "Formatting and beautifying mean the same thing here: the parser reads the document and re-prints it with consistent indentation. Linting means checking the syntax and reporting the first place a strict parser stops. This page does all three locally; a beautifier that never parses the input cannot make that promise.",
+  },
+  {
     question: "Is my JSON uploaded to a server?",
     answer:
-      "No. Formatting, minifying and validating all run inside this page using the browser's built-in JSON parser. The text you paste is never sent over the network, stored in a database, or written to the URL.",
+      "No. Formatting, minifying, beautifying and linting all run inside this page using the browser's built-in JSON parser. The text you paste is never sent over the network, stored in a database, or written to the URL.",
   },
   {
     question: "Does formatting change my data?",
@@ -102,8 +107,8 @@ export default function JsonFormatterPage() {
             { label: "Tools", href: "/tools" },
             { label: "JSON Formatter" },
           ]}
-          title="JSON Formatter & Validator"
-          description="Paste JSON to pretty-print it with 2 or 4 space indentation, minify it, or check whether it parses. Everything runs locally in this tab — nothing is uploaded."
+          title="JSON Formatter & Beautifier"
+          description="Paste JSON to pretty-print it with 2 or 4 space indentation, beautify a minified response, run a JSON lint check, or minify it. Everything runs locally in this tab — nothing is uploaded."
         />
 
         <div className="mt-6">

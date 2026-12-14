@@ -138,3 +138,35 @@ Explore 12 个月对比：
    - How to debug a broken JSON response from an AI model
 4. 不做 `json log viewer` 这类平均值 0 的页面。
 5. 不追 `frank miller`、`playstation`、`qwen 4` 等新闻热点；它们只能作为观察，不能成为产品主线。
+
+## 2026-12-14 Trends 复查与页面优化
+
+来源：Google Trends Explore，美国，过去 12 个月。
+
+主词平均值：
+
+| 查询 | 平均热度 |
+| --- | ---: |
+| json formatter | 70 |
+| json viewer | 34 |
+| json validator | 19 |
+| json beautifier online | 0 |
+| online json viewer and formatter | 0 |
+
+结论：`beautifier online` 和 `online json viewer and formatter` 作为精确短语没有足够数据，不单独建页；继续把流量集中在 Formatter / Viewer / Validator 三个已有稳定主词上。
+
+相关查询中的上升词：
+
+- Formatter：`html viewer` +300%，`diff checker` +120%，`best json formatter` +110%，`base64 decode` +100%，`free json formatter` +100%。
+- Viewer：`what is a json file` +750%，`json viwer` +180%，`jsonl viewer` +180%，`best json viewer` +140%，`markdown viewer` +140%。
+- Validator：`xml validator online` +400%，`json lint` +200%，`json beautifier` +190%，`json validator tool` +170%，`jsonlint` +170%。
+
+本轮实施：
+
+1. `/json-formatter` 标题和 H1 加入 Beautifier；metadata、registry 描述和 FAQ 覆盖 `json beautifier`、`JSON lint`，承接上升词而不新建薄页面。
+2. `/json-validator` 标题和 H1 加入 JSON Lint；metadata、registry 描述和 FAQ 覆盖 `json lint` / `jsonlint`。
+3. `/json-viewer` 增加 FAQ：what is a JSON file、JSON 与 JavaScript object 的区别、JSONL/NDJSON、beautifier 区别。
+4. 新增指南 `/guides/what-is-a-json-file`，专门承接 `what is a json file` +750%，并链接 Viewer。
+5. 不新建 `json beautifier online`、`online json viewer and formatter`、`jsonl viewer` 页面：前两者精确词平均 0；JSONL 只做 FAQ 说明，等待更强数据。
+
+判断保持不变：Trending Now 是新闻脉冲，Explore 的稳定词和相关上升词才用于页面规划。

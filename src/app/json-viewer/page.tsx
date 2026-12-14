@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
+import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
@@ -10,11 +11,34 @@ import { absoluteUrl } from "@/lib/site";
 const PATH = "/json-viewer";
 
 export const metadata = pageMetadata({
-  title: "JSON Viewer - View JSON Online Free",
+  title: "JSON Viewer - View JSON Tree Online Free",
   description:
-    "View JSON online as an expandable tree. Parse, inspect nested objects and arrays, and check syntax in your browser. Nothing is uploaded.",
+    "View JSON online as an expandable tree. Parse nested objects and arrays, check what a JSON file is, and see syntax errors in your browser. Nothing is uploaded.",
   path: PATH,
 });
+
+const FAQ = [
+  {
+    question: "What is a JSON file?",
+    answer:
+      "A JSON file is a plain-text document that stores data as objects, arrays and values such as strings, numbers, booleans and null. It uses .json as the usual extension, but the format is defined by the text, not the file name. APIs, configuration files and AI tools all use it because most programming languages can read it.",
+  },
+  {
+    question: "Is a JSON file the same as a JavaScript object?",
+    answer:
+      "No. JSON is a data format with a strict grammar: keys and strings use double quotes, comments and trailing commas are not allowed, and values are limited to strings, numbers, booleans, null, arrays and objects. JavaScript objects are a programming-language feature and allow much more.",
+  },
+  {
+    question: "Does this JSON viewer support JSONL or NDJSON?",
+    answer:
+      "No. JSONL and NDJSON contain several independent JSON documents, one per line. A single JSON document must contain exactly one top-level value. Validate those files one line at a time, or wrap the lines in an array first.",
+  },
+  {
+    question: "Is this JSON viewer a beautifier?",
+    answer:
+      "It parses and shows structure, but the JSON Formatter page is the right tool for beautifying. Use this viewer to understand what is in a document, then format it for a ticket, log or editor.",
+  },
+];
 
 export default function JsonViewerPage() {
   return (
@@ -55,6 +79,10 @@ export default function JsonViewerPage() {
         </div>
 
         <AdSlot slot="toolBelow" />
+
+        <div className="mt-12">
+          <FaqSection items={FAQ} path={PATH} />
+        </div>
 
         <div className="mt-12">
           <RelatedTools current={PATH} />

@@ -128,6 +128,7 @@ describe("GUIDES registry", () => {
       "inspect-api-response-safely",
       "validate-json-before-api-call",
       "debug-broken-ai-json-response",
+      "what-is-a-json-file",
     ];
 
     expect(GUIDES.map((guide) => guide.slug)).toEqual(expected);

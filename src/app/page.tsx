@@ -40,6 +40,7 @@ const FORMATTER_FEATURES = [
 
 const FEATURED_GUIDE_SLUGS = new Set([
   "json-error-messages-explained",
+  "what-is-a-json-file",
   "inspect-api-response-safely",
   "validate-json-before-api-call",
   "debug-broken-ai-json-response",

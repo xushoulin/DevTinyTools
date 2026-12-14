@@ -39,21 +39,21 @@ export const TOOLS: ToolDefinition[] = [
   {
     href: "/json-formatter",
     name: "JSON Formatter",
-    heading: "JSON Formatter & Validator",
+    heading: "JSON Formatter & Beautifier",
     summary:
-      "Pretty-print JSON with 2 or 4 space indentation, check the syntax and copy or download the result.",
+      "Pretty-print JSON with 2 or 4 space indentation, check syntax and use it as a JSON beautifier or lint before copying or downloading the result.",
     description:
-      "Format JSON online for free. Pretty-print with 2 or 4 spaces, validate syntax, and copy or download the result. Processing runs entirely in your browser.",
+      "Format or beautify JSON online for free. Pretty-print with 2 or 4 spaces, run a JSON lint check, and copy or download the result. Runs in your browser.",
     category: "JSON",
   },
   {
     href: "/json-validator",
     name: "JSON Validator",
-    heading: "JSON Validator",
+    heading: "JSON Validator & JSON Lint",
     summary:
-      "Check whether a JSON document is valid and see exactly where the parser stopped.",
+      "Check whether a JSON document is valid, see exactly where the parser stopped, and use it as a lightweight JSON lint before sending a payload.",
     description:
-      "Validate JSON online for free. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
+      "Validate JSON online for free with a strict JSON lint check. See the exact line, column and plain-English error, plus a structure summary. Nothing is uploaded.",
     category: "JSON",
   },
   {

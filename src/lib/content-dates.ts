@@ -11,7 +11,7 @@
  * the page itself changes — not when the code around it does.
  */
 export const CORE_PAGE_DATES = {
-  "/": "2026-12-10",
+  "/": "2026-12-14",
   "/fix-broken-json": "2026-12-09",
   "/json-viewer-pro": "2026-12-09",
   "/api-response-inspector": "2026-12-10",
@@ -26,10 +26,10 @@ export const CORE_PAGE_DATES = {
 } as const;
 
 export const TOOL_PAGE_DATES: Record<string, string> = {
-  "/json-viewer": "2026-12-09",
+  "/json-viewer": "2026-12-14",
   "/json-repair": "2026-12-02",
-  "/json-formatter": "2026-12-02",
-  "/json-validator": "2026-12-02",
+  "/json-formatter": "2026-12-14",
+  "/json-validator": "2026-12-14",
   "/json-minifier": "2026-12-02",
   "/json-diff": "2026-12-02",
   "/json-escape": "2026-12-02",

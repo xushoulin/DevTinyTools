@@ -50,6 +50,7 @@ export const GUIDE_TOPICS = [
   "Syntax",
   "Converting",
   "Typing",
+  "Basics",
 ] as const;
 
 export type GuideTopic = (typeof GUIDE_TOPICS)[number];
@@ -499,7 +500,7 @@ export const GUIDES: GuideDefinition[] = [
     readingMinutes: 6,
     topic: "Errors",
     relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
-    related: ["validate-json-before-api-call", "debug-broken-ai-json-response", "json-error-messages-explained"],
+    related: ["validate-json-before-api-call", "debug-broken-ai-json-response", "what-is-a-json-file"],
   },
   {
     slug: "validate-json-before-api-call",
@@ -534,6 +535,23 @@ export const GUIDES: GuideDefinition[] = [
     topic: "Errors",
     relatedTool: { href: "/json-repair", name: "JSON Repair" },
     related: ["inspect-api-response-safely", "validate-json-before-api-call", "repair-llm-json-output"],
+  },
+  {
+    slug: "what-is-a-json-file",
+    href: "/guides/what-is-a-json-file",
+    title: "What is a JSON file?",
+    shortTitle: "What is JSON",
+    description:
+      "Learn what a JSON file is, which value types it can contain, why .json alone is not proof of validity and how JSON differs from JavaScript objects and JSONL.",
+    summary:
+      "A plain-language introduction to JSON files: one top-level value, five value types, strict double quotes and why JSONL is a different format.",
+    lede:
+      "A JSON file looks simple until a parser rejects it. Knowing the format's small grammar — one value, five value types and no comments — makes most errors obvious before you open a debugging tool.",
+    publishedAt: "2026-12-14",
+    readingMinutes: 5,
+    topic: "Basics",
+    relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
+    related: ["inspect-api-response-safely", "json-error-messages-explained", "json-schema-from-a-sample"],
   },
 ];
 

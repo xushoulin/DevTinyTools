@@ -52,6 +52,7 @@ Current tools:
 | `/guides/convert-json-to-yaml` | JSON to YAML 1.2 typing traps |
 | `/guides/convert-csv-to-json` | CSV to JSON delimiters, types and quotes |
 | `/guides/inspect-api-response-safely` | Inspect an API response safely |
+| `/guides/what-is-a-json-file` | Plain-language JSON file introduction |
 | `/guides/validate-json-before-api-call` | Pre-flight check for JSON request bodies |
 | `/guides/debug-broken-ai-json-response` | Repair model output mechanically |
 | `/methodology` | How we measure |
