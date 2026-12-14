@@ -13,7 +13,7 @@ const PATH = "/json-errors";
 export const metadata = pageMetadata({
   title: "JSON Errors Hub - Diagnose Parse Errors",
   description:
-    "Diagnose common JSON errors by the exact message: parse error, no JSON object could be decoded, requests JSONDecodeError and unexpected end of input. Fix each locally.",
+    "Diagnose JSON errors by exact message: parse error, no JSON object could be decoded, requests JSONDecodeError and unexpected end of input. Fix each locally.",
   path: PATH,
 });
 
