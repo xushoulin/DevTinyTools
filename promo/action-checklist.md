@@ -424,3 +424,23 @@ Google Trends 显示：
 - `analytics.test.ts` 增加 checkout 事件回归测试。
 - `npm run check` 通过：439 个 Vitest 测试、5 个 Hermes 测试、build 成功。
 - 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。
+
+---
+
+## 2026-12-15 转化事件上线验证
+
+- 已提交、推送并部署：
+  - 转化事件追踪；
+  - Hermes Audit MVP；
+  - 第六篇 dev.to 文章草稿与记录。
+- Vercel 部署成功，远端 tree 与本地一致。
+- 线上审计：57 个 URL，all clean。
+  - 首次发现 `/hermes-audit` description 超长 6 字符，已修正后重新部署并复查通过。
+- IndexNow：57 个 URL 提交成功，HTTP 200。
+- GSC：
+  - `/hermes-audit` 已请求编入索引，成功加入优先抓取队列。
+- GA4 真实事件验证：
+  - 首页点击 `JSON Viewer Pro`：网络请求包含 `en=pro_cta_click`，参数为 `ep.location=home_hero`。
+  - Pro 页点击 `Buy Pro — $29 one-time`：网络请求包含 `en=checkout_click`，参数为 `ep.location=hero`。
+  - GA4 的 `page_view` 和出站 `click` 也正常触发。
+- 按全局 Git 规则，本轮所有提交/推送均基于用户“继续搞起来”的明确授权完成。
