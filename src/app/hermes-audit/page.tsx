@@ -12,7 +12,7 @@ const PATH = "/hermes-audit";
 export const metadata = pageMetadata({
   title: "Hermes Audit - Static Skill Safety Checker",
   description:
-    "A static linter for Hermes Agent skills and plugins: detect unpinned git refs, path traversal, dangerous shell commands and overbroad permissions before installation.",
+    "Static linter for Hermes Agent skills and plugins: detect unpinned refs, path traversal, dangerous shell commands and overbroad permissions before install.",
   path: PATH,
 });
 
