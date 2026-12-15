@@ -147,6 +147,12 @@ export function JsonFormatterTool() {
     }
 
     const copied = await copyText(output);
+    if (copied) {
+      trackEvent("copy_result", {
+        tool: "json_formatter",
+        output_chars: output.length,
+      });
+    }
     setStatus(
       copied
         ? {
@@ -175,6 +181,13 @@ export function JsonFormatterTool() {
 
     const filename = timestampedFilename(lastTransform === "minify" ? "minified-json" : "formatted-json");
     const result = downloadTextFile(output, filename);
+
+    if (result.ok) {
+      trackEvent("download_result", {
+        tool: "json_formatter",
+        output_chars: output.length,
+      });
+    }
 
     setStatus(
       result.ok

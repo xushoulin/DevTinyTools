@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock, ContentSection, InlineCode, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -157,6 +158,14 @@ export default function WhatIsAJsonFilePage() {
           </Link>{" "}
           to make a payload readable. All three run locally in the browser.
         </p>
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/json-viewer", label: "View JSON", primary: true },
+            { href: "/json-validator", label: "Validate JSON" },
+            { href: "/json-formatter", label: "Beautify JSON" },
+          ]}
+        />
       </ContentSection>
 
       <FaqSection items={FAQ} path={guide.href} />

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AdSlot } from "@/components/ad-slot";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { TrackedLink } from "@/components/tracked-link";
 import { buttonClass } from "@/components/ui/button";
 import { formatGuideDate, otherGuides, relatedGuides, type GuideDefinition } from "@/lib/guides";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -114,9 +115,14 @@ export function GuideShell({ guide, toc, children }: GuideShellProps) {
             {guide.relatedTool.name} runs entirely in this tab. Nothing you paste is
             uploaded, stored or logged.
           </p>
-          <Link href={guide.relatedTool.href} className={`${buttonClass("primary")} mt-4`}>
+          <TrackedLink
+            href={guide.relatedTool.href}
+            className={`${buttonClass("primary")} mt-4`}
+            eventName="guide_tool_click"
+            params={{ guide: guide.slug, tool: guide.relatedTool.href }}
+          >
             Open {guide.relatedTool.name}
-          </Link>
+          </TrackedLink>
         </aside>
 
         {related.length > 0 ? (

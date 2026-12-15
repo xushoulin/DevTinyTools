@@ -3,6 +3,7 @@ import { ContentSection, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { LicenseDialog } from "@/components/license-dialog";
+import { TrackedLink } from "@/components/tracked-link";
 import { buttonClass } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import { PRO_PRICE_LIFETIME, getProCheckoutUrl } from "@/lib/pro";
@@ -71,14 +72,15 @@ export default function JsonViewerProPage() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             {checkoutUrl ? (
-              <a
+              <TrackedLink
                 href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
                 className={buttonClass("primary")}
+                eventName="checkout_click"
+                params={{ location: "hero" }}
               >
                 Buy Pro — {PRO_PRICE_LIFETIME} one-time
-              </a>
+              </TrackedLink>
             ) : (
               <span className={buttonClass("secondary", "md", "opacity-60")}>
                 Checkout coming soon
@@ -163,14 +165,15 @@ export default function JsonViewerProPage() {
               <li>✓ License key by email</li>
             </ul>
             {checkoutUrl ? (
-              <a
+              <TrackedLink
                 href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
                 className={buttonClass("primary", "md", "mt-5 w-full")}
+                eventName="checkout_click"
+                params={{ location: "sidebar" }}
               >
                 Buy Pro
-              </a>
+              </TrackedLink>
             ) : null}
           </aside>
         </div>

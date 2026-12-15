@@ -14,6 +14,7 @@ Current tools:
 | `/json-viewer` | JSON Viewer (free) |
 | `/json-viewer-pro` | Pro license and larger-document limits |
 | `/json-errors` | JSON parse error hub |
+| `/hermes-audit` | Hermes Agent skill and plugin static checker |
 | `/api-response-inspector` | Inspect an API or AI JSON response locally |
 | `/tools` | All 15 JSON tools grouped by task |
 | `/json-repair` | JSON Repair |
@@ -88,7 +89,11 @@ npm run test       # Vitest (unit tests)
 npm run build      # production build
 npm run indexnow   # push sitemap URLs to IndexNow (Bing, Yandex, Seznam)
 npm run audit      # crawl the live sitemap and check every page head
-npm run check      # lint + typecheck + test + build
+npm run hermes:audit -- ./path/to/plugin
+                   # static safety check for Hermes skills and plugins
+npm run hermes:test
+                   # Node tests for the Hermes audit rules
+npm run check      # lint + typecheck + test + hermes:test + build
 ```
 
 ## Environment variables
@@ -152,6 +157,10 @@ src/
     analytics.ts           GA4 tag, Consent Mode defaults and id validation
     clipboard.ts           clipboard helper with fallback
     download.ts            blob download + safe filenames
+scripts/
+  audit.mjs             live sitemap and metadata audit
+  hermes-audit.mjs      Hermes skill/plugin static safety CLI
+  lib/hermes-audit.mjs  audit rules and finding formatters
 public/
   google5bbee8250864d585.html
                            Google Search Console HTML-file verification token.

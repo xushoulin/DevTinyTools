@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock, ContentSection, InlineCode, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -127,6 +128,14 @@ print(len(body))`}</CodeBlock>
           </Link>{" "}
           tool if the document is genuinely malformed.
         </p>
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/api-response-inspector", label: "Inspect response", primary: true },
+            { href: "/json-repair", label: "Repair JSON" },
+            { href: "/json-validator", label: "Validate JSON" },
+          ]}
+        />
       </ContentSection>
 
       <FaqSection items={FAQ} path={guide.href} />

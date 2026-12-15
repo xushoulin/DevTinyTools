@@ -14,7 +14,9 @@
     "test:watch": "vitest",
     "indexnow": "node scripts/indexnow.mjs",
     "audit": "node scripts/audit.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "hermes:audit": "node scripts/hermes-audit.mjs",
+    "hermes:test": "node --test scripts/lib/hermes-audit.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run hermes:test && npm run build"
   },
   "dependencies": {
     "next": "^16.4.6",

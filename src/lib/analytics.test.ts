@@ -198,4 +198,13 @@ describe("trackEvent", () => {
     trackEvent("format_success", { input_chars: 10 });
     expect(queue).toEqual([["event", "format_success", { input_chars: 10 }]]);
   });
+
+  it("tracks checkout clicks", () => {
+    const calls: unknown[][] = [];
+    (globalThis as { gtag?: (...args: unknown[]) => void }).gtag = (...args) => {
+      calls.push(args);
+    };
+    trackEvent("checkout_click", { location: "hero" });
+    expect(calls).toEqual([["event", "checkout_click", { location: "hero" }]]);
+  });
 });

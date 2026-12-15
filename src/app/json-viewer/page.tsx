@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolPageHeader } from "@/components/tool-page-header";
+import { TrackedLink } from "@/components/tracked-link";
 import { JsonViewerTool } from "@/components/tools/json-viewer-tool";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
@@ -69,12 +69,14 @@ export default function JsonViewerPage() {
                 diff and code generators with one lifetime license.
               </p>
             </div>
-            <Link
+            <TrackedLink
               href="/json-viewer-pro"
               className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50"
+              eventName="pro_cta_click"
+              params={{ location: "viewer_banner" }}
             >
               See Pro
-            </Link>
+            </TrackedLink>
           </div>
         </div>
 

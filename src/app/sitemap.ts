@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: absoluteUrl("/hermes-audit"),
+      lastModified: new Date(CORE_PAGE_DATES["/hermes-audit"]),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: absoluteUrl("/json-viewer-pro"),
       lastModified: new Date(CORE_PAGE_DATES["/json-viewer-pro"]),
       changeFrequency: "monthly",

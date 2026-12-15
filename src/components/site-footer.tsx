@@ -12,6 +12,7 @@ type FooterLink = { href: string; label: string; external?: boolean };
 const SITE_LINKS: FooterLink[] = [
   { href: "/api-response-inspector", label: "API Response Inspector" },
   { href: "/json-viewer-pro", label: "JSON Viewer Pro" },
+  { href: "/hermes-audit", label: "Hermes Audit" },
   { href: "/json-viewer", label: "JSON Viewer" },
   { href: "/fix-broken-json", label: "Fix broken JSON" },
   { href: "/json-errors", label: "JSON error hub" },

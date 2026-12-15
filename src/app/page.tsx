@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { ToolCard } from "@/components/tool-card";
+import { TrackedLink } from "@/components/tracked-link";
 import { buttonClass } from "@/components/ui/button";
 import { GUIDES } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
@@ -80,9 +81,14 @@ export default function HomePage() {
                 <Link href="/json-formatter" className={buttonClass("secondary")}>
                   Format JSON
                 </Link>
-                <Link href="/json-viewer-pro" className={buttonClass("secondary")}>
+                <TrackedLink
+                  href="/json-viewer-pro"
+                  className={buttonClass("secondary")}
+                  eventName="pro_cta_click"
+                  params={{ location: "home_hero" }}
+                >
                   JSON Viewer Pro
-                </Link>
+                </TrackedLink>
                 <Link href="/api-response-inspector" className={buttonClass("secondary")}>
                   Inspect API Response
                 </Link>

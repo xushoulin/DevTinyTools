@@ -364,3 +364,63 @@ Google Trends 显示：
   - FAQ。
 - 首页、导航、页脚、README、sitemap、llms.txt、content dates 和指南 registry 同步。
 - 目标：先让已有报错展示词有更匹配的落地页，再把用户导向 Viewer / Repair / Validator，而不是继续改 CTR 文案。
+
+---
+
+## 2026-12-14 Hermes 方向立项：Hermes Audit MVP
+
+按爆点分析报告，先做与 Node.js / TypeScript 背景匹配、且不需要安装 Hermes 本体的低风险组件：`hermes-audit`。
+
+- 新增 `scripts/lib/hermes-audit.mjs`：
+  - 检测 unpinned git ref；
+  - 检测路径穿越；
+  - 检测危险 shell 命令；
+  - 检测过宽权限；
+  - 输出 file/line/severity/rule/excerpt。
+- 新增 `scripts/hermes-audit.mjs` CLI：
+  - 支持目录扫描；
+  - 支持 `--json`；
+  - 支持 `--fail-on=low|medium|high|critical`；
+  - 达到阈值时 exit 1，可用于 CI。
+- 新增 `scripts/lib/hermes-audit.test.mjs`，覆盖 5 组规则。
+- `package.json` 增加 `hermes:audit` 和 `hermes:test`，并纳入 `npm run check`。
+- 新增站点页 `/hermes-audit`，说明能力、命令和限制；明确它是静态策略检查器，不是运行时沙箱。
+- sitemap、content dates、README、llms.txt、页脚同步。
+
+### Hermes Audit 验证结果
+
+- `npm run check` 通过：438 个原测试、5 个 Hermes 审计测试、build 全绿。
+- 危险样例实跑：识别 `DANGEROUS_SHELL`、`PATH_TRAVERSAL`、`UNPINNED_GIT_REF`、`OVERBROAD_PERMISSION`，`--json` 输出正常，exit code 1。
+- 干净样例实跑：无问题，exit code 0。
+- 修复了一个实跑发现的漏检：`"ref":"main"` 这类 JSON 写法现在会被识别为 unpinned git ref。
+- 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。
+
+---
+
+## 2026-12-14 报错长尾词外链与索引请求
+
+- dev.to 第六篇已发布：
+  - https://dev.to/xushoulin/no-json-object-could-be-decoded-jsondecodeerror-and-parse-errors-a-practical-triage-guide-m9f
+  - 标签：json、python、webdev、tools。
+  - 正文外链已核对：`/json-errors`、`/guides/no-json-object-could-be-decoded`、`/guides/requests-exceptions-jsondecodeerror`、`/guides/json-parse-error`、`/api-response-inspector`、`/json-validator`、`/json-repair`、`/json-viewer`。
+- GSC URL Inspection 已成功请求以下页面编入索引：
+  - `/json-errors`
+  - `/guides/no-json-object-could-be-decoded`
+  - `/guides/requests-exceptions-jsondecodeerror`
+  - `/guides/json-parse-error`
+- 本轮没有改代码，未提交/推送站点代码。
+
+## 2026-12-14 GA4 转化事件补强
+
+- 新增 GA4 事件：`pro_cta_click`、`checkout_click`、`copy_result`、`download_result`、`guide_tool_click`。
+- 新增 `TrackedLink` 组件，用于可测量的内部 CTA 和外部结账链接。
+- 接入位置：
+  - 首页 JSON Viewer Pro CTA；
+  - Viewer 页面 Pro CTA；
+  - Pro 页 hero 和侧栏 Buy Pro 按钮；
+  - Formatter 的复制和下载结果；
+  - GuideShell 的“Open tool”统一 CTA；
+  - 五个核心错误/入门指南页的显式工具入口。
+- `analytics.test.ts` 增加 checkout 事件回归测试。
+- `npm run check` 通过：439 个 Vitest 测试、5 个 Hermes 测试、build 成功。
+- 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。

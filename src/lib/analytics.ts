@@ -107,7 +107,12 @@ export type AnalyticsEventName =
   | "repair_success"
   | "viewer_success"
   | "api_inspect_success"
-  | "csv_convert_success";
+  | "csv_convert_success"
+  | "pro_cta_click"
+  | "checkout_click"
+  | "copy_result"
+  | "download_result"
+  | "guide_tool_click";
 
 /**
  * Sends a meaningful tool action to GA4. Consumers mark these event names as

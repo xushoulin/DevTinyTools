@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock, ContentSection, InlineCode, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -126,6 +127,14 @@ except requests.exceptions.JSONDecodeError:
           </Link>
           .
         </p>
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/json-validator", label: "Validate JSON", primary: true },
+            { href: "/json-viewer", label: "View JSON" },
+            { href: "/api-response-inspector", label: "Inspect response" },
+          ]}
+        />
       </ContentSection>
 
       <FaqSection items={FAQ} path={guide.href} />

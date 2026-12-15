@@ -24,6 +24,7 @@ describe("sitemap content dates", () => {
         "/",
         "/fix-broken-json",
         "/json-errors",
+        "/hermes-audit",
         "/json-viewer-pro",
         "/api-response-inspector",
         "/tools",

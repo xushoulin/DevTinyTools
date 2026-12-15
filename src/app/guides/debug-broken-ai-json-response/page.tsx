@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock, ContentSection, InlineCode, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -108,6 +109,14 @@ export default function DebugBrokenAiJsonResponsePage() {
             "Apply only the mechanical rewrites the document needs.",
             "Require a strict JSON.parse before using the result.",
             "Validate the fields against your real contract after parsing.",
+          ]}
+        />
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/json-repair", label: "Repair JSON", primary: true },
+            { href: "/json-validator", label: "Validate JSON" },
+            { href: "/api-response-inspector", label: "Inspect response" },
           ]}
         />
       </ContentSection>
