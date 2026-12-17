@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContentSection, ProseList } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { ENGINE_MESSAGES, CROSS_ENGINE_CASES, CROSS_ENGINE_VERSIONS } from "@/lib/json-references";
 import { pageMetadata } from "@/lib/metadata";
@@ -57,6 +58,31 @@ const ENGINE_ROWS = [
 export default function Page() {
   return (
     <GuideShell guide={guide}>
+      <ContentSection id="quick-answer" title="Quick answer">
+        <p>
+          A <strong className="font-medium text-slate-900">json parse error</strong> means a
+          strict parser stopped at the first byte it could not accept. If the message is{" "}
+          <strong className="font-medium text-slate-900">
+            json parse error: “the document is empty.” (offset: 0)
+          </strong>
+          , the body was empty before parsing started. If it says{" "}
+          <strong className="font-medium text-slate-900">no json object could be decoded</strong>
+          , the first byte was usually HTML, whitespace, a BOM or copied code rather than JSON.
+        </p>
+        <p>
+          Inspect the original body first. Use Repair only when the text is genuinely JSON with
+          a mechanical fault such as a trailing comma, comment or single quote.
+        </p>
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/api-response-inspector", label: "Inspect response", primary: true },
+            { href: "/json-validator", label: "Validate JSON" },
+            { href: "/json-repair", label: "Repair JSON" },
+          ]}
+        />
+      </ContentSection>
+
       <ContentSection id="what-the-message-means" title="The message says where, not what">
         <p>
           A strict JSON parser reads left to right and stops at the first character it

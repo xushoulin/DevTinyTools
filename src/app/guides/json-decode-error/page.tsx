@@ -7,6 +7,7 @@ import {
 } from "@/components/content-section";
 import { FaqSection } from "@/components/faq-section";
 import { GuideShell } from "@/components/guide-shell";
+import { ToolCtaRow } from "@/components/tool-cta-row";
 import { getGuide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -69,6 +70,33 @@ const FAQ = [
 export default function Page() {
   return (
     <GuideShell guide={guide}>
+      <ContentSection id="quick-answer" title="Quick answer">
+        <p>
+          <strong className="font-medium text-slate-900">
+            requests.exceptions.JSONDecodeError
+          </strong>{" "}
+          usually means <InlineCode>response.json()</InlineCode> received a body that is not
+          JSON. The common message{" "}
+          <strong className="font-medium text-slate-900">
+            Expecting value: line 1 column 1 (char 0)
+          </strong>{" "}
+          is reported for an empty body, an HTML login page, a copied assignment and a BOM.
+        </p>
+        <p>
+          Print the status code, content type, length and first forty characters before
+          changing the parser. If the body is HTML, fix the request. If it is almost JSON, use
+          a strict validator or repair workflow.
+        </p>
+        <ToolCtaRow
+          guide={SLUG}
+          tools={[
+            { href: "/api-response-inspector", label: "Inspect response", primary: true },
+            { href: "/json-validator", label: "Validate JSON" },
+            { href: "/json-repair", label: "Repair JSON" },
+          ]}
+        />
+      </ContentSection>
+
       <ContentSection id="what-the-exception-carries" title="What the exception actually carries">
         <p>
           <InlineCode>json.JSONDecodeError</InlineCode> is a subclass of{" "}

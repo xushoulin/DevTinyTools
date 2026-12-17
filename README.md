@@ -67,6 +67,18 @@ Current tools:
 | `/terms` | Terms of sale |
 | `/refund` | Refund policy |
 
+## Published tutorials
+
+These dev.to articles link back to specific tools and guides:
+
+- [I built 15 JSON tools that never touch a server](https://dev.to/xushoulin/i-built-15-json-tools-that-never-touch-a-server-these-are-the-edge-cases-that-nearly-broke-them-587l)
+- [How to tell if an online JSON formatter uploads your data](https://dev.to/xushoulin/how-to-tell-if-an-online-json-formatter-uploads-your-data-and-what-i-built-instead-3ch5)
+- [Your JSON is not invalid — it is usually one of six mechanical problems](https://dev.to/xushoulin/your-json-is-not-invalid-it-is-usually-one-of-six-mechanical-problems-4fo2)
+- [Stop reading JSON as a wall of text](https://dev.to/xushoulin/stop-reading-json-as-a-wall-of-text-view-validate-and-format-it-in-one-place-2l9f)
+- [JSON file, JSON lint and JSON beautifier](https://dev.to/xushoulin/json-file-json-lint-json-beautifier-what-do-these-terms-actually-mean-1682)
+- [No JSON object could be decoded, JSONDecodeError and parse errors](https://dev.to/xushoulin/no-json-object-could-be-decoded-jsondecodeerror-and-parse-errors-a-practical-triage-guide-m9f)
+- [How to compare two JSON files without getting lost in formatting noise](https://dev.to/xushoulin/how-to-compare-two-json-files-without-getting-lost-in-formatting-noise-bc0)
+
 ## Stack
 
 - Next.js 16 (App Router, static pages) + React 19 + TypeScript

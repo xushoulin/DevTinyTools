@@ -59,14 +59,14 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "json-error-messages-explained",
     href: "/guides/json-error-messages-explained",
-    title: "JSON parse errors: what each message means",
+    title: "JSON parse error: messages, causes and fixes",
     shortTitle: "Parse errors",
     description:
-      "What “Unexpected token”, “Expected property name” and the other JSON.parse messages actually mean, with the exact input that triggers each one.",
+      "Fix a JSON parse error by matching the exact message: unexpected token, end of input, expected property name or empty document, with a local validator.",
     summary:
       "Seven real parser messages with the input that produces them, what the parser is complaining about, and the fix for each — including why some errors arrive with no line number at all.",
     lede:
-      "A JSON error message tells you where the parser gave up, not what to change. This guide pairs the messages you are most likely to see with the input that produces them, so you can recognise the shape of the problem in a second instead of guessing.",
+      "A JSON parse error tells you where a strict parser stopped, not what to change. Match the exact message — unexpected token, end of input, expected property name or empty document — to its cause, then fix the data locally instead of guessing.",
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-29",
     readingMinutes: 8,
@@ -167,14 +167,14 @@ export const GUIDES: GuideDefinition[] = [
   {
     slug: "json-decode-error",
     href: "/guides/json-decode-error",
-    title: "JSON decode error: what each message means",
+    title: "JSONDecodeError: line 1 column 1 fix",
     shortTitle: "JSONDecodeError",
     description:
-      "Every JSONDecodeError message measured on CPython 3.13, why four different problems all report char 0, and the one message that changed in 3.13.",
+      "Fix requests.exceptions.JSONDecodeError and Expecting value: line 1 column 1 (char 0) by checking empty bodies, HTML responses and encoding.",
     summary:
       "Four unrelated problems collapse into one position-zero message, while V8 names the offending character in each case. The trailing comma wording also changed in 3.13, column included.",
     lede:
-      "Python reports this error for an empty body, for a web page, and for a document that is correct except for one comma — and the sentence is identical all three times. What separates them is the first byte, not the wording.",
+      "requests.exceptions.JSONDecodeError often means the parser found nothing it could read as a value at the first character. The same sentence appears for an empty body, an HTML page and a document with one bad comma; the first bytes separate them.",
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-30",
     readingMinutes: 9,

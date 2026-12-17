@@ -444,3 +444,57 @@ Google Trends 显示：
   - Pro 页点击 `Buy Pro — $29 one-time`：网络请求包含 `en=checkout_click`，参数为 `ep.location=hero`。
   - GA4 的 `page_view` 和出站 `click` 也正常触发。
 - 按全局 Git 规则，本轮所有提交/推送均基于用户“继续搞起来”的明确授权完成。
+
+---
+
+## 2026-12-16 CTR 低原因定位与页面改写
+
+### GSC 诊断
+
+- 过去 3 个月：2 次点击、184 次展示、CTR 1.1%、平均排名 39.5。
+- 过去 28 天：0 次点击、21 次展示、平均排名 37.7。
+- 展示最多的页面：
+  - `/guides/json-error-messages-explained`：97 次展示、0 点击、平均排名 42.4。
+  - `/guides/json-decode-error`：33 次展示、0 点击。
+  - `/guides/why-json-numbers-lose-precision`：27 次展示、0 点击。
+- 命中查询集中在：
+  - `json parse error`
+  - `json parse error: 'the document is empty.' (offset: 0)`
+  - `no json object could be decoded`
+  - `parse error`
+  - `json decoding error`
+- 结论：CTR 低主要是排名在第 40 名左右，其次才是标题/摘要与查询不匹配。标题改写不能替代排名提升，但能让高展示页面更贴合已命中的错误词。
+
+### 本轮改动
+
+- `/guides/json-error-messages-explained`
+  - 标题改为 `JSON parse error: messages, causes and fixes`。
+  - description 加入 `unexpected token`、`end of input`、`expected property name`、`empty document`。
+  - 首屏增加“Quick answer”，直接覆盖 `json parse error`、`json parse error: 'the document is empty.' (offset: 0)`、`no json object could be decoded`。
+  - 增加可追踪工具入口：API Response Inspector、JSON Validator、JSON Repair。
+- `/guides/json-decode-error`
+  - 标题改为 `JSONDecodeError: line 1 column 1 fix`。
+  - description 加入 `requests.exceptions.JSONDecodeError` 和 `Expecting value: line 1 column 1 (char 0)`。
+  - 首屏增加“Quick answer”，直接说明 Requests JSONDecodeError 的常见原因。
+  - 增加同样的可追踪工具入口。
+- `npm run check` 通过：439 个测试、5 个 Hermes 测试、build 成功。
+- 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。
+
+---
+
+## 2026-12-16 SEO 与外链补强
+
+- GSC 观察：
+  - 3 个月：2 次点击、184 次展示、CTR 1.1%、平均排名 39.5。
+  - 28 天：0 次点击、21 次展示、平均排名 37.7。
+  - 展示最高页面：`/guides/json-error-messages-explained`，97 次展示、0 点击、平均排名 42.4；命中查询为 `json parse error`、`no json object could be decoded` 等错误长尾词。
+- 结论：CTR 低主要是排名靠后，不是单纯标题问题；但仍把两篇高展示指南改成单一明确关键词和直接答案结构。
+- `/guides/json-error-messages-explained`：标题改为 `JSON parse error: messages, causes and fixes`，首屏加入 Quick answer 和三条可追踪工具入口。
+- `/guides/json-decode-error`：标题改为 `JSONDecodeError: line 1 column 1 fix`，description 和首屏覆盖 `requests.exceptions.JSONDecodeError`。
+- 首页、Formatter、Validator 的 title 改为单一主关键词；layout 增加 GA/AdSense 域名的 preconnect 与 dns-prefetch。
+- README 增加已发布教程的真实链接。
+- dev.to 第七篇已发布：
+  - https://dev.to/xushoulin/how-to-compare-two-json-files-without-getting-lost-in-formatting-noise-bc0
+  - 外链核对：`/json-diff`、`/json-viewer`、`/guides/how-to-compare-two-json-files`。
+- `npm run check` 通过。
+- 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。

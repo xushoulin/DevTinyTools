@@ -10,9 +10,9 @@ import { GITHUB_REPO_URL, SITE_NAME, SITE_URL, getContactEmail } from "@/lib/sit
 import { PLANNED_TOOLS, TOOLS } from "@/lib/tools";
 
 export const metadata = pageMetadata({
-  title: "Online JSON Viewer & Formatter",
+  title: "Online JSON Viewer - View JSON Trees Free",
   description:
-    "View and format JSON online in your browser. Inspect a JSON tree, validate syntax, minify, convert and compare documents. No uploads or sign-up.",
+    "View JSON online as an expandable tree. Inspect nested objects, validate syntax and format documents in your browser. No uploads or sign-up.",
   path: "/",
 });
 
