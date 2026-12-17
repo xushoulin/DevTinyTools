@@ -498,3 +498,22 @@ Google Trends 显示：
   - 外链核对：`/json-diff`、`/json-viewer`、`/guides/how-to-compare-two-json-files`。
 - `npm run check` 通过。
 - 按全局 Git 规则，本轮未提交、未推送、未部署；等待明确授权。
+
+---
+
+## 2026-12-17 SEO 与教程改动上线验证
+
+- 已提交、推送并部署本轮 SEO 与教程改动：
+  - commit message：`feat: refine SEO titles and error guides`。
+  - 远端 main 已更新，远端 tree 与本地一致：`65329dbce5a06f4d1991a95d5abcd062da954e53`。
+  - Vercel 部署状态：`success`。
+- 线上抽查 5 个页面均返回 HTTP 200，新标题和关键词已生效：
+  - `/`：`<title>Online JSON Viewer - View JSON Trees Free</title>`。
+  - `/json-formatter`：`<title>JSON Formatter - Format JSON Online Free | DevTinyTools</title>`。
+  - `/json-validator`：`<title>JSON Validator - Check JSON Syntax Free | DevTinyTools</title>`。
+  - `/guides/json-error-messages-explained`：`<title>JSON parse error: messages, causes and fixes | DevTinyTools</title>`，首屏包含 Quick answer。
+  - `/guides/json-decode-error`：`<title>JSONDecodeError: line 1 column 1 fix | DevTinyTools</title>`，首屏包含 Quick answer。
+- 线上审计：57 个 URL，all clean；title 20–60 字符，description 106–160 字符。
+- IndexNow：57 个 URL 提交成功，HTTP 200。
+- 仍未提交到工具导航站：当前没有具体目标站和账号，未声称完成。
+- AdSense 暂未重新申请审核：仍等展示和点击有增长后再申请。
