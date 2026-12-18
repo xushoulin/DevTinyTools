@@ -71,11 +71,11 @@ export const GUIDES: GuideDefinition[] = [
     updatedAt: "2026-10-29",
     readingMinutes: 8,
     topic: "Errors",
-    relatedTool: { href: "/json-viewer", name: "JSON Viewer" },
+    relatedTool: { href: "/json-validator", name: "JSON Validator" },
     related: [
-      "json5-trailing-commas-and-comments",
-      "json-unexpected-token-at-position-0",
-      "repair-llm-json-output",
+      "json-parse-error",
+      "no-json-object-could-be-decoded",
+      "json-decode-error",
     ],
   },
   {
@@ -181,9 +181,9 @@ export const GUIDES: GuideDefinition[] = [
     topic: "Errors",
     relatedTool: { href: "/json-validator", name: "JSON Validator" },
     related: [
-      "json-unexpected-end-of-json-input",
-      "json-unexpected-token-at-position-0",
-      "json5-trailing-commas-and-comments",
+      "requests-exceptions-jsondecodeerror",
+      "json-parse-error",
+      "json-error-messages-explained",
     ],
   },
   {

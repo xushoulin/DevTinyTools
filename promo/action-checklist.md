@@ -517,3 +517,56 @@ Google Trends 显示：
 - IndexNow：57 个 URL 提交成功，HTTP 200。
 - 仍未提交到工具导航站：当前没有具体目标站和账号，未声称完成。
 - AdSense 暂未重新申请审核：仍等展示和点击有增长后再申请。
+
+---
+
+## 2026-12-18 排名提升基础工作
+
+### GSC 复查状态
+
+- 内置浏览器打开 GSC 后跳转到 Google 登录页，当前没有登录态。
+- 本轮没有读取到新的 GSC 数据；没有把推测写成实测结果。
+- 切换真实 Chrome 需要用户明确授权，本轮未擅自切换。
+
+### 站内链接闭环
+
+- `/guides/json-error-messages-explained` 的 curated related links 改为：
+  - `/guides/json-parse-error`
+  - `/guides/no-json-object-could-be-decoded`
+  - `/guides/json-decode-error`
+- `/guides/json-decode-error` 的 curated related links 改为：
+  - `/guides/requests-exceptions-jsondecodeerror`
+  - `/guides/json-parse-error`
+  - `/guides/json-error-messages-explained`
+- `/api-response-inspector` 增加“如果响应解析失败”的四个指南入口：
+  - `/guides/json-error-messages-explained`
+  - `/guides/json-decode-error`
+  - `/guides/no-json-object-could-be-decoded`
+  - `/guides/requests-exceptions-jsondecodeerror`
+- 修正 `/api-response-inspector` 的 `RelatedTools` 当前页参数，从错误的 `/json-viewer` 改为该页自身路径。
+
+### 内容草稿
+
+- 新增 `promo/devto-article-8.md`。
+- 主题：`Expecting value: line 1 column 1 (char 0)`。
+- 目标外链：
+  - `/guides/json-decode-error`
+  - `/guides/requests-exceptions-jsondecodeerror`
+  - `/api-response-inspector`
+  - `/json-validator`
+  - `/json-repair`
+- 状态：草稿完成，尚未发布；dev.to 登录态未在本轮验证。
+
+### 工具导航站清单
+
+- 新增 `promo/tool-directories.md`。
+- 按优先级整理：
+  - Show HN、DevHunt、Indie Hackers、Peerlist、Product Hunt；
+  - SaaSHub、AlternativeTo、Uneed、MicroLaunch、BetaList、StackShare；
+  - Slant、SourceForge、G2/Capterra/GetApp、AI 工具目录。
+- 状态：仅整理清单，未提交任何导航站。
+
+### 验证
+
+- `npm run check` 通过：439 个 Vitest 测试、5 个 Hermes 测试、build 成功。
+- 唯一 lint warning 仍是旧的 `json-formatter-tool.tsx:58 missing dependency 'indent'`，不影响构建。

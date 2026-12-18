@@ -102,12 +102,54 @@ export default function ApiResponseInspectorPage() {
           </Link>
         </div>
 
+        <div className="mt-10 rounded-lg border border-slate-200 bg-white p-5">
+          <h2 className="text-sm font-semibold text-slate-900">If the response failed to parse</h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
+            These guides explain the exact parser messages behind empty bodies, HTML pages and
+            Requests exceptions. Each one ends with a local triage workflow.
+          </p>
+          <ul className="mt-3 grid gap-2 text-[13px] sm:grid-cols-2">
+            <li>
+              <Link
+                href="/guides/json-error-messages-explained"
+                className="text-blue-700 underline underline-offset-2"
+              >
+                JSON parse error messages
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/guides/json-decode-error"
+                className="text-blue-700 underline underline-offset-2"
+              >
+                JSONDecodeError at line 1 column 1
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/guides/no-json-object-could-be-decoded"
+                className="text-blue-700 underline underline-offset-2"
+              >
+                No JSON object could be decoded
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/guides/requests-exceptions-jsondecodeerror"
+                className="text-blue-700 underline underline-offset-2"
+              >
+                requests.exceptions.JSONDecodeError
+              </Link>
+            </li>
+          </ul>
+        </div>
+
         <FaqSection items={FAQ} path={PATH} />
 
         <AdSlot slot="toolBelow" />
 
         <div className="mt-12">
-          <RelatedTools current="/json-viewer" />
+          <RelatedTools current={PATH} />
         </div>
       </div>
 
