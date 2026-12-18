@@ -570,3 +570,22 @@ Google Trends 显示：
 
 - `npm run check` 通过：439 个 Vitest 测试、5 个 Hermes 测试、build 成功。
 - 唯一 lint warning 仍是旧的 `json-formatter-tool.tsx:58 missing dependency 'indent'`，不影响构建。
+
+### 本轮上线验证
+
+- 已提交、推送并部署：
+  - commit message：`feat: strengthen error guide internal links`。
+  - 远端 tree 与本地一致：`812aed0f655d0bd82661073cdfc2f2e60a8efcad`。
+  - 远端 main 提交：`35b1312f2316a3d513fb0c9bc21aa99d737cce9c`。
+  - Vercel 部署状态：`success`。
+- 线上抽查 `/api-response-inspector` 返回 HTTP 200，新增入口均已渲染：
+  - `If the response failed to parse`
+  - `JSON parse error messages`
+  - `JSONDecodeError at line 1 column 1`
+  - `No JSON object could be decoded`
+  - `requests.exceptions.JSONDecodeError`
+- 线上审计：57 个 URL，all clean；title 20–60 字符，description 106–160 字符。
+- IndexNow：57 个 URL 提交成功，HTTP 200。
+- `promo/devto-article-8.md` 仍是草稿，未发布。
+- `promo/tool-directories.md` 仅是清单，未提交任何导航站。
+- GSC 复查仍未完成：内置浏览器无 Google 登录态，未擅自切换真实 Chrome。
